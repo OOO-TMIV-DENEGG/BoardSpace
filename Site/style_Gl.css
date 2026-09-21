@@ -1,0 +1,273 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #0d1220;
+    overflow: hidden;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('Inter-V.ttf') format('truetype-variations');
+    font-weight: 100 900;        /* все веса */
+    font-style: normal;          /* вариативный включает и курсив */
+    font-display: swap;
+}
+
+.heading {
+    font-family: 'Inter';
+    width: 100%;
+    height: 10vh;
+    background: #12182a;
+    flex-shrink: 0;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 15px;
+}
+
+.logo {
+    width: 50px; 
+    height: 50px;
+    background-color: white;
+    display: flex;
+    align-items: center;     /* центрирование картинки по вертикали */
+    justify-content: center;    /* центрирование картинки по горизонтали */
+    gap: 10px;
+    border-radius: 10px;
+    border: 1px solid rgb(0, 0, 0);
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.logo-img {
+    height: 20px;
+    width: 20px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    color: white;
+    margin-top: 10px;
+}
+
+.brand-name {
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.2;
+    transition: color 0.3s ease;
+}
+
+.brand-subtitle {
+    color: var(--text-muted);
+    font-size: 12px;
+    transition: color 0.3s ease;
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    align-items: center;      /* ← добавь это */
+    gap: 40px;
+    margin-left: 330px;
+}
+
+.links a {
+    display: inline-block;    /* ← добавь это */
+    text-decoration: none;
+    color: gray;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;           /* ← добавь это */
+    padding-bottom: 4px;      /* ← добавь это */
+    border-bottom: 3px solid transparent;   /* ← резерв под линию */
+    border-radius: 3px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.links a:hover {
+    color: white;
+}
+
+.links a.active {
+    color: white;
+    font-weight: 600;
+    border-bottom-color: #7b51d3;   /* ← только цвет меняем */
+}
+
+/* --- Переключатель тем (Стилизация) --- */
+.theme-switch-wrapper {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-muted); /* Цвет иконок солнца/луны */
+    font-size: 16px;
+    margin-left: auto;
+    margin-right: 20px;
+    background-color: #3a2d726d;  /* лёгкий полупрозрачный фон */
+    border-radius: 30px;                            /* скругление (пилюля) */
+    border: 1px solid rgba(255, 255, 255, 0.1);     /* тонкая рамка (опционально) */
+    align-self: center;    /* не растягиваться */
+    height: fit-content;   /* высота по содержимому */
+    width: fit-content;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+/* Скрываем стандартный чекбокс */
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Ползунок (трек) */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--switch-bg);
+    transition: .4s;
+    border-radius: 34px;
+
+    /* ← НОВОЕ */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;              /* отступ иконок от краёв */
+    box-sizing: border-box;      /* padding входит в 50px */
+    overflow: hidden;            /* обрезает всё, что вылезает */
+}
+
+/* ← НОВОЕ: иконки внутри трека */
+.slider i {
+    font-size: 11px;
+    line-height: 1;
+    color: rgb(137, 139, 251);          /* базовый серый для обеих */
+    z-index: 1;
+    flex-shrink: 0;
+    transition: color 0.3s ease;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    z-index: 2;              /* ← поверх иконок (у иконок z-index: 1) */
+}
+
+/* Состояние "Включено" (Светлая тема) */
+input:checked + .slider {
+    background-color: var(--accent-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+.grid_osn {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    width: 100%;
+    height: 85vh;
+    box-sizing: border-box;
+    padding: 0 20px;
+    flex-shrink: 0;
+}
+
+.center {
+    min-height: 0;
+}
+
+.grid_center {
+    display: grid;
+    grid-template-areas:
+        "hero side"
+        "poster side";
+    grid-template-columns: 70fr 30fr;
+    grid-template-rows: 40fr 60fr;
+    gap: 24px;
+    height: 100%;
+    min-height: 0;
+}
+
+.hero {
+    grid-area: hero;
+    background: #13192b;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}
+
+.game_poster {
+    grid-area: poster;
+    background: #13192b;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}
+
+.grid_side_panel {
+    grid-area: side;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 50fr 15fr 35fr;
+    gap: 15px;
+    height: 100%;
+    min-height: 0;
+}
+
+.upcoming_games {
+    background: #13192b;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}
+
+.beginner {
+    background: #3a2d72;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}
+
+.game_collection {
+    background: #13192b;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}
+
+.features {
+    width: calc(100% - 0px);
+    height: 15vh;
+    margin: 25px auto 0 auto;
+    background: #13192b;
+    flex-shrink: 0;
+    border-radius: 12px;
+}
