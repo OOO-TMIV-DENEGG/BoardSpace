@@ -1,3 +1,7 @@
+/* ============================================================
+   БАЗОВЫЕ СТИЛИ
+   ============================================================ */
+
 html, body {
     margin: 0;
     padding: 0;
@@ -5,16 +9,20 @@ html, body {
     background: #0d1220;
     overflow: hidden;
 }
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 body {
     display: flex;
     flex-direction: column;
     height: 100vh;
 }
+
+/* Шрифт Inter */
 @font-face {
     font-family: 'Inter';
     src: url('Inter-V.ttf') format('truetype-variations');
@@ -23,13 +31,181 @@ body {
     font-display: swap;
 }
 
+
+/* ============================================================
+   ШАПКА
+   ============================================================ */
+
 .heading {
+    font-family: 'Inter';
     width: 100%;
     height: 10vh;
     background: #12182a;
     flex-shrink: 0;
     margin-bottom: 24px;
+    display: flex;
+    gap: 15px;
 }
+
+/* --- Логотип --- */
+.logo {
+    width: 50px;
+    height: 50px;
+    background-color: white;
+    display: flex;
+    align-items: center;        /* центрирование картинки по вертикали */
+    justify-content: center;    /* центрирование картинки по горизонтали */
+    gap: 10px;
+    border-radius: 10px;
+    border: 1px solid rgb(0, 0, 0);
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.logo-img {
+    height: 20px;
+    width: 20px;
+}
+
+/* --- Текст логотипа --- */
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    color: white;
+    margin-top: 10px;
+}
+
+.brand-name {
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.2;
+    transition: color 0.3s ease;
+}
+
+.brand-subtitle {
+    color: var(--text-muted);
+    font-size: 12px;
+    transition: color 0.3s ease;
+}
+
+/* --- Меню --- */
+.links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-left: 330px;
+}
+
+.links a {
+    display: inline-block;
+    text-decoration: none;
+    color: gray;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    padding-bottom: 4px;
+    border-bottom: 3px solid transparent;   /* резерв под линию */
+    border-radius: 3px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.links a:hover {
+    color: white;
+}
+
+.links a.active {
+    color: white;
+    font-weight: 600;
+    border-bottom-color: #7b51d3;   /* только цвет меняем */
+}
+
+/* --- Переключатель тем --- */
+.theme-switch-wrapper {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-left: auto;
+    margin-right: 20px;
+    background-color: #3a2d726d;                    /* лёгкий полупрозрачный фон */
+    border-radius: 30px;                            /* скругление (пилюля) */
+    border: 1px solid rgba(255, 255, 255, 0.1);     /* тонкая рамка */
+    align-self: center;                             /* не растягиваться */
+    height: fit-content;                            /* высота по содержимому */
+    width: fit-content;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+/* Скрываем стандартный чекбокс */
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Ползунок (трек) */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--switch-bg);
+    transition: .4s;
+    border-radius: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;              /* отступ иконок от краёв */
+    box-sizing: border-box;      /* padding входит в 50px */
+    overflow: hidden;            /* обрезает всё, что вылезает */
+}
+
+/* Иконки внутри трека */
+.slider i {
+    font-size: 11px;
+    line-height: 1;
+    color: rgb(137, 139, 251);
+    z-index: 1;
+    flex-shrink: 0;
+    transition: color 0.3s ease;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    z-index: 2;              /* поверх иконок (у иконок z-index: 1) */
+}
+
+/* Состояние "Включено" (Светлая тема) */
+input:checked + .slider {
+    background-color: var(--accent-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+
+/* ============================================================
+   БЛОКИ ГЛАВНОЙ СТРАНИЦЫ
+   ============================================================ */
 
 .grid_osn {
     display: grid;
@@ -84,27 +260,6 @@ body {
     min-height: 0;
 }
 
-.upcoming_games {
-    background: #13192b;
-    width: 100%;
-    height: 100%;
-    border-radius: 12px;
-}
-
-.beginner {
-    background: #3a2d72;
-    width: 100%;
-    height: 100%;
-    border-radius: 12px;
-}
-
-.game_collection {
-    background: #13192b;
-    width: 100%;
-    height: 100%;
-    border-radius: 12px;
-}
-
 .features {
     width: calc(100% - 0px);
     height: 15vh;
@@ -113,105 +268,321 @@ body {
     flex-shrink: 0;
     border-radius: 12px;
 }
-.hero_grid{
+
+
+/* ============================================================
+   ГЕРОЙ (hero)
+   ============================================================ */
+
+.hero_grid {
     display: grid;
-    grid-template-areas: 
-    "text_hero image_hero"
-    "button_hero image_hero";
+    grid-template-areas:
+        "text_hero image_hero"
+        "button_hero image_hero";
     grid-template-columns: 70fr 30fr;
     grid-template-rows: 60fr 40fr;
     gap: 15px;
     height: 100%;
     min-height: 0;
-
 }
-.text_hero{
+
+/* --- Текст героя --- */
+.text_hero {
     grid-area: text_hero;
     padding-left: 20px;
     padding-top: 5px;
 }
-.image_hero{
-     grid-area: image_hero;
-    background: #13192b url("hero_image.jpg");
-    background-size: cover;              
-    background-position: left center;    
-    background-repeat: no-repeat;        
-    
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 30%);
-    mask-image: linear-gradient(to right, transparent 0%, black 30%);
-    
-    padding: 0;
-    border: none;
-    border-radius: 12px;
-    overflow: hidden;
-}
-.button_hero{
-    grid-area: button_hero;
-    padding-left: 20px;
-    
-}
-.hero_butten_1{
-    background: #6243baFF;  
-    border: none;  
-     display: inline-flex;      /* картинка и текст в ряд */
-    align-items: center;       /* по центру по вертикали */
-    gap: 8px;                         
-    border-radius: 8px;
-    cursor: pointer; 
-    margin-right: 5px;
-    margin-bottom: 5px;           
-    outline: none;              
-    transition: all 0.2s ease;
-    padding: 12px 24px;
-    color: #ffffffFF;
-    font-family: 'Inter'; 
-    transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-.hero_butten_1:hover{
-    transform: scale(1.05);
-}
-.hero_butten_2{
-    background: #13192bFF;  
-    border: 2px solid #32294b;  
-     display: inline-flex;      /* картинка и текст в ряд */
-    align-items: center;       /* по центру по вертикали */
-    gap: 8px;                          
-    border-radius: 8px;
-    cursor: pointer;
-    margin-bottom: 5px;            
-    outline: none;              
-    transition: all 0.2s ease;
-    padding: 12px 24px;
-    color: #ffffffFF;
-    font-family: 'Inter'; 
-    transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-.hero_butten_2:hover{
-    transform: scale(1.05); 
-}
-.text_hero_1{
+
+.text_hero_1 {
     font-family: 'Inter';
     color: #f2f1f5FF;
     font-size: 28px;
     margin-bottom: 5px;
+    margin-top: 5px;
     font-weight: 500;
 }
-.text_hero_2{
+
+.text_hero_2 {
     font-family: 'Inter';
     color: #6243baFF;
     font-size: 28px;
     margin-bottom: 10px;
     font-weight: 400;
 }
-.text_hero_3{
+
+.text_hero_3 {
     font-family: 'Inter';
     color: #9992a3FF;
     font-size: 14px;
     font-weight: 400;
 }
-.hero_butten_icon{
-     width: 20px;               /* фиксированный размер */
+
+/* --- Кнопки героя --- */
+.button_hero {
+    grid-area: button_hero;
+    padding-left: 20px;
+}
+
+.hero_butten_1 {
+    background: #6243baFF;
+    border: none;
+    display: inline-flex;      /* картинка и текст в ряд */
+    align-items: center;       /* по центру по вертикали */
+    gap: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    outline: none;
+    transition: all 0.2s ease;
+    padding: 12px 24px;
+    color: #ffffffFF;
+    font-family: 'Inter';
+    transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.hero_butten_1:hover {
+    transform: scale(1.05);
+}
+
+.hero_butten_2 {
+    background: #13192bFF;
+    border: 2px solid #32294b;
+    display: inline-flex;      /* картинка и текст в ряд */
+    align-items: center;       /* по центру по вертикали */
+    gap: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 5px;
+    outline: none;
+    transition: all 0.2s ease;
+    padding: 12px 24px;
+    color: #ffffffFF;
+    font-family: 'Inter';
+    transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.hero_butten_2:hover {
+    transform: scale(1.05);
+}
+
+.hero_butten_icon {
+    width: 20px;               /* фиксированный размер */
     height: 20px;
     object-fit: contain;       /* вписывает целиком */
     display: block;
+}
+
+/* --- Картинка героя --- */
+.image_hero {
+    grid-area: image_hero;
+    background: #13192b url("hero_image.jpg");
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 30%);
+    mask-image: linear-gradient(to right, transparent 0%, black 30%);
+
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   БЛИЖАЙШИЕ ИГРОТЕКИ (upcoming_games)
+   ============================================================ */
+
+.upcoming_games {
+    display: grid;
+    grid-template-areas:
+        "upcoming_games_text1 upcoming_games_link"
+        "row1 row1"
+        "row2 row2";
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 10fr 45fr 45fr;
+    gap: 15px;
+    padding: 15px;
+    background: #13192b;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}
+
+/* --- Заголовок и ссылка --- */
+.upcoming_games_text1 {
+    grid-area: upcoming_games_text1;
+    font-family: 'Inter';
+    font-size: 16px;
+    font-weight: 400;
+    color: #f2f1f5FF;
+    text-align: center;
+}
+
+.upcoming_games_link {
+    grid-area: upcoming_games_link;
+    font-family: 'Inter';
+    font-size: 16px;
+    font-weight: 400;
+    color: #6243baFF;
+    text-align: right;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+.upcoming_games_link:hover {
+    transform: scale(1.05);
+}
+
+/* --- Карточка игры (row1) --- */
+.row1 {
+    grid-area: row1;
+    display: grid;
+    grid-template-areas:
+        "upcoming_games_img date_upcoming_games info_upcoming_games";
+    grid-template-columns: 20fr 10fr 70fr;
+    grid-template-rows: 1fr;
+    background: #141f36FF;
+    border-radius: 10px;
+    padding: 5px;
+    transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.row1:hover {
+    transform: scale(1.05);
+}
+
+/* --- Карточка игры (row2) --- */
+.row2 {
+    grid-area: row2;
+    display: grid;
+    grid-template-areas:
+        "upcoming_games_img date_upcoming_games info_upcoming_games";
+    grid-template-columns: 20fr 10fr 70fr;
+    grid-template-rows: 1fr;
+    background: #141f36FF;
+    border-radius: 10px;
+    padding: 5px;
+    transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.row2:hover {
+    transform: scale(1.05);
+}
+
+/* --- Картинка карточки --- */
+.upcoming_games_img {
+    width: 100%;           /* ширина = ширина блока */
+    height: 100%;          /* высота = высота блока */
+    object-fit: cover;     /* заполняет, обрезая лишнее */
+    display: block;
+    border-radius: 8px;
+}
+
+/* --- Дата --- */
+.date_upcoming_games {
+    grid-area: date_upcoming_games;
+    padding: 15px;
+}
+
+.date_text1 {
+    font-family: 'Inter';
+    color: #f2f1f5FF;
+    font-size: 16px;
+    font-weight: 400;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.date_text2 {
+    font-family: 'Inter';
+    color: #9992a3FF;
+    font-size: 9px;
+    font-weight: 400;
+    text-align: center;
+}
+
+/* --- Информация об игре --- */
+.info_text1 {
+    font-family: 'Inter';
+    color: #f2f1f5FF;
+    font-size: 13px;
+    font-weight: 400;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.info_text2 {
+    font-family: 'Inter';
+    color: #9992a3FF;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.info_text_players {
+    font-family: 'Inter';
+    color: #78c95aFF;
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+
+/* ============================================================
+   БОКОВАЯ ПАНЕЛЬ — остальные блоки
+   ============================================================ */
+.game_collection {
+    background: #13192b;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}
+
+
+/* ============================================================
+   НОВИЧОК?
+   ============================================================ */
+.beginner{
+    display: grid;
+    grid-template-areas: 
+    "beginner_text1 beginner_img"
+    "beginner_text2 beginner_img";
+    grid-template-columns: 80fr 20fr;
+    grid-template-rows: 1fr 1fr;
+    padding: 10px;
+    padding-left: 15px;
+    background: #3a2d72;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}
+
+.beginner_text1{
+    grid-area: beginner_text1;
+    color: #f2f1f5FF;
+    font-family: 'Inter';
+    font-size: 15px;
+    font-weight: 400;
+    align-self: end;
+    margin-bottom: 10px;
+}
+
+.beginner_text2{
+    grid-area: beginner_text2;
+    color: #9992a3FF;
+    font-family: 'Inter';
+    font-size: 12px;
+    font-weight: 400;
+    align-self: start;
+}
+
+.beginner_img{
+    grid-area: beginner_img;
+    width: 100%;           /* ширина = ширина блока */
+    height: 100%;          /* высота = высота блока */
+    object-fit: cover;     /* заполняет, обрезая лишнее */
+    display: block;
+    border-radius: 8px;
 }

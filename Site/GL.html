@@ -2,14 +2,46 @@
     <head>
         <title>BoardSpace</title>
         <link rel="stylesheet" href="style_GL.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </head>
-    <body>
-        <div class="heading">
 
+    <body>
+        <!-- ШАПКА -->
+        <div class="heading">
+            <div class="logo">
+                <img src="dice_a.png" class="logo-img">
+            </div>
+
+            <div class="logo-text">
+                <span class="brand-name">BoardSpace</span>
+                <span class="brand-subtitle">клуб настольных игр</span>
+            </div>
+
+            <nav class="links">
+                <a href="#" class="active">Афиша</a>
+                <a href="#">Игры</a>
+                <a href="#">О клубе</a>
+                <a href="#">Правила</a>
+                <a href="#">Контакты</a>
+            </nav>
+
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch" for="theme-toggle">
+                    <input type="checkbox" id="theme-toggle" />
+                    <span class="slider round">
+                        <i class="fa-solid fa-sun"></i>
+                        <i class="fa-solid fa-moon"></i>
+                    </span>
+                </label>
+            </div>
         </div>
+
+        <!-- ОСНОВНАЯ ЧАСТЬ -->
         <div class="grid_osn">
             <div class="center">
                 <div class="grid_center">
+
+                    <!-- Hero -->
                     <div class="hero">
                         <div class="hero_grid">
                             <div class="text_hero">
@@ -17,6 +49,7 @@
                                 <h1 class="text_hero_2">Твоё место за столом ждёт!</h1>
                                 <p class="text_hero_3">BoardSpace — это клуб настольных игр для тех, кто хочет играть, общаться и открывать новое.</p>
                             </div>
+
                             <div class="button_hero">
                                 <button type="button" class="hero_butten_1">
                                     <img src="cal_w.png" class="hero_butten_icon">
@@ -27,22 +60,74 @@
                                     Посмотреть игры
                                 </button>
                             </div>
+
                             <div class="image_hero"></div>
                         </div>
                     </div>
+
+                    <!-- Постер игры -->
                     <div class="game_poster">
 
                     </div>
+
+                    <!-- Боковая панель -->
                     <div class="grid_side_panel">
-                        <div class="upcoming_games"></div>
-                        <div class="beginner"></div>
+
+                        <!-- Ближайшие игротеки -->
+                        <div class="upcoming_games">
+                            <p class="upcoming_games_text1">Ближайшие игротеки</p>
+                            <a class="upcoming_games_link">→ все</a>
+
+                            <!-- Первая строка -->
+                            <div class="row1">
+                                <img class="upcoming_games_img" src="dice_a.png">
+                                <div class="date_upcomug_games">
+                                    <p class="date_text1">12</p>
+                                    <p class="date_text2">СЕН</p>
+                                </div>
+                                <div class="info_upcoming_games">
+                                    <p class="info_text1">D&D: Проклятие Страда</p>
+                                    <p class="info_text2">Ведущий: Игорь</p>
+                                    <p class="info_text2">Суббота, 12 сентября в 18:00</p>
+                                    <p class="info_text_players">3 / 6 мест</p>
+                                </div>
+                            </div>
+
+                            <!-- Вторая строка -->
+                            <div class="row2">
+                                <img class="upcoming_games_img" src="dice_a.png">
+                                <div class="date_upcomug_games">
+                                    <p class="date_text1">12</p>
+                                    <p class="date_text2">СЕН</p>
+                                </div>
+                                <div class="info_upcoming_games">
+                                    <p class="info_text1">Мафия</p>
+                                    <p class="info_text2">Ведущий: Аня</p>
+                                    <p class="info_text2">Суббота, 12 сентября в 19:00</p>
+                                    <p class="info_text_players">5 / 8 мест</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Новичок? -->
+                        <div class="beginner">
+                            <p class="beginner_text1">Новичок в клубе?</p>
+                            <p class="beginner_text2">Не стесняйтесь! У нас дружелюбная атмосфера и всегда помогут разобраться в правилах.</p>
+                            <img src="users_a.png" class="beginner_img">    
+                        </div>
+
+                        <!-- Коллекция игр -->
                         <div class="game_collection"></div>
                     </div>
+
                 </div>
             </div>
+
+            <!-- Особенности -->
             <div class="features">
 
             </div>
         </div>
+
     </body>
 </html>
