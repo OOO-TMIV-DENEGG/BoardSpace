@@ -1,0 +1,340 @@
+/* ============================================================
+   БАЗОВЫЕ СТИЛИ
+   ============================================================ */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #0d1220;
+    overflow: hidden;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('Inter-V.ttf') format('truetype-variations');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* ============================================================
+   ШАПКА
+   ============================================================ */
+
+.heading {
+    font-family: 'Inter';
+    width: 100%;
+    height: 10vh;
+    background: #12182a;
+    flex-shrink: 0;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 15px;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 10px;
+    border: 1px solid rgb(0, 0, 0);
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.logo-img {
+    height: 20px;
+    width: 20px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    color: white;
+    margin-top: 10px;
+}
+
+.brand-name {
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.2;
+    transition: color 0.3s ease;
+}
+
+.brand-subtitle {
+    color: var(--text-muted);
+    font-size: 12px;
+    transition: color 0.3s ease;
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-left: 330px;
+}
+
+.links a {
+    display: inline-block;
+    text-decoration: none;
+    color: gray;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    padding-bottom: 4px;
+    border-bottom: 3px solid transparent;
+    border-radius: 3px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.links a:hover {
+    color: white;
+}
+
+.links a.active {
+    color: white;
+    font-weight: 600;
+    border-bottom-color: #7b51d3;
+}
+
+.theme-switch-wrapper {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-left: auto;
+    margin-right: 20px;
+    background-color: #3a2d726d;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    align-self: center;
+    height: fit-content;
+    width: fit-content;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--switch-bg);
+    transition: .4s;
+    border-radius: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.slider i {
+    font-size: 11px;
+    line-height: 1;
+    color: rgb(137, 139, 251);
+    z-index: 1;
+    flex-shrink: 0;
+    transition: color 0.3s ease;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+input:checked + .slider {
+    background-color: var(--accent-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+
+/* ============================================================
+   БИБЛИОТЕКА ИГР
+   ============================================================ */
+.library_game{
+    display: grid;
+    grid-template-areas: 
+    "name"
+    "filters"
+    "library";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;   /* ✅ name и filters по контенту */
+    padding: 15px 20px;                   /* ✅ отступы 20px, не 50px */
+    gap: 10px;        
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.name{
+    grid-area: name;
+    font-family: 'Inter';
+    font-size: 18px;
+    color: #f2f1f5FF;
+    font-weight: 400;
+}
+
+.filters{
+    grid-area: filters;
+    display: flex;
+    gap: 15px;
+}
+
+.library{
+    grid-area: library;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 15px;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px;
+}
+
+.filters_button{
+    font-family: 'Inter';
+    font-size: 13px;
+    font-weight: 400;
+    color: #9992a3FF;
+    background: #1f2240FF;
+    border-radius: 16px;
+    padding: 7px 10px;
+    text-align: center;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    height: fit-content;
+    box-sizing: border-box;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.filters_button:hover {
+    transform: scale(1.05);
+}
+
+.filters_button.active{
+    background: #6243baFF;
+    color: #ffffffFF;
+}
+
+.library::-webkit-scrollbar {
+    width: 6px;
+}
+
+.library::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+}
+
+.library::-webkit-scrollbar-thumb {
+    background: #1f2240;
+    border-radius: 3px;
+    transition: background 0.3s ease;
+}
+
+.library::-webkit-scrollbar-thumb:hover {
+    background: #6243ba;
+}
+
+.game{
+    display: grid;
+    grid-template-areas: 
+    "img"
+    "name"
+    "info"
+    "button_more";
+    grid-template-columns: 1f;
+    grid-template-rows: 180px auto auto auto;
+    background: #13192bFF;
+    border-radius: 12px;
+    padding: 15px;
+    gap: 10px;
+    flex: 0 0 calc((100% - 30%) / 3);
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.img{
+    grid-area: img;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;       /*  заполняет, обрезая */
+    display: block;
+    border-radius: 8px;
+}
+
+.name{
+    grid-area: name;
+}
+
+.info{
+    grid-area: info;
+    font-family: 'inter';
+    color: #9992a3FF;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.button_more{
+    grid-area: button_more;
+    color: #ffffffFF;
+    font-family: 'Inter';
+    font-size: 12px;
+    font-weight: 400;
+    background: #6243baFF;
+    border-radius: 8px;
+    padding: 5px;
+    text-align: center;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.button_more:hover {
+    transform: scale(1.05);
+}
