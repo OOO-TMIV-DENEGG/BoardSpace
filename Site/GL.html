@@ -6,6 +6,7 @@
     </head>
 
     <body>
+
         <!-- ШАПКА -->
         <div class="heading">
             <div class="logo">
@@ -34,6 +35,11 @@
                     </span>
                 </label>
             </div>
+
+            <a href="#" class="user-profile">
+                <img src="user_w.png" class="user-icon" alt="Профиль">
+                <span>User</span>
+            </a>
         </div>
 
         <!-- ОСНОВНАЯ ЧАСТЬ -->
@@ -51,11 +57,12 @@
                             </div>
 
                             <div class="button_hero">
-                                <button type="button" class="hero_butten_1">
+                                <button type="button" class="hero_butten_1" id="open-poster">
                                     <img src="cal_w.png" class="hero_butten_icon">
                                     Смотреть афишу
                                 </button>
-                               <a href="Library.html" class="hero_butten_2">
+
+                                <a href="Library.html" class="hero_butten_2">
                                     <img src="dice_a.png" class="hero_butten_icon">
                                     Посмотреть игры
                                 </a>
@@ -71,71 +78,219 @@
                         <div class="poster">
                             <p class="text_game_poster1">Афиша игротек</p>
 
-                                <div class="game_poster_">
-                                    <div class="game_poster_filters">Все</div>
-                                    <div class="game_poster_filters">Сегодня</div>
-                                    <div class="game_poster_filters">Завтра</div>
-                                    <div class="game_poster_filters">На выходных</div>
-                                </div>
+                            <div class="game_poster_">
+                                <div class="game_poster_filters" data-filter="all">Все</div>
+                                <div class="game_poster_filters" data-filter="today">Сегодня</div>
+                                <div class="game_poster_filters" data-filter="tomorrow">Завтра</div>
+                                <div class="game_poster_filters" data-filter="weekend">На выходных</div>
+                            </div>
 
                             <div class="button_filters">
-                                    <img src="filter_d.png" class="game_poster_img1">
-                                    Фильтры
+                                <img src="filter_d.png" class="game_poster_img1">
+                                Фильтры
                             </div>
                         </div>
 
                         <div class="game">
-                            <div class="game_block_poster">
+
+                            <!-- 1. D&D -->
+                            <div class="game_block_poster" data-date="2026-10-12">
                                 <div class="poster_img">
                                     <img src="pr.jpg" class="poster_imgg">
                                 </div>
+
                                 <div class="poster_info">
                                     <p class="poster_text">D&D Проклятие Страда</p>
+
                                     <img src="user_d.png" class="poster_img_info1">
                                     <p class="poster_text1">Ведущий: Игорь</p>
+
                                     <img src="clock_d.png" class="poster_img_info2">
                                     <p class="poster_text2"> Сб, 12 сентября • 18:00</p>
+
                                     <img src="users_g.png" class="poster_img_info3">
                                     <p class="poster_text3">Свободно 3 из 6 мест</p>
                                 </div>
+
                                 <div class="poster_butten">Записаться</div>
                             </div>
-                            <div class="game_block_poster">
+
+                            <!-- 2. Мафия -->
+                            <div class="game_block_poster" data-date="2026-10-12">
                                 <div class="poster_img">
                                     <img src="mf.jpg" class="poster_imgg">
                                 </div>
+
                                 <div class="poster_info">
                                     <p class="poster_text">Мафия</p>
+
                                     <img src="user_d.png" class="poster_img_info1">
                                     <p class="poster_text1">Ведущий: Аня</p>
+
                                     <img src="clock_d.png" class="poster_img_info2">
                                     <p class="poster_text2"> Сб, 12 сентября • 19:00</p>
+
                                     <img src="users_g.png" class="poster_img_info3">
                                     <p class="poster_text3">Свободно 5 из 8 мест</p>
                                 </div>
+
                                 <div class="poster_butten">Записаться</div>
                             </div>
-                            <div class="game_block_poster">
+
+                            <!-- 3. Покорение Марса -->
+                            <div class="game_block_poster" data-date="2026-10-13">
                                 <div class="poster_img">
                                     <img src="mr.jpg" class="poster_imgg">
                                 </div>
+
                                 <div class="poster_info">
                                     <p class="poster_text">Покорение Марса</p>
+
                                     <img src="user_d.png" class="poster_img_info1">
                                     <p class="poster_text1">Ведущий: Дима</p>
+
                                     <img src="clock_d.png" class="poster_img_info2">
                                     <p class="poster_text2"> Сб, 13 сентября • 15:00</p>
+
                                     <img src="users_g.png" class="poster_img_info3">
                                     <p class="poster_text3">Свободно 1 из 4 мест</p>
                                 </div>
+
                                 <div class="poster_butten">Записаться</div>
                             </div>
-                            <div class="game_block_poster">...</div>   <!-- 1 -->
-                            <div class="game_block_poster">...</div>   <!-- 2 -->
-                            <div class="game_block_poster">...</div>   <!-- 3 -->
-                            <div class="game_block_poster">...</div>   <!-- 4 — новый ряд -->
-                            <div class="game_block_poster">...</div>   <!-- 5 -->
-                            <div class="game_block_poster">...</div>   <!-- 6 -->
+
+                            <!-- 4. D&D -->
+                            <div class="game_block_poster" data-date="2026-10-18">
+                                <div class="poster_img">
+                                    <img src="pr.jpg" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">D&D Проклятие Страда</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Игорь</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Сб, 18 сентября • 18:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 4 из 6 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                            <!-- 5. Мафия -->
+                            <div class="game_block_poster" data-date="2026-10-19">
+                                <div class="poster_img">
+                                    <img src="mf.jpg" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">Мафия</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Аня</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Вс, 19 сентября • 19:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 2 из 8 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                            <!-- 6. Колонизаторы -->
+                            <div class="game_block_poster" data-date="2026-10-20">
+                                <div class="poster_img">
+                                    <img src="Kol.png" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">Колонизаторы</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Дима</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Пн, 20 сентября • 17:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 2 из 4 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                            <!-- 7. D&D -->
+                            <div class="game_block_poster" data-date="2026-10-25">
+                                <div class="poster_img">
+                                    <img src="pr.jpg" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">D&D Проклятие Страда</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Игорь</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Сб, 25 сентября • 18:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 5 из 6 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                            <!-- 8. Мафия -->
+                            <div class="game_block_poster" data-date="2026-10-26">
+                                <div class="poster_img">
+                                    <img src="mf.jpg" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">Мафия</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Аня</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Вс, 26 сентября • 19:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 3 из 8 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                            <!-- 9. Покорение Марса -->
+                            <div class="game_block_poster" data-date="2026-10-27">
+                                <div class="poster_img">
+                                    <img src="mr.jpg" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">Покорение Марса</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Дима</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Пн, 27 сентября • 15:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 2 из 4 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
                         </div>
                     </div>
 
@@ -145,15 +300,16 @@
                         <!-- Ближайшие игротеки -->
                         <div class="upcoming_games">
                             <p class="upcoming_games_text1">Ближайшие игротеки</p>
-                            <a class="upcoming_games_link">→ все</a>
+                            <a class="upcoming_games_link" id="open-poster-2">→ все</a>
 
-                            <!-- Первая строка -->
                             <div class="row1">
-                                <img class="upcoming_games_img" src="dice_a.png">
+                                <img class="upcoming_games_img" src="pr.jpg">
+
                                 <div class="date_upcomug_games">
                                     <p class="date_text1">12</p>
                                     <p class="date_text2">СЕН</p>
                                 </div>
+
                                 <div class="info_upcoming_games">
                                     <p class="info_text1">D&D: Проклятие Страда</p>
                                     <p class="info_text2">Ведущий: Игорь</p>
@@ -162,13 +318,14 @@
                                 </div>
                             </div>
 
-                            <!-- Вторая строка -->
                             <div class="row2">
-                                <img class="upcoming_games_img" src="dice_a.png">
+                                <img class="upcoming_games_img" src="mf.jpg">
+
                                 <div class="date_upcomug_games">
                                     <p class="date_text1">12</p>
                                     <p class="date_text2">СЕН</p>
                                 </div>
+
                                 <div class="info_upcoming_games">
                                     <p class="info_text1">Мафия</p>
                                     <p class="info_text2">Ведущий: Аня</p>
@@ -182,46 +339,56 @@
                         <div class="beginner">
                             <p class="beginner_text1">Новичок в клубе?</p>
                             <p class="beginner_text2">Не стесняйтесь! У нас дружелюбная атмосфера и всегда помогут разобраться в правилах.</p>
-                            <img src="users_a.png" class="beginner_img">    
+                            <img src="users_a.png" class="beginner_img">
                         </div>
 
                         <!-- Коллекция игр -->
                         <div class="game_collection">
                             <p class="text_game_collection">Наша коллекция игр</p>
-                            <p class="link_game_collection">→ все</p>
+                            <a href="Library.html" class="link_game_collection">→ все</a>
+
                             <div class="carousel_game_collection">
+
                                 <div class="game_page">
-                                    <img src="dice_a.png" class="game_page_img">
-                                    <p class="game_page_text">Название игры</p>
+                                    <img src="mr.jpg" class="game_page_img">
+                                    <p class="game_page_text">Покорение Марса</p>
                                 </div>
+
                                 <div class="game_page">
-                                    <img src="dice_a.png" class="game_page_img">
-                                    <p class="game_page_text">Название игры</p>
+                                    <img src="Kr.avif" class="game_page_img">
+                                    <p class="game_page_text">Каркасон</p>
                                 </div>
+
                                 <div class="game_page">
-                                    <img src="dice_a.png" class="game_page_img">
-                                    <p class="game_page_text">Название игры</p>
+                                    <img src="7.jpg" class="game_page_img">
+                                    <p class="game_page_text">7 Wonders</p>
                                 </div>
+
                                 <div class="game_page">
-                                    <img src="dice_a.png" class="game_page_img">
-                                    <p class="game_page_text">Название игры</p>
+                                    <img src="Kol.png" class="game_page_img">
+                                    <p class="game_page_text">Колонизаторы</p>
                                 </div>
+
                                 <div class="game_page">
-                                    <img src="dice_a.png" class="game_page_img">
-                                    <p class="game_page_text">Название игры</p>
+                                    <img src="mf.jpg" class="game_page_img">
+                                    <p class="game_page_text">Мафия</p>
                                 </div>
+
                                 <div class="game_page">
-                                    <img src="dice_a.png" class="game_page_img">
-                                    <p class="game_page_text">Название игры</p>
+                                    <img src="pr.jpg" class="game_page_img">
+                                    <p class="game_page_text">D&D: Проклятие Страда</p>
                                 </div>
+
                                 <div class="game_page">
-                                    <img src="dice_a.png" class="game_page_img">
-                                    <p class="game_page_text">Название игры</p>
+                                    <img src="d.webp" class="game_page_img">
+                                    <p class="game_page_text">Дикоросы</p>
                                 </div>
+
                                 <div class="game_page">
-                                    <img src="dice_a.png" class="game_page_img">
-                                    <p class="game_page_text">Название игры</p>
+                                    <img src="cod.jpg" class="game_page_img">
+                                    <p class="game_page_text">Кодовые имена</p>
                                 </div>
+
                             </div>
                         </div>
                     </div>
@@ -231,9 +398,51 @@
 
             <!-- Особенности -->
             <div class="features">
+                <div class="feature-item">
+                    <img src="users_a.png" class="feature-icon" alt="Новые знакомства">
+                    <div class="feature-text">
+                        <div class="feature-title">Новые знакомства</div>
+                        <div class="feature-desc">Приходи один или с друзьями — тут всегда рады новым игрокам.</div>
+                    </div>
+                </div>
 
+                <div class="feature-item">
+                    <img src="dice_a.png" class="feature-icon" alt="Большая коллекция игр">
+                    <div class="feature-text">
+                        <div class="feature-title">Большая коллекция игр</div>
+                        <div class="feature-desc">Более 200 настолок на любой вкус и компанию.</div>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <img src="trophy_a.png" class="feature-icon" alt="Опытные ведущие">
+                    <div class="feature-text">
+                        <div class="feature-title">Опытные ведущие</div>
+                        <div class="feature-desc">Наши ведущие помогут освоить любую игру и создадут атмосферу.</div>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <img src="cal_a.png" class="feature-icon" alt="Регулярные игротеки">
+                    <div class="feature-text">
+                        <div class="feature-title">Регулярные игротеки</div>
+                        <div class="feature-desc">Каждую неделю — новые игры и новые приключения.</div>
+                    </div>
+                </div>
             </div>
         </div>
+
+        <!-- МОДАЛКА «Все афиши» -->
+        <div class="poster-modal-overlay" id="poster-modal">
+            <div class="poster-modal">
+                <button class="poster-modal-close" id="poster-modal-close">×</button>
+                <h2 class="poster-modal-title">Все афиши</h2>
+                <div class="poster-modal-list" id="poster-modal-list">
+                    <!-- карточки добавятся автоматически -->
+                </div>
+            </div>
+        </div>
+
         <script src="GL_js.js"></script>
     </body>
 </html>

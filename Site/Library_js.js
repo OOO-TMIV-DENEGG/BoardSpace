@@ -3,6 +3,7 @@
    ============================================================ */
 
 const filters_cards = document.querySelectorAll(".filters_button");
+const games = document.querySelectorAll(".game");
 
 if (filters_cards.length > 0) {
     filters_cards[0].classList.add("active");
@@ -10,8 +11,21 @@ if (filters_cards.length > 0) {
 
 filters_cards.forEach(card => {
     card.addEventListener("click", () => {
+        // Подсветка
         filters_cards.forEach(c => c.classList.remove("active"));
         card.classList.add("active");
+
+        // Фильтрация
+        const filter = card.dataset.filter;
+
+        games.forEach(game => {
+            const categories = game.dataset.category.split(" ");
+            if (filter === "all" || categories.includes(filter)) {
+                game.style.display = "grid";   // показать
+            } else {
+                game.style.display = "none";   // скрыть
+            }
+        });
     });
 });
 
@@ -55,7 +69,7 @@ buttons.forEach(btn => {
 
         document.getElementById("modal-title").textContent = btn.dataset.title;
 
-        // ТЕГИ с цветами
+        // Теги с цветами
         const tag1 = document.getElementById("modal-tag1");
         tag1.textContent = btn.dataset.tag1;
         tag1.className = "modal-tag " + getTagClass(btn.dataset.tag1);
