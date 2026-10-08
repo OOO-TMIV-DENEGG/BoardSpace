@@ -1,26 +1,32 @@
+<!DOCTYPE html>
 <html>
     <head>
         <title>BoardSpace</title>
         <link rel="stylesheet" href="style_GL.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </head>
+
     <body>
+        <!-- ШАПКА -->
         <div class="heading">
             <div class="logo">
                 <img src="dice_a.png" class="logo-img">
             </div>
+
             <div class="logo-text">
                 <span class="brand-name">BoardSpace</span>
                 <span class="brand-subtitle">клуб настольных игр</span>
             </div>
+
             <nav class="links">
-                <a href="#" class="active">Афиша</a>
-                <a href="#">Игры</a>
+                <a href="GL.html" class="active">Афиша</a>
+                <a href="Library.html">Игры</a>
                 <a href="#">О клубе</a>
                 <a href="#">Правила</a>
                 <a href="#">Контакты</a>
             </nav>
-             <div class="theme-switch-wrapper">
+
+            <div class="theme-switch-wrapper">
                 <label class="theme-switch" for="theme-toggle">
                     <input type="checkbox" id="theme-toggle" />
                     <span class="slider round">
@@ -29,32 +35,241 @@
                     </span>
                 </label>
             </div>
+
+            <a href="#" class="user-profile">
+                <img src="user_w.png" class="user-icon" alt="Профиль">
+                <span>User</span>
+            </a>
         </div>
+
+        <!-- ОСНОВНАЯ ЧАСТЬ -->
         <div class="grid_osn">
             <div class="center">
                 <div class="grid_center">
-                    <div class="hero">
 
+                    <!-- Hero -->
+                    <div class="hero">
+                        <div class="hero_grid">
+                            <div class="text_hero">
+                                <h1 class="text_hero_1">Игротеки. Люди. Настолки.</h1>
+                                <h1 class="text_hero_2">Твоё место за столом ждёт!</h1>
+                                <p class="text_hero_3">BoardSpace — это клуб настольных игр для тех, кто хочет играть, общаться и открывать новое.</p>
+                            </div>
+
+                            <div class="button_hero">
+                                <button type="button" class="hero_butten_1">
+                                    <img src="cal_w.png" class="hero_butten_icon">
+                                    Смотреть афишу
+                                </button>
+                                <button type="button" class="hero_butten_2">
+                                    <img src="dice_a.png" class="hero_butten_icon">
+                                    Посмотреть игры
+                                </button>
+                            </div>
+
+                            <div class="image_hero"></div>
+                        </div>
                     </div>
+
+                    <!-- Постер игры -->
                     <div class="game_poster">
 
+                        <div class="poster">
+                            <p class="text_game_poster1">Афиша игротек</p>
+
+                                <div class="game_poster_">
+                                    <div class="game_poster_filters">Все</div>
+                                    <div class="game_poster_filters">Сегодня</div>
+                                    <div class="game_poster_filters">Завтра</div>
+                                    <div class="game_poster_filters">На выходных</div>
+                                </div>
+
+                            <div class="button_filters">
+                                    <img src="filter_d.png" class="game_poster_img1">
+                                    Фильтры
+                            </div>
+                        </div>
+
+                        <div class="game">
+                            <div class="game_block_poster">
+                                <div class="poster_img">
+                                    <img src="pr.jpg" class="poster_imgg">
+                                </div>
+                                <div class="poster_info">
+                                    <p class="poster_text">D&D Проклятие Страда</p>
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Игорь</p>
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Сб, 12 сентября • 18:00</p>
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 3 из 6 мест</p>
+                                </div>
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+                            <div class="game_block_poster">
+                                <div class="poster_img">
+                                    <img src="mf.jpg" class="poster_imgg">
+                                </div>
+                                <div class="poster_info">
+                                    <p class="poster_text">Мафия</p>
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Аня</p>
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Сб, 12 сентября • 19:00</p>
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 5 из 8 мест</p>
+                                </div>
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+                            <div class="game_block_poster">
+                                <div class="poster_img">
+                                    <img src="mr.jpg" class="poster_imgg">
+                                </div>
+                                <div class="poster_info">
+                                    <p class="poster_text">Покорение Марса</p>
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Дима</p>
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Сб, 13 сентября • 15:00</p>
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 1 из 4 мест</p>
+                                </div>
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+                            <div class="game_block_poster">...</div>   <!-- 1 -->
+                            <div class="game_block_poster">...</div>   <!-- 2 -->
+                            <div class="game_block_poster">...</div>   <!-- 3 -->
+                            <div class="game_block_poster">...</div>   <!-- 4 — новый ряд -->
+                            <div class="game_block_poster">...</div>   <!-- 5 -->
+                            <div class="game_block_poster">...</div>   <!-- 6 -->
+                        </div>
                     </div>
+
+                    <!-- Боковая панель -->
                     <div class="grid_side_panel">
+
+                        <!-- Ближайшие игротеки -->
                         <div class="upcoming_games">
+                            <p class="upcoming_games_text1">Ближайшие игротеки</p>
+                            <a class="upcoming_games_link">→ все</a>
 
+                            <!-- Первая строка -->
+                            <div class="row1">
+                                <img class="upcoming_games_img" src="dice_a.png">
+                                <div class="date_upcomug_games">
+                                    <p class="date_text1">12</p>
+                                    <p class="date_text2">СЕН</p>
+                                </div>
+                                <div class="info_upcoming_games">
+                                    <p class="info_text1">D&D: Проклятие Страда</p>
+                                    <p class="info_text2">Ведущий: Игорь</p>
+                                    <p class="info_text2">Суббота, 12 сентября в 18:00</p>
+                                    <p class="info_text_players">3 / 6 мест</p>
+                                </div>
+                            </div>
+
+                            <!-- Вторая строка -->
+                            <div class="row2">
+                                <img class="upcoming_games_img" src="dice_a.png">
+                                <div class="date_upcomug_games">
+                                    <p class="date_text1">12</p>
+                                    <p class="date_text2">СЕН</p>
+                                </div>
+                                <div class="info_upcoming_games">
+                                    <p class="info_text1">Мафия</p>
+                                    <p class="info_text2">Ведущий: Аня</p>
+                                    <p class="info_text2">Суббота, 12 сентября в 19:00</p>
+                                    <p class="info_text_players">5 / 8 мест</p>
+                                </div>
+                            </div>
                         </div>
+
+                        <!-- Новичок? -->
                         <div class="beginner">
-
+                            <p class="beginner_text1">Новичок в клубе?</p>
+                            <p class="beginner_text2">Не стесняйтесь! У нас дружелюбная атмосфера и всегда помогут разобраться в правилах.</p>
+                            <img src="users_a.png" class="beginner_img">    
                         </div>
+
+                        <!-- Коллекция игр -->
                         <div class="game_collection">
-
+                            <p class="text_game_collection">Наша коллекция игр</p>
+                            <p class="link_game_collection">→ все</p>
+                            <div class="carousel_game_collection">
+                                <div class="game_page">
+                                    <img src="dice_a.png" class="game_page_img">
+                                    <p class="game_page_text">Название игры</p>
+                                </div>
+                                <div class="game_page">
+                                    <img src="dice_a.png" class="game_page_img">
+                                    <p class="game_page_text">Название игры</p>
+                                </div>
+                                <div class="game_page">
+                                    <img src="dice_a.png" class="game_page_img">
+                                    <p class="game_page_text">Название игры</p>
+                                </div>
+                                <div class="game_page">
+                                    <img src="dice_a.png" class="game_page_img">
+                                    <p class="game_page_text">Название игры</p>
+                                </div>
+                                <div class="game_page">
+                                    <img src="dice_a.png" class="game_page_img">
+                                    <p class="game_page_text">Название игры</p>
+                                </div>
+                                <div class="game_page">
+                                    <img src="dice_a.png" class="game_page_img">
+                                    <p class="game_page_text">Название игры</p>
+                                </div>
+                                <div class="game_page">
+                                    <img src="dice_a.png" class="game_page_img">
+                                    <p class="game_page_text">Название игры</p>
+                                </div>
+                                <div class="game_page">
+                                    <img src="dice_a.png" class="game_page_img">
+                                    <p class="game_page_text">Название игры</p>
+                                </div>
+                            </div>
                         </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Особенности -->
+            <div class="features">
+                <div class="feature-item">
+                    <img src="users_a.png" class="feature-icon" alt="Новые знакомства">
+                    <div class="feature-text">
+                        <div class="feature-title">Новые знакомства</div>
+                        <div class="feature-desc">Приходи один или с друзьями — тут всегда рады новым игрокам.</div>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <img src="dice_a.png" class="feature-icon" alt="Большая коллекция игр">
+                    <div class="feature-text">
+                        <div class="feature-title">Большая коллекция игр</div>
+                        <div class="feature-desc">Более 200 настолок на любой вкус и компанию.</div>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <img src="trophy_a.png" class="feature-icon" alt="Опытные ведущие">
+                    <div class="feature-text">
+                        <div class="feature-title">Опытные ведущие</div>
+                        <div class="feature-desc">Наши ведущие помогут освоить любую игру и создадут атмосферу.</div>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <img src="cal_a.png" class="feature-icon" alt="Регулярные игротеки">
+                    <div class="feature-text">
+                        <div class="feature-title">Регулярные игротеки</div>
+                        <div class="feature-desc">Каждую неделю — новые игры и новые приключения.</div>
                     </div>
                 </div>
             </div>
-            <div class="features">
-
-            </div>
         </div>
+        <script src="GL_js.js"></script>
     </body>
 </html>
