@@ -301,6 +301,14 @@ input:checked + .slider:before {
     box-sizing: border-box;
 }
 
+.img_wrapper {
+    position: relative;    /* ✅ точка отсчёта для таблички */
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
 .img{
     grid-area: img;
     width: 100%;
@@ -308,6 +316,37 @@ input:checked + .slider:before {
     object-fit: cover;       /*  заполняет, обрезая */
     display: block;
     border-radius: 8px;
+}
+
+.game_tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #ffffff;
+    font-family: 'Inter';
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    z-index: 1;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.tag_strategy {
+    background: rgba(98, 67, 186, 0.9);
+}
+
+.tag_family {
+    background: rgba(120, 201, 90, 0.9);
+}
+
+.tag_party {
+    background: rgba(230, 130, 60, 0.9);
+}
+
+.tag_rpg {
+    background: rgba(200, 60, 90, 0.9);
 }
 
 .name{
@@ -332,9 +371,297 @@ input:checked + .slider:before {
     border-radius: 8px;
     padding: 5px;
     text-align: center;
+    cursor: pointer;
     transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
 }
 
 .button_more:hover {
     transform: scale(1.05);
+}
+
+
+/* ============================================================
+   МОДАЛЬНОЕ ОКНО
+   ============================================================ */
+
+/* Затемнение фона */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Само окно */
+.modal {
+    background: #13192b;
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 800px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal {
+    transform: scale(1);
+}
+
+/* Скроллбар внутри окна */
+.modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal::-webkit-scrollbar-thumb {
+    background: #32294b;
+    border-radius: 3px;
+}
+
+.modal::-webkit-scrollbar-thumb:hover {
+    background: #6243ba;
+}
+
+/* Сетка: картинка + инфо */
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 25px;
+}
+
+/* Левая часть */
+.modal-left {
+    position: relative;         /* ✅ для absolute внутри */
+    width: 100%;
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+/* Фон с картинкой и градиентом */
+.modal-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.4;                /* ✅ прозрачность */
+    
+    /* ✅ градиент к краям в полную прозрачность */
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    z-index: 1;
+}
+
+.modal-img {
+    position: relative;
+    max-width: 90%;              /* ✅ не больше 90% ширины */
+    max-height: 90%;             /* ✅ не больше 90% высоты */
+    width: auto;
+    height: auto;
+    object-fit: contain;         /* ✅ не обрезается */
+    display: block;
+    border-radius: 8px;
+    z-index: 2; 
+}
+
+/* Правая часть */
+.modal-right {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Заголовок */
+.modal-title {
+    font-family: 'Inter';
+    color: #f2f1f5FF;
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+/* Теги */
+.modal-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.modal-tag {
+    display: inline-block;
+    color: #ffffff;
+    font-family: 'Inter';
+    font-size: 12px;
+    font-weight: 400;
+    padding: 5px 12px;
+    border-radius: 6px;                 /* ✅ скругление 6px */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-tag.tag_strategy { background: rgba(98, 67, 186, 0.9); }   /* Стратегия — фиолетовый */
+.modal-tag.tag_family   { background: rgba(120, 201, 90, 0.9); }  /* Семейная — зелёный */
+.modal-tag.tag_party    { background: rgba(230, 130, 60, 0.9); }  /* Вечеринка — оранжевый */
+.modal-tag.tag_rpg      { background: rgba(200, 60, 90, 0.9); }   /* Ролевая — красный */
+
+.modal-tag.tag_easy   { background: rgba(120, 201, 90, 0.9); }  /* Лёгкие — зелёный */
+.modal-tag.tag_medium { background: rgba(98, 67, 186, 0.9); }   /* Средние — фиолетовый */
+.modal-tag.tag_hard   { background: rgba(200, 60, 90, 0.9); }   /* Сложные — красный */
+
+/* Описание */
+.modal-text {
+    font-family: 'Inter';
+    color: #9992a3FF;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Подзаголовок "Особенности" */
+.modal-subtitle {
+    font-family: 'Inter';
+    color: #f2f1f5FF;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+/* Список особенностей */
+.modal-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.modal-features li {
+    font-family: 'Inter';
+    color: #9992a3FF;
+    font-size: 13px;
+    padding: 4px 0 4px 20px;
+    position: relative;
+}
+
+.modal-features li::before {
+    content: "•";
+    color: #6243ba;
+    position: absolute;
+    left: 5px;
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* Сетка инфо-карточек */
+.modal-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.modal-info-card {
+    background: #1f2240;
+    border-radius: 8px;
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.modal-info-label {
+    font-family: 'Inter';
+    color: #9992a3FF;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.modal-info-value {
+    font-family: 'Inter';
+    color: #f2f1f5FF;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Футер: кнопка + места */
+.modal-footer {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: auto;
+}
+
+.modal-btn {
+    background: #6243ba;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 30px;
+    font-family: 'Inter';
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.modal-btn:hover {
+    transform: scale(1.05);
+    background: #7b51d3;
+}
+
+.modal-seats {
+    font-family: 'Inter';
+    color: #78c95a;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* Кнопка закрытия × */
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #1f2240;
+    border: none;
+    color: #9992a3;
+    font-size: 22px;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: color 0.3s ease, background 0.3s ease;
+    z-index: 2;
+}
+
+.modal-close:hover {
+    color: #ffffff;
+    background: #32294b;
 }

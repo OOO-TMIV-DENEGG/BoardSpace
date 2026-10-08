@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <title>BoardSpace</title>
         <link rel="stylesheet" href="style_Library.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </head>
@@ -43,56 +44,285 @@
                 <div class="filters_button">Стратегии</div>
                 <div class="filters_button">Семейные</div>
                 <div class="filters_button">Вечеринки</div>
-                <div class="filters_button">Кооперативные</div>
+                <div class="filters_button" id="open_modal">Кооперативные</div>
             </div>
             <div class="library">
+
+                <!-- 1. Покорение Марса -->
                 <div class="game">
-                    <img src="mr.jpg" class="img">
+                    <div class="img_wrapper">
+                        <img src="mr.jpg" class="img">
+                        <span class="game_tag tag_strategy">Стратегия</span>
+                    </div>
                     <p class="name">Покорение Марса</p>
                     <p class="info">1–5 игроков · 90–120 мин</p>
-                    <div  class="button_more">Подробнее</div>
+                    <div class="button_more"
+                        data-title="Покорение Марса"
+                        data-img="mr.jpg"
+                        data-tag1="Стратегия"
+                        data-tag2="Средние"
+                        data-text="Стратегия терраформирования Красной планеты. Каждый игрок возглавляет корпорацию, развивает инфраструктуру и вкладывает ресурсы в общие проекты: повышение температуры, создание океанов, строительство городов и озеленение поверхности."
+                        data-feature1="От 1 до 5 игроков"
+                        data-feature2="Научитесь за 15 минут"
+                        data-feature3="Есть одиночный режим"
+                        data-feature4="Сотни проектов и карт событий"
+                        data-players="1–5"
+                        data-time="90–120 мин"
+                        data-age="12+"
+                        data-difficulty="Средняя"
+                        data-seats="5 / 8 мест свободно">
+                        Подробнее
+                    </div>
                 </div>
+
+                <!-- 2. Каркасон -->
                 <div class="game">
-                    <img src="Kr.avif" class="img">
+                    <div class="img_wrapper">
+                        <img src="Kr.avif" class="img">
+                        <span class="game_tag tag_family">Семейная</span>
+                    </div>
                     <p class="name">Каркасон</p>
                     <p class="info">2–5 игроков · 35–45 мин</p>
-                    <div  class="button_more">Подробнее</div>
+                    <div class="button_more"
+                        data-title="Каркасон"
+                        data-img="Kr.avif"
+                        data-tag1="Семейная"
+                        data-tag2="Лёгкие"
+                        data-text="Классическая игра про выкладывание тайлов. Игроки строят города, дороги и монастыри, размещая фигурки на карте и захватывая территории."
+                        data-feature1="От 2 до 5 игроков"
+                        data-feature2="Правила за 5 минут"
+                        data-feature3="Подходит для семьи"
+                        data-feature4="Десятки дополнений"
+                        data-players="2–5"
+                        data-time="35–45 мин"
+                        data-age="8+"
+                        data-difficulty="Лёгкая"
+                        data-seats="3 / 5 мест свободно">
+                        Подробнее
+                    </div>
                 </div>
+
+                <!-- 3. 7 Wonders -->
                 <div class="game">
-                    <img src="7.jpg" class="img">
+                    <div class="img_wrapper">
+                        <img src="7.jpg" class="img">
+                        <span class="game_tag tag_strategy">Стратегия</span>
+                    </div>
                     <p class="name">7 Wonders</p>
                     <p class="info">2–7 игроков · 30 мин</p>
-                    <div  class="button_more">Подробнее</div>
+                    <div class="button_more"
+                        data-title="7 Wonders"
+                        data-img="7.jpg"
+                        data-tag1="Стратегия"
+                        data-tag2="Лёгкие"
+                        data-text="Карточная стратегия про развитие древних цивилизаций. Игроки строят чудеса света, развивают науку, торговлю и армию, соревнуясь за победу."
+                        data-feature1="От 2 до 7 игроков"
+                        data-feature2="Партии по 30 минут"
+                        data-feature3="Просто освоить новичку"
+                        data-feature4="Три эпохи развития"
+                        data-players="2–7"
+                        data-time="30 мин"
+                        data-age="10+"
+                        data-difficulty="Лёгкая"
+                        data-seats="4 / 7 мест свободно">
+                        Подробнее
+                    </div>
                 </div>
+
+                <!-- 4. Колонизаторы -->
                 <div class="game">
-                    <img src="Kol.png" class="img">
+                    <div class="img_wrapper">
+                        <img src="Kol.png" class="img">
+                        <span class="game_tag tag_strategy">Стратегия</span>
+                    </div>
                     <p class="name">Колонизаторы</p>
                     <p class="info">3–4 игроков · 120 мин</p>
-                    <div  class="button_more">Подробнее</div>
+                    <div class="button_more"
+                        data-title="Колонизаторы"
+                        data-img="Kol.png"
+                        data-tag1="Стратегия"
+                        data-tag2="Средние"
+                        data-text="Легендарная игра про освоение острова Катан. Игроки добывают ресурсы, строят города и дороги, торгуют друг с другом и борются за лучшие земли."
+                        data-feature1="От 3 до 4 игроков"
+                        data-feature2="Классика настольных игр"
+                        data-feature3="Живая торговля между игроками"
+                        data-feature4="Множество дополнений"
+                        data-players="3–4"
+                        data-time="120 мин"
+                        data-age="10+"
+                        data-difficulty="Средняя"
+                        data-seats="2 / 4 мест свободно">
+                        Подробнее
+                    </div>
                 </div>
+
+                <!-- 5. Мафия -->
                 <div class="game">
-                    <img src="mf.jpg" class="img">
+                    <div class="img_wrapper">
+                        <img src="mf.jpg" class="img">
+                        <span class="game_tag tag_party">Вечеринка</span>
+                    </div>
                     <p class="name">Мафия</p>
                     <p class="info">6–20 игроков · 30 мин</p>
-                    <div  class="button_more">Подробнее</div>
+                    <div class="button_more"
+                        data-title="Мафия"
+                        data-img="mf.jpg"
+                        data-tag1="Вечеринка"
+                        data-tag2="Лёгкие"
+                        data-text="Командная игра на общение и логику. Мирные жители пытаются вычислить мафию, а мафия — устранить всех мирных, не раскрыв себя."
+                        data-feature1="От 6 до 20 игроков"
+                        data-feature2="Идеально для компании"
+                        data-feature3="Партии по 30 минут"
+                        data-feature4="Ведущий в комплекте"
+                        data-players="6–20"
+                        data-time="30 мин"
+                        data-age="12+"
+                        data-difficulty="Лёгкая"
+                        data-seats="5 / 8 мест свободно">
+                        Подробнее
+                    </div>
                 </div>
+
+                <!-- 6. D&D: Проклятие Страда -->
                 <div class="game">
-                    <img src="pr.jpg" class="img">
+                    <div class="img_wrapper">
+                        <img src="pr.jpg" class="img">
+                        <span class="game_tag tag_rpg">Ролевая</span>
+                    </div>
                     <p class="name">D&D: Проклятие Страда</p>
                     <p class="info">3–5 игроков · 180 мин</p>
-                    <div  class="button_more">Подробнее</div>
+                    <div class="button_more"
+                        data-title="D&D: Проклятие Страда"
+                        data-img="pr.jpg"
+                        data-tag1="Ролевая"
+                        data-tag2="Сложные"
+                        data-text="Готическое приключение в мире Равенлофта. Игроки исследуют мрачный замок Страда фон Заровича, сражаются с монстрами и разгадывают тёмные тайны."
+                        data-feature1="От 3 до 5 игроков"
+                        data-feature2="Сюжет на много сессий"
+                        data-feature3="Готовые персонажи"
+                        data-feature4="Атмосфера хоррора"
+                        data-players="3–5"
+                        data-time="180 мин"
+                        data-age="16+"
+                        data-difficulty="Сложная"
+                        data-seats="3 / 6 мест свободно">
+                        Подробнее
+                    </div>
                 </div>
+
+                <!-- 7. Дикоросы -->
                 <div class="game">
-                    <img src="d.webp" class="img">
+                    <div class="img_wrapper">
+                        <img src="d.webp" class="img">
+                        <span class="game_tag tag_family">Семейная</span>
+                    </div>
                     <p class="name">Дикоросы</p>
                     <p class="info">1–5 игроков · 45 мин</p>
-                    <div  class="button_more">Подробнее</div>
+                    <div class="button_more"
+                        data-title="Дикоросы"
+                        data-img="d.webp"
+                        data-tag1="Семейная"
+                        data-tag2="Лёгкие"
+                        data-text="Уютная игра про сбор грибов и трав. Игроки гуляют по лесу, собирают дикоросы, готовят из них блюда и выполняют заказы."
+                        data-feature1="От 1 до 5 игроков"
+                        data-feature2="Спокойный геймплей"
+                        data-feature3="Красивые иллюстрации"
+                        data-feature4="Есть одиночный режим"
+                        data-players="1–5"
+                        data-time="45 мин"
+                        data-age="8+"
+                        data-difficulty="Лёгкая"
+                        data-seats="4 / 5 мест свободно">
+                        Подробнее
+                    </div>
                 </div>
+
+                <!-- 8. Кодовые имена -->
                 <div class="game">
-                    <img src="cod.jpg" class="img">
+                    <div class="img_wrapper">
+                        <img src="cod.jpg" class="img">
+                        <span class="game_tag tag_party">Вечеринка</span>
+                    </div>
                     <p class="name">Кодовые имена</p>
                     <p class="info">4–10 игроков · 15 мин</p>
-                    <div  class="button_more">Подробнее</div>
+                    <div class="button_more"
+                        data-title="Кодовые имена"
+                        data-img="cod.jpg"
+                        data-tag1="Вечеринка"
+                        data-tag2="Лёгкие"
+                        data-text="Командная игра на ассоциации. Капитан даёт подсказки из одного слова, а команда угадывает слова на поле, стараясь не попасть на чужие."
+                        data-feature1="От 4 до 10 игроков"
+                        data-feature2="Партии по 15 минут"
+                        data-feature3="Правила за 3 минуты"
+                        data-feature4="Подходит для больших компаний"
+                        data-players="4–10"
+                        data-time="15 мин"
+                        data-age="12+"
+                        data-difficulty="Лёгкая"
+                        data-seats="6 / 10 мест свободно">
+                        Подробнее
+                    </div>
+                </div>
+
+            </div>
+
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="modal">
+            <div class="modal">
+                <button class="modal-close" id="modal-close">×</button>
+
+                <div class="modal-grid">
+                    <!-- Левая часть: картинка -->
+                    <div class="modal-left">
+                        <div class="modal-bg" id="modal-bg"></div>
+                        <img class="modal-img" id="modal-img">
+                    </div>
+
+                    <!-- Правая часть: инфо -->
+                    <div class="modal-right">
+                        <h2 class="modal-title" id="modal-title"></h2>
+
+                        <div class="modal-tags">
+                            <span class="modal-tag" id="modal-tag1"></span>
+                            <span class="modal-tag" id="modal-tag2"></span>
+                        </div>
+
+                        <p class="modal-text" id="modal-text"></p>
+
+                        <h3 class="modal-subtitle">Особенности</h3>
+                        <ul class="modal-features">
+                            <li id="modal-feature1"></li>
+                            <li id="modal-feature2"></li>
+                            <li id="modal-feature3"></li>
+                            <li id="modal-feature4"></li>
+                        </ul>
+
+                        <div class="modal-info-grid">
+                            <div class="modal-info-card">
+                                <span class="modal-info-label">Игроки</span>
+                                <span class="modal-info-value" id="modal-players"></span>
+                            </div>
+                            <div class="modal-info-card">
+                                <span class="modal-info-label">Время</span>
+                                <span class="modal-info-value" id="modal-time"></span>
+                            </div>
+                            <div class="modal-info-card">
+                                <span class="modal-info-label">Возраст</span>
+                                <span class="modal-info-value" id="modal-age"></span>
+                            </div>
+                            <div class="modal-info-card">
+                                <span class="modal-info-label">Сложность</span>
+                                <span class="modal-info-value" id="modal-difficulty"></span>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button class="modal-btn">Записаться</button>
+                            <span class="modal-seats" id="modal-seats"></span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
