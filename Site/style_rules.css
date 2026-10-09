@@ -1,4 +1,6 @@
-/* Базовые стили */
+/* ============================================================
+   БАЗОВЫЕ СТИЛИ
+   ============================================================ */
 
 html, body {
     margin: 0;
@@ -29,7 +31,10 @@ body {
     font-display: swap;
 }
 
-/* Шапка */
+
+/* ============================================================
+   ШАПКА
+   ============================================================ */
 
 .heading {
     font-family: 'Inter';
@@ -177,7 +182,10 @@ input:checked + .slider:before {
     transform: translateX(24px);
 }
 
-/* Основная сетка */
+
+/* ============================================================
+   ОСНОВНАЯ СЕТКА
+   ============================================================ */
 
 .rules_container {
     display: grid;
@@ -232,7 +240,10 @@ input:checked + .slider:before {
     color: #ffffff;
 }
 
-/* Карточки */
+
+/* ============================================================
+   КАРТОЧКИ ПРАВИЛ
+   ============================================================ */
 
 .rules_list {
     grid-area: rules;
@@ -243,6 +254,7 @@ input:checked + .slider:before {
     min-height: 0;
     overflow-y: auto;
     padding-right: 8px;
+    padding-top: 8px;
 }
 
 .rules_list::-webkit-scrollbar {
@@ -353,4 +365,151 @@ input:checked + .slider:before {
 .button_more:hover {
     background: #714ed8;
     transform: scale(1.02);
+}
+
+
+/* ============================================================
+   МОДАЛКА ПРАВИЛА
+   ============================================================ */
+
+.rule-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.rule-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.rule-modal {
+    background: #13192b;
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.rule-modal-overlay.active .rule-modal {
+    transform: scale(1);
+}
+
+.rule-modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.rule-modal::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.rule-modal::-webkit-scrollbar-thumb {
+    background: #1f2240;
+    border-radius: 3px;
+}
+
+.rule-modal::-webkit-scrollbar-thumb:hover {
+    background: #6243ba;
+}
+
+.rule-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.rule-modal-badge {
+    background: rgba(98, 67, 186, 0.25);
+    color: #a48fff;
+    font-family: 'Inter';
+    font-weight: 700;
+    font-size: 14px;
+    padding: 5px 14px;
+    border-radius: 8px;
+}
+
+.rule-modal-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    opacity: 0.8;
+    margin-right: 50px;
+}
+
+.rule-modal-title {
+    font-family: 'Inter';
+    color: #f2f1f5;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.rule-modal-points {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rule-modal-points li {
+    font-family: 'Inter';
+    font-size: 14px;
+    color: #9992a3;
+    line-height: 1.6;
+    position: relative;
+    padding-left: 20px;
+}
+
+.rule-modal-points li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #6243ba;
+    font-size: 20px;
+    line-height: 1;
+    top: -2px;
+}
+
+.rule-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #1f2240;
+    border: none;
+    color: #9992a3;
+    font-size: 22px;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: color 0.3s ease, background 0.3s ease;
+    z-index: 2;
+}
+
+.rule-modal-close:hover {
+    color: #ffffff;
+    background: #32294b;
 }
