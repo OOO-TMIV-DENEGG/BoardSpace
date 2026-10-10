@@ -3,8 +3,10 @@
     <head>
         <title>BoardSpace - Игры</title>
         <link rel="icon" type="image/png" href="icon2.png">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="style_Library.css">
         <link rel="stylesheet" href="style_register.css">
+        <link rel="stylesheet" href="Mobal.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </head>
     <body>
@@ -20,7 +22,7 @@
                 <span class="brand-subtitle">клуб настольных игр</span>
             </div>
 
-            <nav class="links">
+            <nav class="links" id="mobile-menu">
                 <a href="GL.html">Афиша</a>
                 <a href="Library.html" class="active">Игры</a>
                 <a href="info.html">О клубе</a>
@@ -42,6 +44,8 @@
                 <img src="user_w.png" class="user-icon" alt="Профиль">
                 <span>User</span>
             </a>
+
+            <button class="burger" id="burger">☰</button>
         </div>
 
         <!-- БИБЛИОТЕКА ИГР -->
@@ -468,5 +472,6 @@
         <script src="Library_js.js"></script>
         <script src="register_js.js"></script>
         <script src="theme.js"></script>
+        <script src="burger_js.js"></script> 
     </body>
 </html>

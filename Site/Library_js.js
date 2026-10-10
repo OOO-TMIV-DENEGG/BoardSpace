@@ -18,12 +18,12 @@ filters_cards.forEach(card => {
         // Фильтрация
         const filter = card.dataset.filter;
 
-        games.forEach(game => {
+                games.forEach(game => {
             const categories = game.dataset.category.split(" ");
             if (filter === "all" || categories.includes(filter)) {
-                game.style.display = "grid";   // показать
+                game.classList.remove("hidden");   // показать
             } else {
-                game.style.display = "none";   // скрыть
+                game.classList.add("hidden");      // скрыть
             }
         });
     });

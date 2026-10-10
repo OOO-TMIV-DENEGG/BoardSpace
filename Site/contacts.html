@@ -7,44 +7,47 @@
     <link rel="stylesheet" href="style_register.css">
     <title>BoardSpace - Контакты</title>
     <link rel="stylesheet" href="style_contacts.css">
+    <link rel="stylesheet" href="Mobal.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
     <!-- ШАПКА -->
-    <div class="heading">
-        <div class="logo">
-            <img src="icon2.png" class="logo-img">
+        <div class="heading">
+            <div class="logo">
+                <img src="icon2.png" class="logo-img">
+            </div>
+
+            <div class="logo-text">
+                <span class="brand-name">BoardSpace</span>
+                <span class="brand-subtitle">клуб настольных игр</span>
+            </div>
+
+            <nav class="links" id="mobile-menu">
+                <a href="GL.html">Афиша</a>
+                <a href="Library.html">Игры</a>
+                <a href="info.html">О клубе</a>
+                <a href="rules.html">Правила</a>
+                <a href="contacts.html" class="active">Контакты</a>
+            </nav>
+
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch" for="theme-toggle">
+                    <input type="checkbox" id="theme-toggle" />
+                    <span class="slider round">
+                        <i class="fa-solid fa-sun"></i>
+                        <i class="fa-solid fa-moon"></i>
+                    </span>
+                </label>
+            </div>
+
+            <a href="#" class="user-profile">
+                <img src="user_w.png" class="user-icon" alt="Профиль">
+                <span>User</span>
+            </a>
+
+            <button class="burger" id="burger">☰</button>
         </div>
-
-        <div class="logo-text">
-            <span class="brand-name">BoardSpace</span>
-            <span class="brand-subtitle">клуб настольных игр</span>
-        </div>
-
-        <nav class="links">
-            <a href="GL.html">Афиша</a>
-            <a href="Library.html">Игры</a>
-            <a href="info.html">О клубе</a>
-            <a href="rules.html">Правила</a>
-            <a href="contacts.html" class="active">Контакты</a>
-        </nav>
-
-        <div class="theme-switch-wrapper">
-            <label class="theme-switch" for="theme-toggle">
-                <input type="checkbox" id="theme-toggle" />
-                <span class="slider round">
-                    <i class="fa-solid fa-sun"></i>
-                    <i class="fa-solid fa-moon"></i>
-                </span>
-            </label>
-        </div>
-
-        <a href="#" class="user-profile">
-            <img src="user_w.png" class="user-icon" alt="Профиль">
-            <span>User</span>
-        </a>
-    </div>
 
     <!-- ОСНОВНОЙ КОНТЕНТ -->
     <div class="contacts_container">
@@ -200,5 +203,6 @@
     <script src="contacts_js.js"></script>
     <script src="register_js.js"></script>
     <script src="theme.js"></script>
+    <script src="burger_js.js"></script> 
 </body>
 </html>

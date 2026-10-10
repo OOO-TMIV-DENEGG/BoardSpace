@@ -929,3 +929,8 @@ input:checked + .slider i {
     color: var(--text-main);
     background: var(--card-inner-hover);
 }
+
+/* Скрытая карточка (для фильтрации) */
+.library .game.hidden {
+    display: none !important;
+}

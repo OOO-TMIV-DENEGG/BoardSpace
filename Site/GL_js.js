@@ -72,28 +72,29 @@ posterFilters.forEach(filter => {
    ============================================================ */
 
 const posterModal = document.getElementById("poster-modal");
-const posterOpen = document.getElementById("open-poster");
 const posterClose = document.getElementById("poster-modal-close");
 const posterList = document.getElementById("poster-modal-list");
 
-posterOpen.addEventListener("click", () => {
-    // Очищаем список
+// Открытие — по клику на кнопку с id open-poster или open-poster-2
+document.addEventListener("click", (e) => {
+    const btn = e.target.closest("#open-poster, #open-poster-2");
+    if (!btn) return;
+
     posterList.innerHTML = "";
 
-    // Копируем все активные афиши
     posterCards.forEach(card => {
-        if (card.dataset.day === "past") return;   // прошедшие — пропускаем
-        if (!card.dataset.date) return;            // пустые заглушки — пропускаем
+        if (card.dataset.day === "past") return;
+        if (!card.dataset.date) return;
 
         const clone = card.cloneNode(true);
         clone.style.display = "grid";
         posterList.appendChild(clone);
     });
 
-    // Открываем
     posterModal.classList.add("active");
 });
 
+// Закрытие
 posterClose.addEventListener("click", () => {
     posterModal.classList.remove("active");
 });
@@ -110,24 +111,9 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
-document.getElementById("open-poster").addEventListener("click", openPosterModal);
-document.getElementById("open-poster-2").addEventListener("click", openPosterModal);
-
-function openPosterModal() {
-    posterList.innerHTML = "";
-    posterCards.forEach(card => {
-        if (card.dataset.day === "past") return;
-        if (!card.dataset.date) return;
-        const clone = card.cloneNode(true);
-        clone.style.display = "grid";
-        posterList.appendChild(clone);
-    });
-    posterModal.classList.add("active");
-}
-
 
 /* ============================================================
-   МОДАЛКА ЗАПИСИ
+   МОДАЛКА ЗАПИСИ (делегирование)
    ============================================================ */
 
 const bookingModal = document.getElementById("booking-modal");
@@ -135,31 +121,28 @@ const bookingClose = document.getElementById("booking-modal-close");
 const bookingForm = document.getElementById("booking-form");
 const bookingGameTitle = document.getElementById("booking-game-title");
 
-// Все кнопки "Записаться" на странице
-const bookingButtons = document.querySelectorAll(".poster_butten, .modal-btn");
+// Открытие — по клику на любую кнопку «Записаться»
+document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".poster_butten, .modal-btn");
+    if (!btn) return;
 
-bookingButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-        // Пытаемся узнать название игры
-        let gameTitle = "Игротека";
+    let gameTitle = "Игротека";
 
-        // Если кнопка в карточке афиши
-        const posterCard = btn.closest(".game_block_poster");
-        if (posterCard) {
-            const titleEl = posterCard.querySelector(".poster_text");
-            if (titleEl) gameTitle = titleEl.textContent;
-        }
+    // Если кнопка в карточке афиши
+    const posterCard = btn.closest(".game_block_poster");
+    if (posterCard) {
+        const titleEl = posterCard.querySelector(".poster_text");
+        if (titleEl) gameTitle = titleEl.textContent;
+    }
 
-        // Если кнопка в модалке игры
-        const modalTitle = document.getElementById("modal-title");
-        if (modalTitle && modalTitle.textContent) {
-            gameTitle = modalTitle.textContent;
-        }
+    // Если кнопка в модалке игры
+    const modalTitle = document.getElementById("modal-title");
+    if (modalTitle && modalTitle.textContent) {
+        gameTitle = modalTitle.textContent;
+    }
 
-        bookingGameTitle.textContent = gameTitle;
-
-        bookingModal.classList.add("active");
-    });
+    bookingGameTitle.textContent = gameTitle;
+    bookingModal.classList.add("active");
 });
 
 // Закрытие
