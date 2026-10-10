@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="icon2.png">
+    <link rel="stylesheet" href="style_register.css">
+    <title>BoardSpace - Контакты</title>
+    <link rel="stylesheet" href="style_contacts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <div class="heading">
+        <div class="logo">
+            <img src="icon2.png" class="logo-img">
+        </div>
+
+        <div class="logo-text">
+            <span class="brand-name">BoardSpace</span>
+            <span class="brand-subtitle">клуб настольных игр</span>
+        </div>
+
+        <nav class="links">
+            <a href="GL.html">Афиша</a>
+            <a href="Library.html">Игры</a>
+            <a href="info.html">О клубе</a>
+            <a href="rules.html">Правила</a>
+            <a href="contacts.html" class="active">Контакты</a>
+        </nav>
+
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="theme-toggle">
+                <input type="checkbox" id="theme-toggle" />
+                <span class="slider round">
+                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
+                </span>
+            </label>
+        </div>
+
+        <a href="#" class="user-profile">
+            <img src="user_w.png" class="user-icon" alt="Профиль">
+            <span>User</span>
+        </a>
+    </div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="contacts_container">
+
+        <h1 class="contacts_title">Контакты</h1>
+
+        <!-- Карточки контактов -->
+        <div class="contacts_grid">
+
+            <div class="contact_card">
+                <i class="fa-solid fa-location-dot contact_icon"></i>
+                <h3 class="contact_title">Адрес</h3>
+                <p class="contact_text">г. Гомель, ул. Советская, д. 15</p>
+                <p class="contact_text">5 минут от площади Ленина</p>
+            </div>
+
+            <div class="contact_card">
+                <i class="fa-solid fa-clock contact_icon"></i>
+                <h3 class="contact_title">Часы работы</h3>
+                <p class="contact_text">Пн–Пт: 14:00 – 23:00</p>
+                <p class="contact_text">Сб–Вс: 12:00 – 23:00</p>
+            </div>
+
+            <div class="contact_card">
+                <i class="fa-solid fa-phone contact_icon"></i>
+                <h3 class="contact_title">Телефон</h3>
+                <p class="contact_text">+375 (29) 123-45-67</p>
+                <p class="contact_text">+375 (33) 765-43-21</p>
+            </div>
+
+            <div class="contact_card">
+                <i class="fa-solid fa-envelope contact_icon"></i>
+                <h3 class="contact_title">Email</h3>
+                <p class="contact_text">hello@boardspace.by</p>
+                <p class="contact_text">support@boardspace.by</p>
+            </div>
+
+        </div>
+
+        <!-- Соцсети -->
+        <div class="contacts_social">
+            <h2 class="contacts_section_title">Мы в соцсетях</h2>
+
+            <div class="social_links">
+                <a href="#" class="social_link">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>Telegram</span>
+                </a>
+
+                <a href="#" class="social_link">
+                    <i class="fa-brands fa-vk"></i>
+                    <span>ВКонтакте</span>
+                </a>
+
+                <a href="#" class="social_link">
+                    <i class="fa-brands fa-viber"></i>
+                    <span>Viber</span>
+                </a>
+
+                <a href="#" class="social_link">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Карта -->
+        <div class="contacts_map">
+            <h2 class="contacts_section_title">Как нас найти</h2>
+            <div class="map_wrapper">
+                <iframe 
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=30.95%2C52.40%2C31.05%2C52.48&amp;layer=mapnik&amp;marker=52.4412%2C31.0003" 
+                    frameborder="0">
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- МОДАЛКА «Регистрация» -->
+        <div class="register-modal-overlay" id="register-modal">
+            <div class="register-modal">
+                <button class="register-modal-close" id="register-modal-close">×</button>
+
+                <h2 class="register-modal-title">Регистрация</h2>
+                <p class="register-modal-subtitle">Создайте аккаунт BoardSpace</p>
+
+                <form class="register-form" id="register-form">
+                    <div class="register-field">
+                        <label class="register-label">Имя</label>
+                        <input type="text" class="register-input" id="register-name" placeholder="Иван" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Email</label>
+                        <input type="email" class="register-input" id="register-email" placeholder="ivan@example.com" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Телефон</label>
+                        <input type="tel" class="register-input" id="register-phone" placeholder="+375 (29) 123-45-67" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Пароль</label>
+                        <input type="password" class="register-input" id="register-password" placeholder="Минимум 6 символов" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Повторите пароль</label>
+                        <input type="password" class="register-input" id="register-password2" placeholder="Ещё раз" required>
+                    </div>
+
+                    <button type="submit" class="register-submit">Зарегистрироваться</button>
+
+                    <p class="register-login-link">
+                        Уже есть аккаунт? <a href="#" id="open-login">Войти</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+
+        <!-- МОДАЛКА «Вход» -->
+        <div class="login-modal-overlay" id="login-modal">
+            <div class="login-modal">
+                <button class="login-modal-close" id="login-modal-close">×</button>
+
+                <h2 class="login-modal-title">Вход</h2>
+                <p class="login-modal-subtitle">Войдите в свой аккаунт</p>
+
+                <form class="login-form" id="login-form">
+                    <div class="login-field">
+                        <label class="login-label">Email</label>
+                        <input type="email" class="login-input" id="login-email" placeholder="ivan@example.com" required>
+                    </div>
+
+                    <div class="login-field">
+                        <label class="login-label">Пароль</label>
+                        <input type="password" class="login-input" id="login-password" placeholder="Ваш пароль" required>
+                    </div>
+
+                    <button type="submit" class="login-submit">Войти</button>
+
+                    <p class="login-register-link">
+                        Нет аккаунта? <a href="#" id="open-register">Зарегистрироваться</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+    <script src="contacts_js.js"></script>
+    <script src="register_js.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

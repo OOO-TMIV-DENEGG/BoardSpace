@@ -108,3 +108,73 @@ document.addEventListener("keydown", (e) => {
         modal.classList.remove("active");
     }
 });
+
+/* ============================================================
+   МОДАЛКА ЗАПИСИ
+   ============================================================ */
+
+const bookingModal = document.getElementById("booking-modal");
+const bookingClose = document.getElementById("booking-modal-close");
+const bookingForm = document.getElementById("booking-form");
+const bookingGameTitle = document.getElementById("booking-game-title");
+
+// Все кнопки "Записаться" на странице
+const bookingButtons = document.querySelectorAll(".poster_butten, .modal-btn");
+
+bookingButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        // Пытаемся узнать название игры
+        let gameTitle = "Игротека";
+
+        // Если кнопка в карточке афиши
+        const posterCard = btn.closest(".game_block_poster");
+        if (posterCard) {
+            const titleEl = posterCard.querySelector(".poster_text");
+            if (titleEl) gameTitle = titleEl.textContent;
+        }
+
+        // Если кнопка в модалке игры
+        const modalTitle = document.getElementById("modal-title");
+        if (modalTitle && modalTitle.textContent) {
+            gameTitle = modalTitle.textContent;
+        }
+
+        bookingGameTitle.textContent = gameTitle;
+
+        bookingModal.classList.add("active");
+    });
+});
+
+// Закрытие
+bookingClose.addEventListener("click", () => {
+    bookingModal.classList.remove("active");
+});
+
+bookingModal.addEventListener("click", (e) => {
+    if (e.target === bookingModal) {
+        bookingModal.classList.remove("active");
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        bookingModal.classList.remove("active");
+    }
+});
+
+// Отправка формы
+bookingForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("booking-name").value;
+    const phone = document.getElementById("booking-phone").value;
+    const email = document.getElementById("booking-email").value;
+    const comment = document.getElementById("booking-comment").value;
+
+    console.log("Заявка:", { name, phone, email, comment });
+
+    alert(`Спасибо, ${name}! Мы свяжемся с вами для подтверждения записи.`);
+
+    bookingForm.reset();
+    bookingModal.classList.remove("active");
+});

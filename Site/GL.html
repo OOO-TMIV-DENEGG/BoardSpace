@@ -3,6 +3,7 @@
         <title>BoardSpace</title>
         <link rel="icon" type="image/png" href="icon2.png">
         <link rel="stylesheet" href="style_GL.css">
+        <link rel="stylesheet" href="style_register.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </head>
 
@@ -22,9 +23,9 @@
             <nav class="links">
                 <a href="GL.html" class="active">Афиша</a>
                 <a href="Library.html">Игры</a>
-                <a href="#">О клубе</a>
+                <a href="info.html">О клубе</a>
                 <a href="rules.html">Правила</a>
-                <a href="#">Контакты</a>
+                <a href="contacts.html">Контакты</a>
             </nav>
 
             <div class="theme-switch-wrapper">
@@ -86,10 +87,6 @@
                                 <div class="game_poster_filters" data-filter="weekend">На выходных</div>
                             </div>
 
-                            <div class="button_filters">
-                                <img src="filter_d.png" class="game_poster_img1">
-                                Фильтры
-                            </div>
                         </div>
 
                         <div class="game">
@@ -444,6 +441,114 @@
             </div>
         </div>
 
+        <!-- МОДАЛКА «Записаться» -->
+        <div class="booking-modal-overlay" id="booking-modal">
+            <div class="booking-modal">
+                <button class="booking-modal-close" id="booking-modal-close">×</button>
+
+                <h2 class="booking-modal-title">Запись на игротеку</h2>
+                <p class="booking-modal-subtitle" id="booking-game-title"></p>
+
+                <form class="booking-form" id="booking-form">
+                    <div class="booking-field">
+                        <label class="booking-label">Ваше имя</label>
+                        <input type="text" class="booking-input" id="booking-name" placeholder="Иван" required>
+                    </div>
+
+                    <div class="booking-field">
+                        <label class="booking-label">Телефон</label>
+                        <input type="tel" class="booking-input" id="booking-phone" placeholder="+375 (29) 123-45-67" required>
+                    </div>
+
+                    <div class="booking-field">
+                        <label class="booking-label">Email</label>
+                        <input type="email" class="booking-input" id="booking-email" placeholder="ivan@example.com" required>
+                    </div>
+
+                    <div class="booking-field">
+                        <label class="booking-label">Комментарий (необязательно)</label>
+                        <textarea class="booking-textarea" id="booking-comment" placeholder="Опыт игры, вопросы..."></textarea>
+                    </div>
+
+                    <button type="submit" class="booking-submit">Записаться</button>
+                </form>
+            </div>
+        </div>
+
+
+        <!-- МОДАЛКА «Регистрация» -->
+        <div class="register-modal-overlay" id="register-modal">
+            <div class="register-modal">
+                <button class="register-modal-close" id="register-modal-close">×</button>
+
+                <h2 class="register-modal-title">Регистрация</h2>
+                <p class="register-modal-subtitle">Создайте аккаунт BoardSpace</p>
+
+                <form class="register-form" id="register-form">
+                    <div class="register-field">
+                        <label class="register-label">Имя</label>
+                        <input type="text" class="register-input" id="register-name" placeholder="Иван" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Email</label>
+                        <input type="email" class="register-input" id="register-email" placeholder="ivan@example.com" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Телефон</label>
+                        <input type="tel" class="register-input" id="register-phone" placeholder="+375 (29) 123-45-67" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Пароль</label>
+                        <input type="password" class="register-input" id="register-password" placeholder="Минимум 6 символов" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Повторите пароль</label>
+                        <input type="password" class="register-input" id="register-password2" placeholder="Ещё раз" required>
+                    </div>
+
+                    <button type="submit" class="register-submit">Зарегистрироваться</button>
+
+                    <p class="register-login-link">
+                        Уже есть аккаунт? <a href="#" id="open-login">Войти</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <!-- МОДАЛКА «Вход» -->
+        <div class="login-modal-overlay" id="login-modal">
+            <div class="login-modal">
+                <button class="login-modal-close" id="login-modal-close">×</button>
+
+                <h2 class="login-modal-title">Вход</h2>
+                <p class="login-modal-subtitle">Войдите в свой аккаунт</p>
+
+                <form class="login-form" id="login-form">
+                    <div class="login-field">
+                        <label class="login-label">Email</label>
+                        <input type="email" class="login-input" id="login-email" placeholder="ivan@example.com" required>
+                    </div>
+
+                    <div class="login-field">
+                        <label class="login-label">Пароль</label>
+                        <input type="password" class="login-input" id="login-password" placeholder="Ваш пароль" required>
+                    </div>
+
+                    <button type="submit" class="login-submit">Войти</button>
+
+                    <p class="login-register-link">
+                        Нет аккаунта? <a href="#" id="open-register">Зарегистрироваться</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
         <script src="GL_js.js"></script>
+        <script src="register_js.js"></script>
+        <script src="theme.js"></script>
     </body>
 </html>
