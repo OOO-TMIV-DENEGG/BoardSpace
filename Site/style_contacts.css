@@ -477,3 +477,4 @@ input:checked + .slider i {
     filter: var(--map-filter);
     transition: filter 0.3s ease;
 }
+

@@ -855,6 +855,34 @@ input:checked + .slider i {
     transition: color 0.3s ease;
 }
 
+/* Подсказки под полями в форме записи */
+.booking-email-hint,
+.booking-phone-hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    margin-top: 4px;
+    display: block;
+    min-height: 14px;
+}
+
+.booking-email-hint.valid,
+.booking-phone-hint.valid {
+    color: var(--green);
+}
+
+.booking-email-hint.invalid,
+.booking-phone-hint.invalid {
+    color: var(--error, #e74c3c);
+}
+
+.booking-input.valid {
+    border-color: var(--green);
+}
+
+.booking-input.invalid {
+    border-color: var(--error, #e74c3c);
+}
+
 .booking-input,
 .booking-textarea {
     width: 100%;
@@ -934,3 +962,24 @@ input:checked + .slider i {
 .library .game.hidden {
     display: none !important;
 }
+
+
+/* Подсказки в форме записи */
+.booking-email-hint,
+.booking-phone-hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    margin-top: 4px;
+    display: block;
+    min-height: 14px;
+}
+
+.booking-email-hint.valid,
+.booking-phone-hint.valid   { color: var(--green); }
+
+.booking-email-hint.invalid,
+.booking-phone-hint.invalid { color: var(--error, #e74c3c); }
+
+.booking-input.valid   { border-color: var(--green); }
+.booking-input.invalid { border-color: var(--error, #e74c3c); }
+

@@ -24,6 +24,7 @@
     --switch-bg: #1f2240;
     --switch-icon: #a48fff;
     --switch-knob: #ffffff;
+    --error: #e74c3c;
 }
 
 body.light-theme {
@@ -52,190 +53,10 @@ body.light-theme {
 
 
 /* ============================================================
-   МОДАЛКА РЕГИСТРАЦИИ
+   ОБЩИЕ СТИЛИ ДЛЯ МОДАЛОК (регистрация + вход)
    ============================================================ */
 
-.register-modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: var(--overlay);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1002;
-    padding: 20px;
-    box-sizing: border-box;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.register-modal-overlay.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.register-modal {
-    background: var(--card-bg);
-    border-radius: 16px;
-    padding: 35px;
-    max-width: 500px;
-    width: 90%;
-    max-height: 90vh;
-    overflow-y: auto;
-    position: relative;
-    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
-    transform: scale(0.9);
-    transition: transform 0.3s ease, background 0.3s ease;
-}
-
-.register-modal-overlay.active .register-modal {
-    transform: scale(1);
-}
-
-.register-modal::-webkit-scrollbar {
-    width: 6px;
-}
-
-.register-modal::-webkit-scrollbar-thumb {
-    background: var(--card-inner);
-    border-radius: 3px;
-}
-
-.register-modal::-webkit-scrollbar-thumb:hover {
-    background: var(--accent);
-}
-
-.register-modal-title {
-    font-family: 'Inter';
-    color: var(--text-main);
-    font-size: 24px;
-    font-weight: 600;
-    margin-bottom: 8px;
-    transition: color 0.3s ease;
-}
-
-.register-modal-subtitle {
-    font-family: 'Inter';
-    color: var(--accent-light);
-    font-size: 14px;
-    margin-bottom: 25px;
-    transition: color 0.3s ease;
-}
-
-.register-form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.register-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.register-label {
-    font-family: 'Inter';
-    color: var(--text-muted);
-    font-size: 12px;
-    font-weight: 500;
-    transition: color 0.3s ease;
-}
-
-.register-input {
-    width: 100%;
-    background: var(--card-inner);
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    padding: 12px 14px;
-    font-family: 'Inter';
-    font-size: 14px;
-    color: var(--text-main);
-    outline: none;
-    transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
-    box-sizing: border-box;
-}
-
-.register-input::placeholder {
-    color: var(--text-dim);
-}
-
-.register-input:focus {
-    border-color: var(--accent);
-    background: var(--card-inner-hover);
-}
-
-.register-submit {
-    background: var(--accent);
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    padding: 14px;
-    font-family: 'Inter';
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 10px;
-    transition: transform 0.3s ease, background 0.3s ease;
-}
-
-.register-submit:hover {
-    transform: scale(1.02);
-    background: var(--accent-hover);
-}
-
-.register-login-link {
-    text-align: center;
-    font-family: 'Inter';
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-top: 10px;
-    transition: color 0.3s ease;
-}
-
-.register-login-link a {
-    color: var(--accent-light);
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.register-login-link a:hover {
-    color: var(--accent-hover);
-}
-
-.register-modal-close {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    background: var(--card-inner);
-    border: none;
-    color: var(--text-muted);
-    font-size: 22px;
-    cursor: pointer;
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-    z-index: 2;
-    transition: color 0.3s ease, background 0.3s ease;
-}
-
-.register-modal-close:hover {
-    color: var(--text-main);
-    background: var(--card-inner-hover);
-}
-
-
-/* ============================================================
-   МОДАЛКА ВХОДА
-   ============================================================ */
-
+.register-modal-overlay,
 .login-modal-overlay {
     position: fixed;
     inset: 0;
@@ -253,125 +74,56 @@ body.light-theme {
     transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
+.register-modal-overlay.active,
 .login-modal-overlay.active {
     opacity: 1;
     visibility: visible;
 }
 
+.register-modal,
 .login-modal {
     background: var(--card-bg);
     border-radius: 16px;
     padding: 35px;
-    max-width: 450px;
     width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
     position: relative;
     box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
     transform: scale(0.9);
     transition: transform 0.3s ease, background 0.3s ease;
 }
 
+.register-modal-overlay.active .register-modal,
 .login-modal-overlay.active .login-modal {
     transform: scale(1);
 }
 
-.login-modal-title {
-    font-family: 'Inter';
-    color: var(--text-main);
-    font-size: 24px;
-    font-weight: 600;
-    margin-bottom: 8px;
-    transition: color 0.3s ease;
+.register-modal {
+    max-width: 500px;
 }
 
-.login-modal-subtitle {
-    font-family: 'Inter';
-    color: var(--accent-light);
-    font-size: 14px;
-    margin-bottom: 25px;
-    transition: color 0.3s ease;
+.login-modal {
+    max-width: 450px;
 }
 
-.login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+.register-modal::-webkit-scrollbar,
+.login-modal::-webkit-scrollbar {
+    width: 6px;
 }
 
-.login-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.login-label {
-    font-family: 'Inter';
-    color: var(--text-muted);
-    font-size: 12px;
-    font-weight: 500;
-    transition: color 0.3s ease;
-}
-
-.login-input {
-    width: 100%;
+.register-modal::-webkit-scrollbar-thumb,
+.login-modal::-webkit-scrollbar-thumb {
     background: var(--card-inner);
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    padding: 12px 14px;
-    font-family: 'Inter';
-    font-size: 14px;
-    color: var(--text-main);
-    outline: none;
-    transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
-    box-sizing: border-box;
+    border-radius: 3px;
 }
 
-.login-input::placeholder {
-    color: var(--text-dim);
-}
-
-.login-input:focus {
-    border-color: var(--accent);
-    background: var(--card-inner-hover);
-}
-
-.login-submit {
+.register-modal::-webkit-scrollbar-thumb:hover,
+.login-modal::-webkit-scrollbar-thumb:hover {
     background: var(--accent);
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    padding: 14px;
-    font-family: 'Inter';
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 10px;
-    transition: transform 0.3s ease, background 0.3s ease;
 }
 
-.login-submit:hover {
-    transform: scale(1.02);
-    background: var(--accent-hover);
-}
-
-.login-register-link {
-    text-align: center;
-    font-family: 'Inter';
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-top: 10px;
-    transition: color 0.3s ease;
-}
-
-.login-register-link a {
-    color: var(--accent-light);
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.login-register-link a:hover {
-    color: var(--accent-hover);
-}
-
+.register-modal-close,
 .login-modal-close {
     position: absolute;
     top: 15px;
@@ -392,9 +144,221 @@ body.light-theme {
     transition: color 0.3s ease, background 0.3s ease;
 }
 
+.register-modal-close:hover,
 .login-modal-close:hover {
     color: var(--text-main);
     background: var(--card-inner-hover);
+}
+
+
+/* ============================================================
+   ЗАГОЛОВКИ И ПОДЗАГОЛОВКИ МОДАЛОК
+   ============================================================ */
+
+.register-modal-title,
+.login-modal-title {
+    font-family: 'Inter';
+    color: var(--text-main);
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    transition: color 0.3s ease;
+}
+
+.register-modal-subtitle,
+.login-modal-subtitle {
+    font-family: 'Inter';
+    color: var(--accent-light);
+    font-size: 14px;
+    margin-bottom: 25px;
+    transition: color 0.3s ease;
+}
+
+
+/* ============================================================
+   ФОРМЫ И ПОЛЯ (регистрация + вход)
+   ============================================================ */
+
+.register-form,
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.register-field,
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.register-label,
+.login-label {
+    font-family: 'Inter';
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.register-input,
+.login-input {
+    width: 100%;
+    background: var(--card-inner);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'Inter';
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.register-input::placeholder,
+.login-input::placeholder {
+    color: var(--text-dim);
+}
+
+.register-input:focus,
+.login-input:focus {
+    border-color: var(--accent);
+    background: var(--card-inner-hover);
+}
+
+
+/* ============================================================
+   КНОПКИ ОТПРАВКИ (регистрация + вход)
+   ============================================================ */
+
+.register-submit,
+.login-submit {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: 'Inter';
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.register-submit:hover,
+.login-submit:hover {
+    transform: scale(1.02);
+    background: var(--accent-hover);
+}
+
+
+/* ============================================================
+   ССЫЛКИ ПЕРЕКЛЮЧЕНИЯ (регистрация ↔ вход)
+   ============================================================ */
+
+.register-login-link,
+.login-register-link {
+    text-align: center;
+    font-family: 'Inter';
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    transition: color 0.3s ease;
+}
+
+.register-login-link a,
+.login-register-link a {
+    color: var(--accent-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.register-login-link a:hover,
+.login-register-link a:hover {
+    color: var(--accent-hover);
+}
+
+
+/* ============================================================
+   ПОЛЕ ТЕЛЕФОНА + КНОПКА «ПОЛУЧИТЬ КОД»
+   ============================================================ */
+
+.register-phone-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.register-phone-row .register-input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.register-send-code {
+    flex: 0 0 auto;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.register-send-code:hover {
+    background: var(--accent-hover);
+    transform: scale(1.03);
+}
+
+.register-send-code:disabled {
+    background: var(--card-inner);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ============================================================
+   ПОДСКАЗКИ ПОД ПОЛЯМИ (email, телефон, код)
+   ============================================================ */
+
+.register-email-hint,
+.register-phone-hint,
+.register-code-hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    margin-top: 4px;
+    display: block;
+    min-height: 14px;
+}
+
+.register-code-hint {
+    color: var(--text-muted);
+}
+
+.register-email-hint.valid,
+.register-phone-hint.valid {
+    color: var(--green);
+}
+
+.register-email-hint.invalid,
+.register-phone-hint.invalid {
+    color: var(--error);
+}
+
+.register-input.valid {
+    border-color: var(--green);
+}
+
+.register-input.invalid {
+    border-color: var(--error);
 }
 
 
@@ -446,10 +410,7 @@ body.light-theme {
 .slider {
     position: absolute;
     cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     background-color: var(--switch-bg);
     transition: background 0.4s ease;
     border-radius: 34px;
@@ -493,4 +454,32 @@ input:checked + .slider:before {
 
 input:checked + .slider i {
     color: #ffffff;
+}
+
+/* Подсказки во входе */
+.login-email-hint,
+.login-phone-hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    margin-top: 4px;
+    display: block;
+    min-height: 14px;
+}
+
+.login-email-hint.valid,
+.login-phone-hint.valid {
+    color: var(--green);
+}
+
+.login-email-hint.invalid,
+.login-phone-hint.invalid {
+    color: var(--error);
+}
+
+.login-input.valid {
+    border-color: var(--green);
+}
+
+.login-input.invalid {
+    border-color: var(--error);
 }

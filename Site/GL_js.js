@@ -1,180 +1,257 @@
 /* ============================================================
-   ФИЛЬТРЫ АФИШИ (по реальным датам)
+   GL_JS.JS
+   Афиша + модалка игры + модалка записи.
+   Валидация берётся из register_js.js
    ============================================================ */
 
-const posterFilters = document.querySelectorAll(".game_poster_filters");
-const posterCards = document.querySelectorAll(".game_block_poster");
 
-// Функция: определяет, в какую категорию попадает дата
-function getDateCategory(dateString) {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+/* ============================================================
+   1. ФИЛЬТРЫ АФИШИ
+   ============================================================ */
 
-    const cardDate = new Date(dateString);
-    cardDate.setHours(0, 0, 0, 0);
+const filters_cards = document.querySelectorAll(".game_poster_filters");
+const posters       = document.querySelectorAll(".game_block_poster");
 
-    const diffDays = Math.round((cardDate - today) / (1000 * 60 * 60 * 24));
-
-    if (diffDays < 0)  return "past";
-    if (diffDays === 0) return "today";
-    if (diffDays === 1) return "tomorrow";
-
-    const dayOfWeek = cardDate.getDay();
-    if (dayOfWeek === 0 || dayOfWeek === 6) return "weekend";
-
-    return "future";
+if (filters_cards.length > 0) {
+    filters_cards[0].classList.add("active");
 }
 
-// Распределяем категории и скрываем прошедшие
-posterCards.forEach(card => {
-    const dateStr = card.dataset.date;
-    if (dateStr) {
-        card.dataset.day = getDateCategory(dateStr);
-        if (card.dataset.day === "past") {
-            card.style.display = "none";
-        }
-    }
-});
+filters_cards.forEach(card => {
+    card.addEventListener("click", () => {
+        filters_cards.forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
 
-// Активируем первый фильтр
-if (posterFilters.length > 0) {
-    posterFilters[0].classList.add("active");
-}
+        const filter = card.dataset.filter;
 
-// Клики по фильтрам
-posterFilters.forEach(filter => {
-    filter.addEventListener("click", () => {
-        posterFilters.forEach(f => f.classList.remove("active"));
-        filter.classList.add("active");
+        const today    = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(today.getDate() + 1);
 
-        const filterValue = filter.dataset.filter;
+        const formatDate = (d) =>
+            `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-        posterCards.forEach(card => {
-            const day = card.dataset.day || "";
+        posters.forEach(poster => {
+            const date = poster.dataset.date;
+            let show = false;
 
-            if (day === "past") {
-                card.style.display = "none";
-                return;
+            if (filter === "all")          show = true;
+            else if (filter === "today")   show = date === formatDate(today);
+            else if (filter === "tomorrow") show = date === formatDate(tomorrow);
+            else if (filter === "weekend") {
+                const day = new Date(date).getDay();
+                show = (day === 0 || day === 6);
             }
 
-            if (filterValue === "all" || day === filterValue) {
-                card.style.display = "grid";
-            } else {
-                card.style.display = "none";
-            }
+            poster.style.display = show ? "grid" : "none";
         });
     });
 });
 
 
 /* ============================================================
-   МОДАЛКА «ВСЕ АФИШИ»
+   2. МОДАЛКА «ВСЕ АФИШИ»
    ============================================================ */
 
-const posterModal = document.getElementById("poster-modal");
-const posterClose = document.getElementById("poster-modal-close");
-const posterList = document.getElementById("poster-modal-list");
+const posterModal      = document.getElementById("poster-modal");
+const posterModalClose = document.getElementById("poster-modal-close");
+const posterModalList  = document.getElementById("poster-modal-list");
+const openPosterBtn    = document.getElementById("open-poster");
+const openPosterBtn2   = document.getElementById("open-poster-2");
 
-// Открытие — по клику на кнопку с id open-poster или open-poster-2
-document.addEventListener("click", (e) => {
-    const btn = e.target.closest("#open-poster, #open-poster-2");
-    if (!btn) return;
+if (posterModalList && posters.length > 0) {
+    posters.forEach(p => posterModalList.appendChild(p.cloneNode(true)));
+}
 
-    posterList.innerHTML = "";
+function openPosterModal() {
+    if (posterModal) posterModal.classList.add("active");
+}
 
-    posterCards.forEach(card => {
-        if (card.dataset.day === "past") return;
-        if (!card.dataset.date) return;
+if (openPosterBtn)  openPosterBtn.addEventListener("click", openPosterModal);
+if (openPosterBtn2) openPosterBtn2.addEventListener("click", openPosterModal);
 
-        const clone = card.cloneNode(true);
-        clone.style.display = "grid";
-        posterList.appendChild(clone);
-    });
-
-    posterModal.classList.add("active");
-});
-
-// Закрытие
-posterClose.addEventListener("click", () => {
-    posterModal.classList.remove("active");
-});
-
-posterModal.addEventListener("click", (e) => {
-    if (e.target === posterModal) {
+if (posterModalClose) {
+    posterModalClose.addEventListener("click", () => {
         posterModal.classList.remove("active");
-    }
+    });
+}
+
+if (posterModal) {
+    posterModal.addEventListener("click", (e) => {
+        if (e.target === posterModal) posterModal.classList.remove("active");
+    });
+}
+
+
+/* ============================================================
+   3. МОДАЛКА ИГРЫ
+   ============================================================ */
+
+const gameModal     = document.getElementById("modal");
+const gameModalClose = document.getElementById("modal-close");
+const gameModalBg   = document.getElementById("modal-bg");
+const gameModalImg  = document.getElementById("modal-img");
+const gameModalBtns = document.querySelectorAll(".button_more");
+
+function getTagClass(tagText) {
+    const map = {
+        "Стратегия": "tag_strategy",
+        "Семейная":  "tag_family",
+        "Вечеринка": "tag_party",
+        "Ролевая":   "tag_rpg",
+        "Лёгкие":    "tag_easy",
+        "Средние":   "tag_medium",
+        "Сложные":   "tag_hard"
+    };
+    return map[tagText] || "tag_strategy";
+}
+
+gameModalBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+        const imgSrc = btn.dataset.img;
+        gameModalImg.src = imgSrc;
+        gameModalBg.style.backgroundImage = `url(${imgSrc})`;
+
+        document.getElementById("modal-title").textContent = btn.dataset.title;
+
+        const tag1 = document.getElementById("modal-tag1");
+        tag1.textContent = btn.dataset.tag1;
+        tag1.className = "modal-tag " + getTagClass(btn.dataset.tag1);
+
+        const tag2 = document.getElementById("modal-tag2");
+        tag2.textContent = btn.dataset.tag2;
+        tag2.className = "modal-tag " + getTagClass(btn.dataset.tag2);
+
+        document.getElementById("modal-text").textContent      = btn.dataset.text;
+        document.getElementById("modal-feature1").textContent  = btn.dataset.feature1;
+        document.getElementById("modal-feature2").textContent  = btn.dataset.feature2;
+        document.getElementById("modal-feature3").textContent  = btn.dataset.feature3;
+        document.getElementById("modal-feature4").textContent  = btn.dataset.feature4;
+        document.getElementById("modal-players").textContent   = btn.dataset.players;
+        document.getElementById("modal-time").textContent      = btn.dataset.time;
+        document.getElementById("modal-age").textContent       = btn.dataset.age;
+        document.getElementById("modal-difficulty").textContent = btn.dataset.difficulty;
+        document.getElementById("modal-seats").textContent     = btn.dataset.seats;
+
+        gameModal.classList.add("active");
+    });
 });
+
+if (gameModalClose) {
+    gameModalClose.addEventListener("click", () => {
+        gameModal.classList.remove("active");
+    });
+}
+
+if (gameModal) {
+    gameModal.addEventListener("click", (e) => {
+        if (e.target === gameModal) gameModal.classList.remove("active");
+    });
+}
+
+
+/* ============================================================
+   4. МОДАЛКА ЗАПИСИ
+   ============================================================ */
+
+const bookingModal      = document.getElementById("booking-modal");
+const bookingClose      = document.getElementById("booking-modal-close");
+const bookingForm       = document.getElementById("booking-form");
+const bookingGameTitle  = document.getElementById("booking-game-title");
+const bookingEmailInput = document.getElementById("booking-email");
+const bookingPhoneInput = document.getElementById("booking-phone");
+const bookingEmailHint  = document.getElementById("booking-email-hint");
+const bookingPhoneHint  = document.getElementById("booking-phone-hint");
+
+const bookingButtons = document.querySelectorAll(".poster_butten, .modal-btn");
+
+bookingButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        let gameTitle = "Игротека";
+
+        const posterCard = btn.closest(".game_block_poster");
+        if (posterCard) {
+            const titleEl = posterCard.querySelector(".poster_text");
+            if (titleEl) gameTitle = titleEl.textContent;
+        }
+
+        const modalTitle = document.getElementById("modal-title");
+        if (modalTitle && modalTitle.textContent) {
+            gameTitle = modalTitle.textContent;
+        }
+
+        bookingGameTitle.textContent = gameTitle;
+        bookingModal.classList.add("active");
+    });
+});
+
+if (bookingClose) {
+    bookingClose.addEventListener("click", () => {
+        bookingModal.classList.remove("active");
+    });
+}
+
+if (bookingModal) {
+    bookingModal.addEventListener("click", (e) => {
+        if (e.target === bookingModal) bookingModal.classList.remove("active");
+    });
+}
+
+
+/* ============================================================
+   5. ESCAPE — ЗАКРЫТЬ ВСЁ
+   ============================================================ */
 
 document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-        posterModal.classList.remove("active");
+        if (posterModal)  posterModal.classList.remove("active");
+        if (gameModal)    gameModal.classList.remove("active");
+        if (bookingModal) bookingModal.classList.remove("active");
     }
 });
 
 
 /* ============================================================
-   МОДАЛКА ЗАПИСИ (делегирование)
+   6. ВАЛИДАЦИЯ ФОРМЫ ЗАПИСИ (использует общие функции)
    ============================================================ */
 
-const bookingModal = document.getElementById("booking-modal");
-const bookingClose = document.getElementById("booking-modal-close");
-const bookingForm = document.getElementById("booking-form");
-const bookingGameTitle = document.getElementById("booking-game-title");
+bindLiveValidation(bookingEmailInput, bookingEmailHint, validateEmail, 600);
+bindLiveValidation(bookingPhoneInput, bookingPhoneHint, validatePhone);
 
-// Открытие — по клику на любую кнопку «Записаться»
-document.addEventListener("click", (e) => {
-    const btn = e.target.closest(".poster_butten, .modal-btn");
-    if (!btn) return;
 
-    let gameTitle = "Игротека";
+/* ============================================================
+   7. ОТПРАВКА ФОРМЫ ЗАПИСИ
+   ============================================================ */
 
-    // Если кнопка в карточке афиши
-    const posterCard = btn.closest(".game_block_poster");
-    if (posterCard) {
-        const titleEl = posterCard.querySelector(".poster_text");
-        if (titleEl) gameTitle = titleEl.textContent;
-    }
+if (bookingForm) {
+    bookingForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
 
-    // Если кнопка в модалке игры
-    const modalTitle = document.getElementById("modal-title");
-    if (modalTitle && modalTitle.textContent) {
-        gameTitle = modalTitle.textContent;
-    }
+        const name    = document.getElementById("booking-name").value.trim();
+        const phone   = bookingPhoneInput.value.trim();
+        const email   = bookingEmailInput.value.trim();
+        const comment = document.getElementById("booking-comment").value;
 
-    bookingGameTitle.textContent = gameTitle;
-    bookingModal.classList.add("active");
-});
+        if (name.length < 2) {
+            alert("Введите имя (минимум 2 символа)");
+            return;
+        }
 
-// Закрытие
-bookingClose.addEventListener("click", () => {
-    bookingModal.classList.remove("active");
-});
+        if (!await validateEmail(bookingEmailInput, bookingEmailHint)) {
+            alert("Проверьте email — он введён неверно.");
+            return;
+        }
 
-bookingModal.addEventListener("click", (e) => {
-    if (e.target === bookingModal) {
+        if (!validatePhone(bookingPhoneInput, bookingPhoneHint)) {
+            alert("Проверьте номер телефона — формат +375 (XX) XXX-XX-XX");
+            return;
+        }
+
+        console.log("Заявка:", { name, phone, email, comment });
+        alert(`Спасибо, ${name}! Мы свяжемся с вами для подтверждения записи.`);
+
+        bookingForm.reset();
+        setFieldState(bookingEmailInput, bookingEmailHint, null, "");
+        setFieldState(bookingPhoneInput, bookingPhoneHint, null, "");
         bookingModal.classList.remove("active");
-    }
-});
-
-document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-        bookingModal.classList.remove("active");
-    }
-});
-
-// Отправка формы
-bookingForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById("booking-name").value;
-    const phone = document.getElementById("booking-phone").value;
-    const email = document.getElementById("booking-email").value;
-    const comment = document.getElementById("booking-comment").value;
-
-    console.log("Заявка:", { name, phone, email, comment });
-
-    alert(`Спасибо, ${name}! Мы свяжемся с вами для подтверждения записи.`);
-
-    bookingForm.reset();
-    bookingModal.classList.remove("active");
-});
+    });
+}

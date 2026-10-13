@@ -24,6 +24,7 @@
     --switch-bg: #1f2240;
     --switch-icon: #a48fff;
     --switch-knob: #ffffff;
+    --error: #e74c3c;
 }
 
 body.light-theme {
@@ -785,7 +786,7 @@ input:checked + .slider i {
 
 .image_hero {
     grid-area: image_hero;
-    background: var(--card-bg) url("hero_image.jpg");
+    background: var(--card-bg) url("img/hero_image.jpg");
     background-size: cover;
     background-position: left center;
     background-repeat: no-repeat;
@@ -1408,37 +1409,23 @@ input:checked + .slider i {
     background: var(--card-inner-hover);
 }
 
-/* ============================================================
-   СКРОЛЛБАР НА ВСЕЙ СТРАНИЦЕ
-   ============================================================ */
 
-/* Chrome, Edge, Safari */
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+
+/* Подсказки в форме записи */
+.booking-email-hint,
+.booking-phone-hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    margin-top: 4px;
+    display: block;
+    min-height: 14px;
 }
 
-::-webkit-scrollbar-track {
-    background: transparent;
-}
+.booking-email-hint.valid,
+.booking-phone-hint.valid   { color: var(--green); }
 
-::-webkit-scrollbar-thumb {
-    background: var(--card-inner);
-    border-radius: 4px;
-    transition: background 0.3s ease;
-}
+.booking-email-hint.invalid,
+.booking-phone-hint.invalid { color: var(--error, #e74c3c); }
 
-::-webkit-scrollbar-thumb:hover {
-    background: var(--accent);
-}
-
-::-webkit-scrollbar-corner {
-    background: transparent;
-}
-
-/* Firefox */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: var(--card-inner) transparent;
-}
-
+.booking-input.valid   { border-color: var(--green); }
+.booking-input.invalid { border-color: var(--error, #e74c3c); }

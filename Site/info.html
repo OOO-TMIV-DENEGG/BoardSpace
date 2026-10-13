@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="icon2.png">
+    <link rel="icon" type="image/png" href="img/icon2.png">
     <title>BoardSpace - О клубе</title>
     <link rel="stylesheet" href="style_register.css">
     <link rel="stylesheet" href="style_about.css">
@@ -15,7 +15,7 @@
     <!-- ШАПКА -->
         <div class="heading">
             <div class="logo">
-                <img src="icon2.png" class="logo-img">
+                <img src="img/icon2.png" class="logo-img">
             </div>
 
             <div class="logo-text">
@@ -42,7 +42,7 @@
             </div>
 
             <a href="#" class="user-profile">
-                <img src="user_w.png" class="user-icon" alt="Профиль">
+                <img src="img/user_w.png" class="user-icon" alt="Профиль">
                 <span>User</span>
             </a>
 
@@ -91,7 +91,7 @@
 
             <div class="about_features">
                 <div class="about_feature">
-                    <img src="dice_a.png" class="about_feature_icon" alt="Игра">
+                    <img src="img/dice_a.png" class="about_feature_icon" alt="Игра">
                     <div class="about_feature_text">
                         <h3 class="about_feature_title">Большая коллекция</h3>
                         <p class="about_feature_desc">Более 200 настолок — от простых семейных до сложных стратегий.</p>
@@ -99,7 +99,7 @@
                 </div>
 
                 <div class="about_feature">
-                    <img src="users_a.png" class="about_feature_icon" alt="Люди">
+                    <img src="img/users_a.png" class="about_feature_icon" alt="Люди">
                     <div class="about_feature_text">
                         <h3 class="about_feature_title">Дружное сообщество</h3>
                         <p class="about_feature_desc">Мы рады новым игрокам — поможем освоиться и научим играть.</p>
@@ -107,7 +107,7 @@
                 </div>
 
                 <div class="about_feature">
-                    <img src="trophy_a.png" class="about_feature_icon" alt="Турниры">
+                    <img src="img/trophy_a.png" class="about_feature_icon" alt="Турниры">
                     <div class="about_feature_text">
                         <h3 class="about_feature_title">Опытные ведущие</h3>
                         <p class="about_feature_desc">Наши ведущие знают правила и помогут разобраться в любой игре.</p>
@@ -115,7 +115,7 @@
                 </div>
 
                 <div class="about_feature">
-                    <img src="cal_a.png" class="about_feature_icon" alt="Календарь">
+                    <img src="img/cal_a.png" class="about_feature_icon" alt="Календарь">
                     <div class="about_feature_text">
                         <h3 class="about_feature_title">Регулярные игротеки</h3>
                         <p class="about_feature_desc">Каждую неделю — новые игры, новые люди и новые приключения.</p>
@@ -197,7 +197,7 @@
     </div>
 
 
-    <!-- МОДАЛКА «Регистрация» -->
+        <!-- МОДАЛКА «Регистрация» -->
         <div class="register-modal-overlay" id="register-modal">
             <div class="register-modal">
                 <button class="register-modal-close" id="register-modal-close">×</button>
@@ -214,11 +214,22 @@
                     <div class="register-field">
                         <label class="register-label">Email</label>
                         <input type="email" class="register-input" id="register-email" placeholder="ivan@example.com" required>
+                        <span class="register-email-hint" id="email-hint"></span>
                     </div>
 
                     <div class="register-field">
                         <label class="register-label">Телефон</label>
-                        <input type="tel" class="register-input" id="register-phone" placeholder="+375 (29) 123-45-67" required>
+                        <div class="register-phone-row">
+                            <input type="tel" class="register-input" id="register-phone" placeholder="+375 (29) 123-45-67" required>
+                            <button type="button" class="register-send-code" id="send-code-btn">Получить код</button>
+                        </div>
+                        <span class="register-phone-hint" id="phone-hint"></span>
+                    </div>
+
+                    <div class="register-field" id="code-field" style="display:none;">
+                        <label class="register-label">Код из SMS</label>
+                        <input type="text" class="register-input" id="register-code" placeholder="1234" maxlength="6">
+                        <span class="register-code-hint" id="code-hint"></span>
                     </div>
 
                     <div class="register-field">
@@ -253,6 +264,13 @@
                     <div class="login-field">
                         <label class="login-label">Email</label>
                         <input type="email" class="login-input" id="login-email" placeholder="ivan@example.com" required>
+                        <span class="login-email-hint" id="login-email-hint"></span>
+                    </div>
+
+                    <div class="login-field">
+                        <label class="login-label">Телефон</label>
+                        <input type="tel" class="login-input" id="login-phone" placeholder="+375 (29) 123-45-67" required>
+                        <span class="login-phone-hint" id="login-phone-hint"></span>
                     </div>
 
                     <div class="login-field">
