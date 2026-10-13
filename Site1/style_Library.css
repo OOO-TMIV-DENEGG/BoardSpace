@@ -1,0 +1,965 @@
+/* ============================================================
+   БАЗОВЫЕ СТИЛИ
+   ============================================================ */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--bg);
+    color: var(--text-main);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('Inter-V.ttf') format('truetype-variations');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* ============================================================
+   ПЕРЕМЕННЫЕ ТЕМ
+   ============================================================ */
+
+:root {
+    --bg: #0d1220;
+    --header-bg: #12182a;
+    --card-bg: #13192b;
+    --card-inner: #1f2240;
+    --card-inner-hover: #232842;
+    --accent: #6243ba;
+    --accent-hover: #7b51d3;
+    --accent-light: #a48fff;
+    --text-main: #f2f1f5;
+    --text-muted: #9992a3;
+    --text-dim: #555a78;
+    --border: rgba(255, 255, 255, 0.05);
+    --border-strong: rgba(255, 255, 255, 0.1);
+    --green: #78c95a;
+    --overlay: rgba(0, 0, 0, 0.75);
+    --shadow: 0 8px 24px rgba(98, 67, 186, 0.2);
+    --hero-gradient: linear-gradient(135deg, #13192b 0%, #1f2240 100%);
+    --img-fade: linear-gradient(to bottom, transparent 0%, #1f2240 100%);
+    --switch-bg: #1f2240;
+    --switch-icon: #a48fff;
+    --switch-knob: #ffffff;
+}
+
+body.light-theme {
+    --bg: #f5f6fa;
+    --header-bg: #ffffff;
+    --card-bg: #ffffff;
+    --card-inner: #f0f1f7;
+    --card-inner-hover: #e8eaf2;
+    --accent: #6243ba;
+    --accent-hover: #7b51d3;
+    --accent-light: #6243ba;
+    --text-main: #1a1d2e;
+    --text-muted: #6b7089;
+    --text-dim: #9ba0b5;
+    --border: rgba(0, 0, 0, 0.06);
+    --border-strong: rgba(0, 0, 0, 0.1);
+    --green: #4e9a2e;
+    --overlay: rgba(0, 0, 0, 0.5);
+    --shadow: 0 8px 24px rgba(98, 67, 186, 0.15);
+    --hero-gradient: linear-gradient(135deg, #ffffff 0%, #f0f1f7 100%);
+    --img-fade: linear-gradient(to bottom, transparent 0%, #ffffff 100%);
+    --switch-bg: #d8dce8;
+    --switch-icon: #4a3d7a;
+    --switch-knob: #ffffff;
+}
+
+
+/* ============================================================
+   ШАПКА
+   ============================================================ */
+
+.heading {
+    font-family: 'Inter';
+    width: 100%;
+    height: 10vh;
+    background: var(--header-bg);
+    flex-shrink: 0;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 15px;
+    transition: background 0.3s ease;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.logo-img {
+    height: 50px;
+    width: 50px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-main);
+    margin-top: 10px;
+}
+
+.brand-name {
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.2;
+    transition: color 0.3s ease;
+}
+
+.brand-subtitle {
+    color: var(--text-muted);
+    font-size: 12px;
+    transition: color 0.3s ease;
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-left: 330px;
+}
+
+.links a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    padding-bottom: 4px;
+    border-bottom: 3px solid transparent;
+    border-radius: 3px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.links a:hover {
+    color: var(--text-main);
+}
+
+.links a.active {
+    color: var(--text-main);
+    font-weight: 600;
+    border-bottom-color: var(--accent-hover);
+}
+
+
+/* ============================================================
+   ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ
+   ============================================================ */
+
+.theme-switch-wrapper {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-left: auto;
+    margin-right: 20px;
+    background-color: var(--switch-bg);
+    border-radius: 30px;
+    border: 1px solid var(--border-strong);
+    align-self: center;
+    height: fit-content;
+    width: fit-content;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--switch-bg);
+    transition: background 0.4s ease;
+    border-radius: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    box-sizing: border-box;
+}
+
+.slider i {
+    font-size: 11px;
+    line-height: 1;
+    color: var(--switch-icon);
+    z-index: 1;
+    flex-shrink: 0;
+    transition: color 0.3s ease;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: var(--switch-knob);
+    transition: transform 0.4s ease, background 0.3s ease;
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+input:checked + .slider {
+    background-color: var(--accent);
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+input:checked + .slider i {
+    color: #ffffff;
+}
+
+
+/* ============================================================
+   ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ
+   ============================================================ */
+
+.user-profile {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-right: 20px;
+    align-self: center;
+    text-decoration: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.user-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
+    padding: 6px;
+    border: 2px solid var(--border-strong);
+    border-radius: 50%;
+    background-color: var(--card-inner);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.user-profile span {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.user-profile:hover {
+    color: var(--accent-hover);
+    transform: scale(1.05);
+}
+
+.user-profile:hover .user-icon {
+    border-color: var(--accent-hover);
+    background-color: rgba(123, 81, 211, 0.2);
+}
+
+
+/* ============================================================
+   БИБЛИОТЕКА ИГР
+   ============================================================ */
+
+.library_game {
+    display: grid;
+    grid-template-areas: 
+        "name"
+        "filters"
+        "library";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    padding: 15px 20px;
+    gap: 10px;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.name {
+    grid-area: name;
+    font-family: 'Inter';
+    font-size: 18px;
+    color: var(--text-main);
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.filters {
+    grid-area: filters;
+    display: flex;
+    gap: 15px;
+}
+
+.library {
+    grid-area: library;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 15px;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px;
+}
+
+.filters_button {
+    font-family: 'Inter';
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    background: var(--card-inner);
+    border-radius: 16px;
+    padding: 7px 10px;
+    text-align: center;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    height: fit-content;
+    box-sizing: border-box;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.filters_button:hover {
+    transform: scale(1.05);
+}
+
+.filters_button.active {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.library::-webkit-scrollbar {
+    width: 6px;
+}
+
+.library::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+}
+
+.library::-webkit-scrollbar-thumb {
+    background: var(--card-inner);
+    border-radius: 3px;
+    transition: background 0.3s ease;
+}
+
+.library::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+.game {
+    display: grid;
+    grid-template-areas: 
+        "img"
+        "name"
+        "info"
+        "button_more";
+    grid-template-columns: 1fr;
+    grid-template-rows: 180px auto auto auto;
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 15px;
+    gap: 10px;
+    flex: 0 0 calc((100% - 45px) / 4);
+    min-width: 0;
+    box-sizing: border-box;
+    transition: background 0.3s ease;
+}
+
+.img_wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.img {
+    grid-area: img;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+}
+
+.game_tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #ffffff;
+    font-family: 'Inter';
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    z-index: 1;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.tag_strategy { background: rgba(98, 67, 186, 0.9); }
+.tag_family   { background: rgba(120, 201, 90, 0.9); }
+.tag_party    { background: rgba(230, 130, 60, 0.9); }
+.tag_rpg      { background: rgba(200, 60, 90, 0.9); }
+
+.info {
+    grid-area: info;
+    font-family: 'Inter';
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.button_more {
+    grid-area: button_more;
+    color: #ffffff;
+    font-family: 'Inter';
+    font-size: 12px;
+    font-weight: 400;
+    background: var(--accent);
+    border-radius: 8px;
+    padding: 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.button_more:hover {
+    transform: scale(1.05);
+}
+
+
+/* ============================================================
+   МОДАЛЬНОЕ ОКНО ИГРЫ
+   ============================================================ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 800px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.modal-overlay.active .modal {
+    transform: scale(1);
+}
+
+.modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal::-webkit-scrollbar-thumb {
+    background: var(--card-inner);
+    border-radius: 3px;
+}
+
+.modal::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 25px;
+}
+
+.modal-left {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.4;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    z-index: 1;
+}
+
+.modal-img {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+    z-index: 2;
+}
+
+.modal-right {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-title {
+    font-family: 'Inter';
+    color: var(--text-main);
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    transition: color 0.3s ease;
+}
+
+.modal-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.modal-tag {
+    display: inline-block;
+    color: #ffffff;
+    font-family: 'Inter';
+    font-size: 12px;
+    font-weight: 400;
+    padding: 5px 12px;
+    border-radius: 6px;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-tag.tag_strategy { background: rgba(98, 67, 186, 0.9); }
+.modal-tag.tag_family   { background: rgba(120, 201, 90, 0.9); }
+.modal-tag.tag_party    { background: rgba(230, 130, 60, 0.9); }
+.modal-tag.tag_rpg      { background: rgba(200, 60, 90, 0.9); }
+
+.modal-tag.tag_easy   { background: rgba(120, 201, 90, 0.9); }
+.modal-tag.tag_medium { background: rgba(98, 67, 186, 0.9); }
+.modal-tag.tag_hard   { background: rgba(200, 60, 90, 0.9); }
+
+.modal-text {
+    font-family: 'Inter';
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    transition: color 0.3s ease;
+}
+
+.modal-subtitle {
+    font-family: 'Inter';
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.modal-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.modal-features li {
+    font-family: 'Inter';
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 4px 0 4px 20px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.modal-features li::before {
+    content: "•";
+    color: var(--accent);
+    position: absolute;
+    left: 5px;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.modal-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.modal-info-card {
+    background: var(--card-inner);
+    border-radius: 8px;
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: background 0.3s ease;
+}
+
+.modal-info-label {
+    font-family: 'Inter';
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.modal-info-value {
+    font-family: 'Inter';
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: auto;
+}
+
+.modal-btn {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 30px;
+    font-family: 'Inter';
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.modal-btn:hover {
+    transform: scale(1.05);
+    background: var(--accent-hover);
+}
+
+.modal-seats {
+    font-family: 'Inter';
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--card-inner);
+    border: none;
+    color: var(--text-muted);
+    font-size: 22px;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: color 0.3s ease, background 0.3s ease;
+    z-index: 2;
+}
+
+.modal-close:hover {
+    color: var(--text-main);
+    background: var(--card-inner-hover);
+}
+
+
+/* ============================================================
+   МОДАЛКА ЗАПИСИ
+   ============================================================ */
+
+.booking-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+    padding: 20px;
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.booking-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.booking-modal {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 35px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.booking-modal-overlay.active .booking-modal {
+    transform: scale(1);
+}
+
+.booking-modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.booking-modal::-webkit-scrollbar-thumb {
+    background: var(--card-inner);
+    border-radius: 3px;
+}
+
+.booking-modal::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+.booking-modal-title {
+    font-family: 'Inter';
+    color: var(--text-main);
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.booking-modal-subtitle {
+    font-family: 'Inter';
+    color: var(--accent-light);
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 25px;
+    transition: color 0.3s ease;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.booking-label {
+    font-family: 'Inter';
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* Подсказки под полями в форме записи */
+.booking-email-hint,
+.booking-phone-hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    margin-top: 4px;
+    display: block;
+    min-height: 14px;
+}
+
+.booking-email-hint.valid,
+.booking-phone-hint.valid {
+    color: var(--green);
+}
+
+.booking-email-hint.invalid,
+.booking-phone-hint.invalid {
+    color: var(--error, #e74c3c);
+}
+
+.booking-input.valid {
+    border-color: var(--green);
+}
+
+.booking-input.invalid {
+    border-color: var(--error, #e74c3c);
+}
+
+.booking-input,
+.booking-textarea {
+    width: 100%;
+    background: var(--card-inner);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'Inter';
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.booking-input::placeholder,
+.booking-textarea::placeholder {
+    color: var(--text-dim);
+}
+
+.booking-input:focus,
+.booking-textarea:focus {
+    border-color: var(--accent);
+    background: var(--card-inner-hover);
+}
+
+.booking-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.booking-submit {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: 'Inter';
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.booking-submit:hover {
+    transform: scale(1.02);
+    background: var(--accent-hover);
+}
+
+.booking-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--card-inner);
+    border: none;
+    color: var(--text-muted);
+    font-size: 22px;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    z-index: 2;
+    transition: color 0.3s ease, background 0.3s ease;
+}
+
+.booking-modal-close:hover {
+    color: var(--text-main);
+    background: var(--card-inner-hover);
+}
+
+/* Скрытая карточка (для фильтрации) */
+.library .game.hidden {
+    display: none !important;
+}
+
