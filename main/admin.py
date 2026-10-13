@@ -19,3 +19,7 @@ class EventAdmin(admin.ModelAdmin):
 class RegistrationAdmin(admin.ModelAdmin):
     list_display = ('full_name', 'event', 'user', 'age', 'phone', 'created_at')
     list_filter = ('event',)
+
+@admin.register(Rules) #база правил
+class RegistrationAdmin(admin.ModelAdmin):
+    
