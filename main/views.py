@@ -1,8 +1,11 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
-from .models import Game, Event, Registration
+from .models import Game, Event, Registration, Rule
 from .forms import RegistrationForm
 
+def rules(request):
+    """Страница с правилами"""
+    return render(request, 'main/rule_try.html')
 
 def index(request):
     """Главная страница — показывает список мероприятий"""
@@ -53,3 +56,8 @@ def event_detail(request, event_id):
         'form': form,
     }
     return render(request, 'main/event_detail.html', context)
+
+def rules_list(request):
+    """Список всех правил"""
+    rules = Rule.objects.all().order_by('title')
+    return render(request, 'main/rule_try.html', {'rules': rules})

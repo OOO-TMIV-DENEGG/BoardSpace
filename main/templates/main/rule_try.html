@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{% static 'main/icon2.png' %}">
+    <link rel="stylesheet" href="{% static 'main/style_register.css' %}">
+    <title>BoardSpace - Правила</title>
+    <link rel="stylesheet" href="{% static 'main/style_rules.css' %}">
+    <link rel="stylesheet" href="{% static 'main/Mobal.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <div class="heading">
+        <div class="logo">
+            <img src="{% static 'main/icon2.png' %}" class="logo-img" alt="Logo">
+        </div>
+
+        <div class="logo-text">
+            <span class="brand-name">BoardSpace</span>
+            <span class="brand-subtitle">клуб настольных игр</span>
+        </div>
+
+        <nav class="links" id="mobile-menu">
+            
+            <a href="{% url 'index' %}">Афиша</a>
+            <a href="{% url 'game_list' %}">Игры</a>
+            <a href="#">О клубе</a>
+            <a href="{% url 'rules' %}" class="active">Правила</a>
+            <a href="#">Контакты</a>
+        </nav>
+
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="theme-toggle">
+                <input type="checkbox" id="theme-toggle" />
+                <span class="slider round">
+                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
+                </span>
+            </label>
+        </div>
+
+        <a href="#" class="user-profile">
+            <img src="{% static 'main/user_w.png' %}" class="user-icon" alt="Профиль">
+            <span>User</span>
+        </a>
+
+        <button class="burger" id="burger">☰</button>
+    </div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="rules_container">
+        <div class="name">Правила нашего клуба</div>
+
+        <!-- Фильтры (пока работают статически, для динамической работы нужно добавить поле category в модель) -->
+        <div class="filters">
+            <div class="filters_button active" data-filter="all">Все правила</div>
+            <div class="filters_button" data-filter="general">Общие</div>
+            <div class="filters_button" data-filter="behavior">Поведение</div>
+            <div class="filters_button" data-filter="booking">Запись</div>
+            <div class="filters_button" data-filter="games">Игротеки</div>
+        </div>
+
+        <!-- Список правил из БД -->
+        <div class="rules_list">
+            
+            {% for rule in rules %}
+            <!-- Карточка правила -->
+            <div class="rule_card" data-category="general"> <!-- Пока всем присваиваем 'general', см. примечание ниже -->
+                <div class="rule_header">
+                    <!-- forloop.counter выдает 1, 2, 3... |stringformat:"02d" делает из 1 -> "01" -->
+                    <span class="rule_badge">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <!-- Временная иконка по умолчанию, пока в модели нет поля для картинки -->
+                    <img src="{% static 'main/dice_a.png' %}" class="card_icon" alt="Иконка">
+                </div>
+
+                <div class="rule_title">{{ rule.title }}</div>
+
+                <!-- linebreaks автоматически превращает переносы строк из админки в теги <p> или <br> -->
+                <div class="rule_points">
+                    {{ rule.description|linebreaks }}
+                </div>
+
+                <!-- Кнопка для модального окна с data-атрибутами из БД -->
+                <div class="button_more"
+                    data-badge="{{ forloop.counter|stringformat:'02d' }}"
+                    data-icon="{% static 'main/dice_a.png' %}"
+                    data-title="{{ rule.title }}"
+                    data-text="{{ rule.description }}">
+                    Подробнее
+                </div>
+            </div>
+            
+            {% empty %}
+                <!-- Этот блок покажется, если в базе данных нет ни одного правила -->
+                <div class="rule_card">
+                    <div class="rule_title">Правила пока не добавлены</div>
+                    <p>Администратор, пожалуйста, добавьте правила через панель управления.</p>
+                </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <!-- МОДАЛКА ПРАВИЛА (структура осталась прежней, JS заполнит её из data-атрибутов) -->
+    <div class="rule-modal-overlay" id="rule-modal">
+        <div class="rule-modal">
+            <button class="rule-modal-close" id="rule-modal-close">×</button>
+
+            <div class="rule-modal-header">
+                <span class="rule-modal-badge" id="rule-modal-badge">01</span>
+                <img class="rule-modal-icon" id="rule-modal-icon" src="">
+            </div>
+
+            <h2 class="rule-modal-title" id="rule-modal-title"></h2>
+
+            <div class="rule-modal-points" id="rule-modal-points"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА «Регистрация» -->
+    <div class="register-modal-overlay" id="register-modal">
+        <div class="register-modal">
+            <button class="register-modal-close" id="register-modal-close">×</button>
+            <h2 class="register-modal-title">Регистрация</h2>
+            <p class="register-modal-subtitle">Создайте аккаунт BoardSpace</p>
+            <form class="register-form" id="register-form">
+                <div class="register-field">
+                    <label class="register-label">Имя</label>
+            <input type="text" class="register-input" id="register-name" placeholder="Иван" required>
+                </div>
+                <div class="register-field">
+                    <label class="register-label">Email</label>
+                    <input type="email" class="register-input" id="register-email" placeholder="ivan@example.com" required>
+                </div>
+                <div class="register-field">
+                    <label class="register-label">Телефон</label>
+                    <input type="tel" class="register-input" id="register-phone" placeholder="+375 (29) 123-45-67" required>
+                </div>
+                <div class="register-field">
+                    <label class="register-label">Пароль</label>
+                    <input type="password" class="register-input" id="register-password" placeholder="Минимум 6 символов" required>
+                </div>
+                <div class="register-field">
+                    <label class="register-label">Повторите пароль</label>
+                    <input type="password" class="register-input" id="register-password2" placeholder="Ещё раз" required>
+                </div>
+                <button type="submit" class="register-submit">Зарегистрироваться</button>
+                <p class="register-login-link">Уже есть аккаунт? <a href="#" id="open-login">Войти</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА «Вход» -->
+    <div class="login-modal-overlay" id="login-modal">
+        <div class="login-modal">
+            <button class="login-modal-close" id="login-modal-close">×</button>
+            <h2 class="login-modal-title">Вход</h2>
+            <p class="login-modal-subtitle">Войдите в свой аккаунт</p>
+            <form class="login-form" id="login-form">
+                <div class="login-field">
+                    <label class="login-label">Email</label>
+                    <input type="email" class="login-input" id="login-email" placeholder="ivan@example.com" required>
+                </div>
+                <div class="login-field">
+                    <label class="login-label">Пароль</label>
+                    <input type="password" class="login-input" id="login-password" placeholder="Ваш пароль" required>
+                </div>
+                <button type="submit" class="login-submit">Войти</button>
+                <p class="login-register-link">Нет аккаунта? <a href="#" id="open-register">Зарегистрироваться</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script src="{% static 'main/rules_js.js' %}"></script>
+    <script src="{% static 'main/register_js.js' %}"></script>
+    <script src="{% static 'main/theme.js' %}"></script>
+    <script src="{% static 'main/burger_js.js' %}"></script> 
+</body>
+</html>

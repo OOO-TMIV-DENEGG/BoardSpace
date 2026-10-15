@@ -1,0 +1,27 @@
+<!-- тестовый файл на удаление -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Правила клуба</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'index' %}">Главная</a> |
+        <a href="{% url 'game_list' %}">Игры</a> |
+        <a href="{% url 'rules' %}">Правила</a>
+    </nav>
+    <hr>
+
+    <h1>Правила нашего клуба</h1>
+    
+    {% for rule in rules %}
+        <div>
+            <h2>{{ rule.title }}</h2>
+            <p>{{ rule.description }}</p>
+        </div>
+    {% empty %}
+        <p>Правила ещё не добавлены.</p>
+    {% endfor %}
+</body>
+</html>
