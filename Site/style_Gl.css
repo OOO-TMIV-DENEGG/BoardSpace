@@ -146,6 +146,14 @@ a {
     transition: color 0.3s ease;
 }
 
+.logo-link,
+.logo-text-link {
+    text-decoration: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
 .links {
     display: flex;
     justify-content: center;
