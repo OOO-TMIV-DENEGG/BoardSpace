@@ -1,0 +1,1261 @@
+/* ============================================================
+   БУРГЕР — скрыт на ПК
+   ============================================================ */
+
+.burger {
+    display: none;
+}
+
+
+/* ============================================================
+   АДАПТИВ — ПЛАНШЕТ (1024px и меньше)
+   ============================================================ */
+
+@media (max-width: 1024px) {
+    .links {
+        margin-left: 150px;
+        gap: 25px;
+    }
+
+    .grid_center {
+        grid-template-columns: 60fr 40fr;
+    }
+
+    .game_block_poster {
+        flex: 0 0 calc((100% - 20px) / 2);
+    }
+
+    .game {
+        flex: 0 0 calc((100% - 30px) / 3);
+    }
+
+    .rules_list {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+
+    .about_stats,
+    .about_team {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contacts_grid,
+    .social_links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ============================================================
+   АДАПТИВ — ТЕЛЕФОН (768px и меньше)
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    /* ---------- БАЗА ---------- */
+
+    html, body {
+        overflow-y: auto;
+        overflow-x: hidden !important;
+        height: auto;
+        max-width: 100vw !important;
+    }
+
+    * {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    body {
+        min-height: 100vh;
+        height: auto;
+    }
+
+    body {
+        min-height: 100vh;
+        height: auto;
+    }
+
+    /* ---------- ШАПКА ---------- */
+
+    .heading {
+        height: 56px;
+        padding: 0 8px;
+        gap: 4px;
+        flex-wrap: nowrap;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        box-sizing: border-box;
+    }
+
+    .logo {
+        width: 32px;
+        height: 32px;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .logo-img {
+        height: 32px;
+        width: 32px;
+    }
+
+    .logo-text {
+        margin: 0;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .brand-name {
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.2;
+    }
+
+    .brand-subtitle {
+        font-size: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* ---------- THEME SWITCH ---------- */
+
+    .theme-switch-wrapper {
+        margin: 0 2px 0 auto;
+        transform: scale(0.7);
+        transform-origin: center;
+        flex-shrink: 0;
+    }
+
+    /* ---------- USER PROFILE ---------- */
+
+    .user-profile {
+        margin: 0;
+        margin-right: 2px;
+        flex-shrink: 0;
+    }
+
+    .user-icon {
+        width: 28px;
+        height: 28px;
+        padding: 3px;
+    }
+
+    .user-profile span {
+        display: none;
+    }
+
+    /* ---------- БУРГЕР ---------- */
+
+    .burger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+        color: var(--text-main);
+        font-size: 22px;
+        cursor: pointer;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        margin: 0;
+        flex-shrink: 0;
+        min-height: 44px !important;
+        min-width: 44px !important;
+    }
+
+    .logo-link,
+    .logo-text-link {
+        text-decoration: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+    }
+
+    /* ---------- ПОДСКАЗКА РЕГИСТРАЦИИ ---------- */
+
+    .register-hint {
+        color: var(--text-main);
+        font-size: 13px;
+        text-decoration: none;
+        margin: 0 8px !important;
+        padding: 6px 12px !important;
+        min-height: 40px !important;
+        height: auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border: 1px solid var(--border-strong) !important;
+        border-radius: 8px !important;
+        box-sizing: border-box !important;
+        flex-shrink: 0 !important;
+    }
+
+    .register-hint:hover {
+        border-color: var(--accent) !important;
+        color: var(--accent-light) !important;
+    }
+
+    /* ---------- МЕНЮ ВЫПАДАЮЩЕЕ ---------- */
+
+    .links {
+        display: none;
+        position: fixed;
+        top: 56px;
+        left: 0;
+        right: 0;
+        background: var(--header-bg);
+        flex-direction: column;
+        padding: 20px;
+        z-index: 998;
+        border-top: 1px solid var(--border);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        margin: 0;
+        gap: 15px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .links.active {
+        display: flex;
+    }
+
+    .links a {
+        font-size: 15px;
+        padding: 10px 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* ---------- ОТСТУП ПОД ШАПКУ + УБРАТЬ ПУСТОТУ ---------- */
+
+    .grid_osn {
+        padding: 76px 15px 20px 15px;
+        height: auto;
+        min-height: auto;
+        grid-template-rows: auto auto;
+    }
+
+    .center {
+        height: auto;
+        min-height: auto;
+    }
+
+    /* ---------- ГЛАВНАЯ СЕТКА ---------- */
+
+    .grid_center {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "hero"
+            "side"
+            "poster";
+        grid-template-rows: auto auto auto;
+        gap: 15px;
+        height: auto;
+        min-height: auto;
+    }
+
+    /* ---------- HERO ---------- */
+
+    .hero {
+        height: auto;
+        min-height: auto;
+        overflow: hidden;
+        align-self: start;
+    }
+
+    .hero_grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "text_hero"
+            "button_hero"
+            "image_hero";
+        grid-template-rows: auto auto auto;
+        gap: 0;
+        height: auto;
+        min-height: auto;
+        padding: 0;
+    }
+
+    .text_hero {
+        padding: 15px;
+        order: 1;
+    }
+
+    .text_hero_1,
+    .text_hero_2 {
+        font-size: 22px;
+    }
+
+    .button_hero {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 0 15px 15px 15px;
+        order: 2;
+    }
+
+    .hero_butten_1,
+    .hero_butten_2 {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* КАРТИНКА HERO — на всю ширину, вниз, градиент сверху */
+    .image_hero {
+        grid-area: image_hero;
+        background: var(--card-bg) url("hero_image.jpg");
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40%);
+        mask-image: linear-gradient(to bottom, transparent 0%, black 40%);
+        padding: 0;
+        border: none;
+        border-radius: 0 0 12px 12px;
+        overflow: hidden;
+        min-height: 250px;
+        max-height: none;
+        margin: 0;
+        width: 100%;
+        order: 3;
+    }
+
+    /* ---------- БОКОВАЯ ПАНЕЛЬ ---------- */
+
+    .grid_side_panel {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        height: auto;
+        min-height: auto;
+        gap: 15px;
+    }
+
+    /* ---------- АФИША ---------- */
+
+    .game_poster {
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+        padding: 15px;
+    }
+
+    .poster {
+        grid-template-areas:
+            "text_game_poster1"
+            "game_poster_";
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .text_game_poster1 {
+        margin-right: 0;
+        text-align: center;
+    }
+
+    /* Фильтры: переносятся, влезают по ширине */
+    .game_poster_ {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .game_poster_filters {
+        font-size: 12px !important;
+        padding: 6px 12px !important;
+        flex: 1 1 calc(50% - 8px) !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+        box-sizing: border-box !important;
+    }
+
+    .game {
+        flex-direction: column;
+        gap: 15px;
+        overflow: visible;
+        padding-right: 0;
+        max-height: none;
+    }
+
+    /* ---------- КАРТОЧКА АФИШИ ---------- */
+
+    .game_block_poster {
+        flex: 0 0 auto;
+        width: 100%;
+        max-height: 400px;
+        height: auto;
+        grid-template-rows: 160px auto auto;
+    }
+
+    .poster_img {
+        height: 160px;
+    }
+
+    /* ---------- БЛИЖАЙШИЕ ИГРОТЕКИ ---------- */
+
+    .row1,
+    .row2 {
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .upcoming_games_img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 8px;
+        flex-shrink: 0;
+    }
+
+    .date_upcoming_games {
+        display: flex;
+        flex-direction: row;
+        align-items: baseline;
+        gap: 6px;
+        padding: 0;
+    }
+
+    .date_text1 {
+        font-size: 15px;
+        font-weight: 600;
+        text-align: left;
+        margin: 0;
+    }
+
+    .date_text2 {
+        font-size: 11px;
+        text-align: left;
+        margin: 0;
+    }
+
+    .info_upcoming_games {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 0;
+    }
+
+    .info_text1 {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .info_text2 {
+        font-size: 11px;
+        margin: 0;
+    }
+
+    .info_text_players {
+        font-size: 12px;
+        font-weight: 500;
+        margin-top: 4px;
+    }
+
+    .upcoming_games {
+        height: auto;
+        min-height: auto;
+    }
+
+    /* ---------- НОВИЧОК ---------- */
+
+    .beginner {
+        height: auto;
+        min-height: 120px;
+        padding: 15px;
+    }
+
+    /* ---------- КОЛЛЕКЦИЯ ИГР ---------- */
+
+    .game_collection {
+        height: auto;
+        min-height: 200px;
+    }
+
+    .carousel_game_collection {
+        min-height: 120px;
+        height: auto;
+        max-height: 120px;
+    }
+
+    .game_page {
+        width: 70px;
+        height: 100px;
+        flex-shrink: 0;
+    }
+
+    .game_page_img {
+        height: 70px;
+        width: 100%;
+        flex-shrink: 0;
+    }
+
+    /* ---------- СТРЕЛКИ КАРУСЕЛИ ---------- */
+
+    .carousel_game_collection::scroll-button(left),
+    .carousel_game_collection::scroll-button(right) {
+        top: 50%;
+        transform: translateY(-50%);
+        width: 26px;
+        height: 26px;
+        font-size: 9px;
+    }
+
+    .carousel_game_collection::scroll-button(left) {
+        left: 5px;
+    }
+
+    .carousel_game_collection::scroll-button(right) {
+        right: 5px;
+    }
+
+    .carousel_game_collection::scroll-button(left):hover,
+    .carousel_game_collection::scroll-button(right):hover {
+        transform: translateY(-50%) scale(1.05);
+    }
+
+    /* ---------- ОСОБЕННОСТИ ---------- */
+
+    .features {
+        height: auto;
+        min-height: auto;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+        margin-top: 15px;
+    }
+
+        /* ---------- БИБЛИОТЕКА ---------- */
+
+    html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .library_game {
+        padding: 76px 12px 20px 12px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
+    }
+
+    .library_game .name {
+        font-size: 22px !important;
+        margin: 0 0 14px 0 !important;
+    }
+
+        /* ---------- ФИЛЬТРЫ ---------- */
+
+    .filters {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 0 16px 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+    }
+
+    .filters_button {
+        flex: 0 0 auto !important;
+        max-width: 100% !important;
+        font-size: 13px !important;
+        padding: 7px 14px !important;
+        box-sizing: border-box !important;
+        white-space: nowrap !important;
+        margin: 0 !important;
+        background: var(--card-inner) !important;
+        color: var(--text-muted) !important;
+        border-radius: 16px !important;
+        cursor: pointer !important;
+        transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease !important;
+    }
+
+    .filters_button:hover {
+        transform: scale(1.05) !important;
+    }
+
+    .filters_button.active {
+        background: var(--accent) !important;
+        color: #ffffff !important;
+    }
+
+    /* ---------- КАРТОЧКИ ---------- */
+
+    .library {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        gap: 16px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+        .library .game {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        flex: 0 0 auto;
+        height: auto;
+        max-height: none;
+        padding: 14px;
+        margin: 0;
+        background: var(--card-inner);
+        border-radius: 12px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .library .game.hidden {
+        display: none !important;
+    }
+
+    /* Картинка + тег */
+    .library .img_wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        position: relative !important;
+        border-radius: 10px !important;
+        overflow: hidden !important;
+        margin: 0 0 12px 0 !important;
+    }
+
+    .library .img_wrapper .img {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 16 / 9 !important;
+        object-fit: cover !important;
+        display: block !important;
+        border-radius: 10px !important;
+    }
+
+    .library .game_tag {
+        position: absolute !important;
+        top: 10px !important;
+        left: 10px !important;
+        font-size: 12px !important;
+        padding: 5px 12px !important;
+        border-radius: 20px !important;
+        z-index: 2 !important;
+    }
+
+    /* Название и инфо */
+    .library .game .name {
+        font-size: 18px !important;
+        font-weight: 600 !important;
+        margin: 0 0 6px 0 !important;
+        text-align: left !important;
+        line-height: 1.25 !important;
+    }
+
+    .library .game .info {
+        font-size: 13px !important;
+        color: var(--text-muted) !important;
+        margin: 0 0 12px 0 !important;
+        text-align: left !important;
+    }
+
+    /* Кнопка «Подробнее» — по центру, на всю ширину */
+    .library .button_more {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 12px 0 !important;
+        text-align: center !important;
+        background: var(--accent) !important;
+        color: #fff !important;
+        border-radius: 8px !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        cursor: pointer !important;
+        box-sizing: border-box !important;
+    }
+
+    /* ---------- ПРАВИЛА ---------- */
+
+    .rules_container {
+        padding: 76px 15px 20px 15px;
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+    }
+
+    .rules_list {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        overflow: visible;
+        height: auto;
+    }
+
+    /* ---------- О КЛУБЕ ---------- */
+
+    .about_container {
+        padding: 76px 20px 30px 20px;
+    }
+
+    .about_stats,
+    .about_team,
+    .about_features,
+    .about_contacts {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* ---------- КОНТАКТЫ ---------- */
+
+    .contacts_container {
+        padding: 76px 20px 30px 20px;
+    }
+
+    .contacts_grid,
+    .social_links {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* ---------- МОДАЛКИ ---------- */
+
+    .modal-overlay,
+    .poster-modal-overlay,
+    .booking-modal-overlay,
+    .register-modal-overlay,
+    .login-modal-overlay,
+    .rule-modal-overlay {
+        padding: 10px;
+        align-items: center;
+    }
+
+    .modal,
+    .poster-modal,
+    .booking-modal,
+    .register-modal,
+    .login-modal,
+    .rule-modal {
+        padding: 20px 15px;
+        width: 100%;
+        max-width: 100%;
+        max-height: 90vh;
+        border-radius: 14px;
+        box-sizing: border-box;
+        overflow-y: auto;
+    }
+
+    .modal-title,
+    .poster-modal-title,
+    .booking-modal-title,
+    .register-modal-title,
+    .login-modal-title,
+    .rule-modal-title {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .booking-modal-subtitle,
+    .register-modal-subtitle,
+    .login-modal-subtitle {
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+
+    .modal-text {
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+        .rule-modal-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-right: 40px; /* чтобы крестик не наезжал */
+        box-sizing: border-box;
+    }
+
+    .rule-modal-icon,
+    .rule-modal-header img,
+    .rule-modal-badge {
+        flex-shrink: 0;
+        margin-left: 0;
+    }
+
+    .modal-close,
+    .poster-modal-close,
+    .booking-modal-close,
+    .register-modal-close,
+    .login-modal-close,
+    .rule-modal-close {
+        top: 10px;
+        right: 10px;
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+    }
+
+    .modal-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .modal-left {
+        height: 200px;
+    }
+
+    .modal-right {
+        padding: 0;
+    }
+
+    .modal-tags {
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 10px;
+    }
+
+    .modal-tag {
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+
+    .modal-subtitle {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .modal-features {
+        margin-bottom: 15px;
+    }
+
+    .modal-features li {
+        font-size: 12px;
+        padding: 3px 0 3px 16px;
+    }
+
+    .modal-info-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .modal-info-card {
+        padding: 8px 12px;
+    }
+
+    .modal-info-label {
+        font-size: 10px;
+    }
+
+    .modal-info-value {
+        font-size: 13px;
+    }
+
+    .modal-footer {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .modal-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .modal-seats {
+        font-size: 12px;
+        text-align: center;
+    }
+
+    /* ---------- ФОРМЫ ---------- */
+
+    .booking-form,
+    .register-form,
+    .login-form {
+        gap: 12px;
+    }
+
+    .booking-field,
+    .register-field,
+    .login-field {
+        gap: 4px;
+    }
+
+    .booking-label,
+    .register-label,
+    .login-label {
+        font-size: 11px;
+    }
+
+    .booking-input,
+    .booking-textarea,
+    .register-input,
+    .login-input {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .booking-textarea {
+        min-height: 60px;
+    }
+
+    .booking-submit,
+    .register-submit,
+    .login-submit {
+        padding: 14px;
+        font-size: 14px;
+        margin-top: 5px;
+        width: 100%;
+        box-sizing: border-box;
+        height: auto;
+        min-height: 48px;
+        line-height: 1.2;
+        white-space: normal;
+        overflow: visible;
+    }
+
+    /* ---------- КНОПКИ — отступы между собой на телефоне ---------- */
+
+    .button_hero {
+        gap: 18px !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .hero_butten_1,
+    .hero_butten_2 {
+        margin: 0 !important;
+        min-height: 44px !important;
+        height: auto !important;
+        padding: 12px 20px !important;
+        font-size: 14px !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        text-align: center !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+    }
+
+    .game_poster_ {
+        gap: 14px !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+
+    .game_poster_filters {
+        margin: 4px !important;
+        min-height: 40px !important;
+        height: auto !important;
+        padding: 8px 14px !important;
+        font-size: 13px !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .filters {
+        gap: 12px !important;
+        flex-wrap: wrap !important;
+    }
+
+    .filters_button {
+        margin: 4px !important;
+        min-height: 40px !important;
+        height: auto !important;
+        padding: 8px 16px !important;
+        font-size: 13px !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+    }
+
+    .modal-footer {
+        gap: 14px !important;
+        flex-direction: column !important;
+    }
+
+    .modal-btn {
+        width: 100% !important;
+        padding: 14px !important;
+        font-size: 14px !important;
+        min-height: 44px !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+        margin: 6px 0 !important;
+    }
+
+    .modal-seats {
+        font-size: 12px;
+        text-align: center;
+        margin: 4px 0 !important;
+    }
+
+    .booking-submit,
+    .register-submit,
+    .login-submit {
+        padding: 16px !important;
+        font-size: 14px !important;
+        margin-top: 8px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        height: auto !important;
+        min-height: 48px !important;
+        line-height: 1.2 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-align: center !important;
+    }
+
+    .poster_butten {
+        margin: 6px 10px 12px 10px !important;
+        width: auto !important;
+        max-width: calc(100% - 20px) !important;
+        min-height: 40px !important;
+        height: auto !important;
+        padding: 8px 16px !important;
+        font-size: 13px !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .button_more {
+        margin: 6px 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 40px !important;
+        height: auto !important;
+        padding: 10px 16px !important;
+        font-size: 13px !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    /* ---------- МОДАЛКА «ВСЕ АФИШИ» ---------- */
+
+    .poster-modal-list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .poster-modal-list .game_block_poster {
+        max-height: none;
+        width: 100%;
+    }
+
+    .poster-modal-list .poster_img {
+        height: 140px;
+    }
+
+    /* ---------- МОДАЛКА ПРАВИЛА ---------- */
+
+    .rule-modal-header {
+        margin-bottom: 12px;
+    }
+
+    .rule-modal-badge {
+        font-size: 12px;
+        padding: 4px 10px;
+    }
+
+    .rule-modal-icon {
+        width: 24px;
+        height: 24px;
+        margin-right: 0;
+    }
+
+    .rule-modal-points {
+        gap: 8px;
+    }
+
+    .rule-modal-points li {
+        font-size: 13px;
+        padding-left: 16px;
+    }
+
+}
+
+
+/* ============================================================
+   МАЛЕНЬКИЙ ТЕЛЕФОН (480px и меньше)
+   ============================================================ */
+
+@media (max-width: 480px) {
+    .brand-subtitle {
+        display: none;
+    }
+
+    .links a {
+        font-size: 13px;
+    }
+
+    /* ---------- КНОПКИ — большие отступы на маленьком экране ---------- */
+
+    .button_hero {
+        gap: 20px !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .hero_butten_1,
+    .hero_butten_2 {
+        min-height: 44px !important;
+        font-size: 13px !important;
+        padding: 10px 16px !important;
+    }
+
+    .game_poster_ {
+        gap: 16px !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+
+    .game_poster_filters {
+        margin: 5px !important;
+        min-height: 40px !important;
+        font-size: 11px !important;
+        padding: 6px 12px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .filters {
+        gap: 14px !important;
+        flex-wrap: wrap !important;
+    }
+
+    .filters_button {
+        margin: 5px !important;
+        min-height: 40px !important;
+        font-size: 12px !important;
+        padding: 6px 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+    }
+
+    .modal-footer {
+        gap: 16px !important;
+        flex-direction: column !important;
+    }
+
+    .modal-btn {
+        width: 100% !important;
+        padding: 14px !important;
+        font-size: 14px !important;
+        min-height: 44px !important;
+        margin: 6px 0 !important;
+    }
+
+    .booking-submit,
+    .register-submit,
+    .login-submit {
+        margin: 10px 0 0 0 !important;
+        padding: 18px !important;
+        font-size: 14px !important;
+        min-height: 52px !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    .poster_butten {
+        margin: 8px 10px 12px 10px !important;
+        min-height: 40px !important;
+        font-size: 12px !important;
+        padding: 6px 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .button_more {
+        margin: 8px 0 !important;
+        width: 100% !important;
+        min-height: 40px !important;
+        font-size: 12px !important;
+        padding: 8px 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    /* Библиотека: одна колонка */
+    .library {
+        flex-direction: column !important;
+    }
+
+    .library > *,
+    .library .game,
+    .library .game_page,
+    .library .game_card {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .text_hero_1,
+    .text_hero_2 {
+        font-size: 18px;
+    }
+
+    .text_hero_3 {
+        font-size: 13px;
+    }
+
+    .about_stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat_number {
+        font-size: 24px;
+    }
+}

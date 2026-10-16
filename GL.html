@@ -1,0 +1,565 @@
+<html>
+    <head>
+        <title>BoardSpace</title>
+        <link rel="icon" type="image/png" href="icon2.png">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style_GL.css">
+        <link rel="stylesheet" href="style_register.css">
+        <link rel="stylesheet" href="Mobal.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </head>
+
+    <body>
+
+        <!-- ШАПКА -->
+        <div class="heading">
+            <a href="GL.html" class="logo-link">
+                <div class="logo">
+                    <img src="icon2.png" class="logo-img">
+                </div>
+            </a>
+
+            <a href="GL.html" class="logo-text-link">
+                <div class="logo-text">
+                    <span class="brand-name">BoardSpace</span>
+                    <span class="brand-subtitle">клуб настольных игр</span>
+                </div>
+            </a>
+
+            <nav class="links" id="mobile-menu">
+                <a href="GL.html" class="active">Афиша</a>
+                <a href="Library.html">Игры</a>
+                <a href="info.html">О клубе</a>
+                <a href="rules.html">Правила</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch" for="theme-toggle">
+                    <input type="checkbox" id="theme-toggle" />
+                    <span class="slider round">
+                        <i class="fa-solid fa-sun"></i>
+                        <i class="fa-solid fa-moon"></i>
+                    </span>
+                </label>
+            </div>
+
+            <a href="#" class="user-profile" title="Войти в аккаунт">
+                <img src="user_w.png" class="user-icon" alt="Профиль">
+                <span>User</span>
+            </a>
+
+            <a href="#" class="register-hint" id="open-register">Регистрация</a>
+
+            <button class="burger" id="burger">☰</button>
+        </div>
+
+        <!-- ОСНОВНАЯ ЧАСТЬ -->
+        <div class="grid_osn">
+            <div class="center">
+                <div class="grid_center">
+
+                    <!-- Hero -->
+                    <div class="hero">
+                        <div class="hero_grid">
+                            <div class="text_hero">
+                                <h1 class="text_hero_1">Игротеки. Люди. Настолки.</h1>
+                                <h1 class="text_hero_2">Твоё место за столом ждёт!</h1>
+                                <p class="text_hero_3">BoardSpace — это клуб настольных игр для тех, кто хочет играть, общаться и открывать новое.</p>
+                            </div>
+
+                            <div class="button_hero">
+                                <button type="button" class="hero_butten_1" id="open-poster">
+                                    <img src="cal_w.png" class="hero_butten_icon">
+                                    Смотреть афишу
+                                </button>
+
+                                <a href="Library.html" class="hero_butten_2">
+                                    <img src="dice_a.png" class="hero_butten_icon">
+                                    Посмотреть игры
+                                </a>
+                            </div>
+
+                            <div class="image_hero"></div>
+                        </div>
+                    </div>
+
+                    <!-- Постер игры -->
+                    <div class="game_poster">
+
+                        <div class="poster">
+                            <p class="text_game_poster1">Афиша игротек</p>
+
+                            <div class="game_poster_">
+                                <div class="game_poster_filters" data-filter="all">Все</div>
+                                <div class="game_poster_filters" data-filter="today">Сегодня</div>
+                                <div class="game_poster_filters" data-filter="tomorrow">Завтра</div>
+                                <div class="game_poster_filters" data-filter="weekend">На выходных</div>
+                            </div>
+
+                        </div>
+
+                        <div class="game">
+
+                            <!-- 1. D&D -->
+                            <div class="game_block_poster" data-date="2026-10-12">
+                                <div class="poster_img">
+                                    <img src="pr.jpg" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">D&D Проклятие Страда</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Игорь</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Сб, 12 сентября • 18:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 3 из 6 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                            <!-- 2. Мафия -->
+                            <div class="game_block_poster" data-date="2026-10-12">
+                                <div class="poster_img">
+                                    <img src="mf.jpg" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">Мафия</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Аня</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Сб, 12 сентября • 19:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 5 из 8 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                            <!-- 3. Покорение Марса -->
+                            <div class="game_block_poster" data-date="2026-10-13">
+                                <div class="poster_img">
+                                    <img src="mr.jpg" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">Покорение Марса</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Дима</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Сб, 13 сентября • 15:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 1 из 4 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                            <!-- 4. D&D -->
+                            <div class="game_block_poster" data-date="2026-10-18">
+                                <div class="poster_img">
+                                    <img src="pr.jpg" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">D&D Проклятие Страда</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Игорь</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Сб, 18 сентября • 18:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 4 из 6 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                            <!-- 5. Мафия -->
+                            <div class="game_block_poster" data-date="2026-10-19">
+                                <div class="poster_img">
+                                    <img src="mf.jpg" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">Мафия</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Аня</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Вс, 19 сентября • 19:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 2 из 8 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                            <!-- 6. Колонизаторы -->
+                            <div class="game_block_poster" data-date="2026-10-20">
+                                <div class="poster_img">
+                                    <img src="Kol.png" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">Колонизаторы</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Дима</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Пн, 20 сентября • 17:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 2 из 4 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                            <!-- 7. D&D -->
+                            <div class="game_block_poster" data-date="2026-10-25">
+                                <div class="poster_img">
+                                    <img src="pr.jpg" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">D&D Проклятие Страда</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Игорь</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Сб, 25 сентября • 18:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 5 из 6 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                            <!-- 8. Мафия -->
+                            <div class="game_block_poster" data-date="2026-10-26">
+                                <div class="poster_img">
+                                    <img src="mf.jpg" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">Мафия</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Аня</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Вс, 26 сентября • 19:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 3 из 8 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                            <!-- 9. Покорение Марса -->
+                            <div class="game_block_poster" data-date="2026-10-27">
+                                <div class="poster_img">
+                                    <img src="mr.jpg" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">Покорение Марса</p>
+
+                                    <img src="user_d.png" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: Дима</p>
+
+                                    <img src="clock_d.png" class="poster_img_info2">
+                                    <p class="poster_text2"> Пн, 27 сентября • 15:00</p>
+
+                                    <img src="users_g.png" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно 2 из 4 мест</p>
+                                </div>
+
+                                <div class="poster_butten">Записаться</div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Боковая панель -->
+                    <div class="grid_side_panel">
+
+                        <!-- Ближайшие игротеки -->
+                        <div class="upcoming_games">
+                            <p class="upcoming_games_text1">Ближайшие игротеки</p>
+                            <a class="upcoming_games_link" id="open-poster-2">→ все</a>
+
+                            <div class="row1">
+                                <img class="upcoming_games_img" src="pr.jpg">
+
+                                <div class="date_upcomug_games">
+                                    <p class="date_text1">12</p>
+                                    <p class="date_text2">СЕН</p>
+                                </div>
+
+                                <div class="info_upcoming_games">
+                                    <p class="info_text1">D&D: Проклятие Страда</p>
+                                    <p class="info_text2">Ведущий: Игорь</p>
+                                    <p class="info_text2">Суббота, 12 сентября в 18:00</p>
+                                    <p class="info_text_players">3 / 6 мест</p>
+                                </div>
+                            </div>
+
+                            <div class="row2">
+                                <img class="upcoming_games_img" src="mf.jpg">
+
+                                <div class="date_upcomug_games">
+                                    <p class="date_text1">12</p>
+                                    <p class="date_text2">СЕН</p>
+                                </div>
+
+                                <div class="info_upcoming_games">
+                                    <p class="info_text1">Мафия</p>
+                                    <p class="info_text2">Ведущий: Аня</p>
+                                    <p class="info_text2">Суббота, 12 сентября в 19:00</p>
+                                    <p class="info_text_players">5 / 8 мест</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Новичок? -->
+                        <div class="beginner">
+                            <p class="beginner_text1">Новичок в клубе?</p>
+                            <p class="beginner_text2">Не стесняйтесь! У нас дружелюбная атмосфера и всегда помогут разобраться в правилах.</p>
+                            <img src="users_a.png" class="beginner_img">
+                        </div>
+
+                        <!-- Коллекция игр -->
+                        <div class="game_collection">
+                            <p class="text_game_collection">Наша коллекция игр</p>
+                            <a href="Library.html" class="link_game_collection">→ все</a>
+
+                            <div class="carousel_game_collection">
+
+                                <div class="game_page">
+                                    <img src="mr.jpg" class="game_page_img">
+                                    <p class="game_page_text">Покорение Марса</p>
+                                </div>
+
+                                <div class="game_page">
+                                    <img src="Kr.avif" class="game_page_img">
+                                    <p class="game_page_text">Каркасон</p>
+                                </div>
+
+                                <div class="game_page">
+                                    <img src="7.jpg" class="game_page_img">
+                                    <p class="game_page_text">7 Wonders</p>
+                                </div>
+
+                                <div class="game_page">
+                                    <img src="Kol.png" class="game_page_img">
+                                    <p class="game_page_text">Колонизаторы</p>
+                                </div>
+
+                                <div class="game_page">
+                                    <img src="mf.jpg" class="game_page_img">
+                                    <p class="game_page_text">Мафия</p>
+                                </div>
+
+                                <div class="game_page">
+                                    <img src="pr.jpg" class="game_page_img">
+                                    <p class="game_page_text">D&D: Проклятие Страда</p>
+                                </div>
+
+                                <div class="game_page">
+                                    <img src="d.webp" class="game_page_img">
+                                    <p class="game_page_text">Дикоросы</p>
+                                </div>
+
+                                <div class="game_page">
+                                    <img src="cod.jpg" class="game_page_img">
+                                    <p class="game_page_text">Кодовые имена</p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Особенности -->
+            <div class="features">
+                <div class="feature-item">
+                    <img src="users_a.png" class="feature-icon" alt="Новые знакомства">
+                    <div class="feature-text">
+                        <div class="feature-title">Новые знакомства</div>
+                        <div class="feature-desc">Приходи один или с друзьями — тут всегда рады новым игрокам.</div>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <img src="dice_a.png" class="feature-icon" alt="Большая коллекция игр">
+                    <div class="feature-text">
+                        <div class="feature-title">Большая коллекция игр</div>
+                        <div class="feature-desc">Более 200 настолок на любой вкус и компанию.</div>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <img src="trophy_a.png" class="feature-icon" alt="Опытные ведущие">
+                    <div class="feature-text">
+                        <div class="feature-title">Опытные ведущие</div>
+                        <div class="feature-desc">Наши ведущие помогут освоить любую игру и создадут атмосферу.</div>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <img src="cal_a.png" class="feature-icon" alt="Регулярные игротеки">
+                    <div class="feature-text">
+                        <div class="feature-title">Регулярные игротеки</div>
+                        <div class="feature-desc">Каждую неделю — новые игры и новые приключения.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- МОДАЛКА «Все афиши» -->
+        <div class="poster-modal-overlay" id="poster-modal">
+            <div class="poster-modal">
+                <button class="poster-modal-close" id="poster-modal-close">×</button>
+                <h2 class="poster-modal-title">Все афиши</h2>
+                <div class="poster-modal-list" id="poster-modal-list">
+                    <!-- карточки добавятся автоматически -->
+                </div>
+            </div>
+        </div>
+
+        <!-- МОДАЛКА «Записаться» -->
+        <div class="booking-modal-overlay" id="booking-modal">
+            <div class="booking-modal">
+                <button class="booking-modal-close" id="booking-modal-close">×</button>
+
+                <h2 class="booking-modal-title">Запись на игротеку</h2>
+                <p class="booking-modal-subtitle" id="booking-game-title"></p>
+
+                <form class="booking-form" id="booking-form">
+                    <div class="booking-field">
+                        <label class="booking-label">Ваше имя</label>
+                        <input type="text" class="booking-input" id="booking-name" placeholder="Иван" required>
+                    </div>
+
+                    <div class="booking-field">
+                        <label class="booking-label">Телефон</label>
+                        <input type="tel" class="booking-input" id="booking-phone" placeholder="+375 (29) 123-45-67" required>
+                    </div>
+
+                    <div class="booking-field">
+                        <label class="booking-label">Email</label>
+                        <input type="email" class="booking-input" id="booking-email" placeholder="ivan@example.com" required>
+                    </div>
+
+                    <div class="booking-field">
+                        <label class="booking-label">Комментарий (необязательно)</label>
+                        <textarea class="booking-textarea" id="booking-comment" placeholder="Опыт игры, вопросы..."></textarea>
+                    </div>
+
+                    <button type="submit" class="booking-submit">Записаться</button>
+                </form>
+            </div>
+        </div>
+
+
+        <!-- МОДАЛКА «Регистрация» -->
+        <div class="register-modal-overlay" id="register-modal">
+            <div class="register-modal">
+                <button class="register-modal-close" id="register-modal-close">×</button>
+
+                <h2 class="register-modal-title">Регистрация</h2>
+                <p class="register-modal-subtitle">Создайте аккаунт BoardSpace</p>
+
+                <form class="register-form" id="register-form">
+                    <div class="register-field">
+                        <label class="register-label">Имя</label>
+                        <input type="text" class="register-input" id="register-name" placeholder="Иван" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Email</label>
+                        <input type="email" class="register-input" id="register-email" placeholder="ivan@example.com" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Телефон</label>
+                        <input type="tel" class="register-input" id="register-phone" placeholder="+375 (29) 123-45-67" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Пароль</label>
+                        <input type="password" class="register-input" id="register-password" placeholder="Минимум 6 символов" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Повторите пароль</label>
+                        <input type="password" class="register-input" id="register-password2" placeholder="Ещё раз" required>
+                    </div>
+
+                    <button type="submit" class="register-submit">Зарегистрироваться</button>
+
+                    <p class="register-login-link">
+                        Уже есть аккаунт? <a href="#" id="open-login">Войти</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <!-- МОДАЛКА «Вход» -->
+        <div class="login-modal-overlay" id="login-modal">
+            <div class="login-modal">
+                <button class="login-modal-close" id="login-modal-close">×</button>
+
+                <h2 class="login-modal-title">Вход</h2>
+                <p class="login-modal-subtitle">Войдите в свой аккаунт</p>
+
+                <form class="login-form" id="login-form">
+                    <div class="login-field">
+                        <label class="login-label">Email</label>
+                        <input type="email" class="login-input" id="login-email" placeholder="ivan@example.com" required>
+                    </div>
+
+                    <div class="login-field">
+                        <label class="login-label">Пароль</label>
+                        <input type="password" class="login-input" id="login-password" placeholder="Ваш пароль" required>
+                    </div>
+
+                    <button type="submit" class="login-submit">Войти</button>
+
+                    <p class="login-register-link">
+                        Нет аккаунта? <a href="#" id="open-register">Зарегистрироваться</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <script src="GL_js.js"></script>
+        <script src="register_js.js"></script>
+        <script src="theme.js"></script>
+        <script src="burger_js.js"></script> 
+    </body>
+</html>
