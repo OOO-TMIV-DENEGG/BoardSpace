@@ -6,13 +6,14 @@ const registerModal = document.getElementById("register-modal");
 const registerClose = document.getElementById("register-modal-close");
 const registerForm = document.getElementById("register-form");
 
-// Открытие по клику на профиль
+// Открытие по клику на профиль — предложение войти
 const userProfile = document.querySelector(".user-profile");
 
 if (userProfile) {
     userProfile.addEventListener("click", (e) => {
         e.preventDefault();
-        registerModal.classList.add("active");
+        registerModal.classList.remove("active");
+        loginModal.classList.add("active");
     });
 }
 
