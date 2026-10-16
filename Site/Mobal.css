@@ -172,6 +172,14 @@
         min-width: 44px !important;
     }
 
+    .logo-link,
+    .logo-text-link {
+        text-decoration: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+    }
+
     /* ---------- ПОДСКАЗКА РЕГИСТРАЦИИ ---------- */
 
     .register-hint {
