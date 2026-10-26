@@ -76,5 +76,19 @@ class Registration(models.Model):
         # Один пользователь не может зарегистрироваться дважды на одно мероприятие
         unique_together = [['event', 'user']]
 
+
     def __str__(self):
         return f"{self.full_name} → {self.event}"
+
+class Rule(models.Model):
+    """Правила"""  # было "Правла"
+    title = models.CharField(max_length=200, unique=True)
+    description = models.TextField()
+
+    class Meta:
+        db_table = 'rules'
+        verbose_name = 'Правило'
+        verbose_name_plural = 'Правила'  # было 'Rukes'
+
+    def __str__(self):
+        return self.title
