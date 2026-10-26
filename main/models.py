@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User  # встроенная модель пользователей Django
+from django.core.validators import MinValueValidator
 
 
 # ============ ТАБЛИЦА GAMES (Игры) ============
@@ -18,6 +19,37 @@ class Game(models.Model):
 
     def __str__(self):
         return self.title
+
+    min_players = models.IntegerField(
+        validators=[MinValueValidator(1)]
+    )
+    max_players = models.IntegerField(
+        validators=[MinValueValidator(1)]
+    )
+
+    title = models.CharField(
+        "Название",
+        max_length=200,
+        unique=True
+    )
+
+    description = models.TextField(
+        "Описание"
+    )
+
+    min_players = models.IntegerField(
+        "Минимум игроков"
+    )
+
+    max_players = models.IntegerField(
+        "Максимум игроков"
+    )
+
+    image = models.CharField(
+        "Изображение",
+        max_length=255,
+        blank=True
+    )
 
 
 # ============ ТАБЛИЦА EVENTS (Мероприятия) ============
@@ -43,13 +75,44 @@ class Event(models.Model):
         verbose_name_plural = 'Мероприятия'
 
     def __str__(self):
-        return f"{self.game.title} — {self.date_time}"
+        return f"{self.game.title} — {self.date_time.strftime('%d.%m.%Y %H:%M')}"
 
     def seats_left(self):
         """Сколько мест осталось"""
         registered = self.registrations.count()
         return self.max_seats - registered
 
+    max_seats = models.IntegerField(
+        validators=[MinValueValidator(1)]
+    )
+
+    game = models.ForeignKey(
+        Game,
+        on_delete=models.CASCADE,
+        related_name="events",
+        verbose_name="Игра"
+    )
+
+    host = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="hosted_events",
+        verbose_name="Организатор"
+    )
+
+    date_time = models.DateTimeField(
+        "Дата и время"
+    )
+
+    max_seats = models.IntegerField(
+        "Максимум мест"
+    )
+
+    table_info = models.CharField(
+        "Информация о столе",
+        max_length=50,
+        blank=True
+    )
 
 # ============ ТАБЛИЦА REGISTRATIONS (Регистрации) ============
 class Registration(models.Model):
@@ -76,6 +139,39 @@ class Registration(models.Model):
         # Один пользователь не может зарегистрироваться дважды на одно мероприятие
         unique_together = [['event', 'user']]
 
+    
+    event = models.ForeignKey(
+        Event,
+        on_delete=models.CASCADE,
+        related_name="registrations",
+        verbose_name="Мероприятие"
+    )
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="registrations",
+        verbose_name="Пользователь"
+    )
+
+    full_name = models.CharField(
+        "ФИО",
+        max_length=150
+    )
+
+    age = models.IntegerField(
+        "Возраст"
+    )
+
+    phone = models.CharField(
+        "Телефон",
+        max_length=20
+    )
+
+    created_at = models.DateTimeField(
+        "Дата регистрации",
+        auto_now_add=True
+    )
 
     def __str__(self):
         return f"{self.full_name} → {self.event}"
@@ -92,3 +188,13 @@ class Rule(models.Model):
 
     def __str__(self):
         return self.title
+
+    title = models.CharField(
+        "Название",
+        max_length=200,
+        unique=True
+    )
+
+    description = models.TextField(
+        "Описание"
+    )
