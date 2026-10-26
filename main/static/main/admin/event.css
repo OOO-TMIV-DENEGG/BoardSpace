@@ -1,0 +1,387 @@
+
+/* ===== Таблица мероприятий ===== */
+
+#result_list {
+    width: 100%;
+    table-layout: fixed;
+}
+
+#result_list th,
+#result_list td {
+    box-sizing: border-box;
+    padding: 8px 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+
+/* Ширина столбцов таблицы */
+#result_list th.column-game,
+#result_list td.field-game {
+    width: 20%;
+}
+
+#result_list th.column-host,
+#result_list td.field-host {
+    width: 16%;
+}
+
+#result_list th.column-date_time,
+#result_list td.field-date_time {
+    width: 30%;
+}
+
+#result_list th.column-max_seats,
+#result_list td.field-max_seats {
+    width: 14%;
+}
+
+#result_list th.column-seats_left,
+#result_list td.field-seats_left {
+    width: 14%;
+}
+
+/* Не даём таблице искусственно расширяться */
+#changelist-form .results {
+    max-width: 100%;
+}
+
+#changelist-form .results table {
+    max-width: 100%;
+}
+
+/* Фильтры Django Admin — обычная панель */
+#changelist-filter {
+    width: auto;
+    min-width: 0;
+    transition: none;
+}
+
+#changelist-filter h2 {
+    cursor: default;
+    user-select: auto;
+}
+
+#changelist-filter h2::after {
+    content: none;
+}
+
+#changelist-filter h3,
+#changelist-filter ul,
+#changelist-filter p {
+    display: block;
+}
+
+#changelist.filters-collapsed #changelist-form,
+#changelist.filters-open #changelist-form {
+    margin-right: 0 !important;
+}
+
+/* На небольших экранах фильтры не должны сжимать таблицу */
+@media (max-width: 767px) {
+    #changelist-filter,
+    #changelist-filter.open {
+        float: none;
+        width: 100%;
+        min-width: 0;
+        margin: 0 0 12px;
+    }
+
+    #changelist.filters-collapsed.filtered #changelist-form,
+    #changelist.filters-open.filtered #changelist-form {
+        margin-right: 0 !important;
+    }
+}
+
+
+/* Компактная колонка удаления */
+#result_list th.column-delete_link,
+#result_list td.field-delete_link {
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    padding: 4px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* Красная иконка мусорного бака */
+#result_list .delete-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    color: #dc3545;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    text-decoration: none;
+    vertical-align: middle;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+#result_list .delete-icon svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Наведение мыши */
+#result_list .delete-icon:hover {
+    color: #ffffff;
+    background: #dc3545;
+    border-color: #dc3545;
+}
+
+/* Фокус с клавиатуры */
+#result_list .delete-icon:focus-visible {
+    outline: 2px solid #dc3545;
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   Таблица Django Admin
+   ========================================================= */
+
+/*
+ * На узком экране таблица не сжимается,
+ * а появляется горизонтальная прокрутка.
+ */
+
+#changelist-form {
+    overflow-x: auto;
+}
+
+#result_list {
+    min-width: 850px;
+}
+
+
+/* =========================================================
+   Колонка удаления
+   ========================================================= */
+
+#result_list th.column-delete_link,
+#result_list td.field-delete_link {
+
+    width: 36px;
+    min-width: 36px;
+    max-width: 36px;
+
+    padding: 4px 3px;
+
+    text-align: center;
+    vertical-align: middle;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   Иконка удаления
+   ========================================================= */
+
+#result_list .delete-icon {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    padding: 4px;
+
+    box-sizing: border-box;
+
+    color: #dc3545;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+
+    border-radius: 5px;
+
+    text-decoration: none;
+
+    vertical-align: middle;
+
+    transition:
+        color 0.15s ease,
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+
+#result_list .delete-icon svg {
+
+    display: block;
+
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+}
+
+
+/* Наведение */
+
+#result_list .delete-icon:hover {
+
+    color: #ffffff;
+
+    background-color: #dc3545;
+
+    border-color: #dc3545;
+}
+
+
+/* Фокус */
+
+#result_list .delete-icon:focus-visible {
+
+    outline: 2px solid #dc3545;
+
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   Массовое удаление
+   ========================================================= */
+
+.custom-delete-selected {
+
+    margin-left: 6px;
+
+    background: #dc3545;
+
+    color: #ffffff;
+
+    border: 1px solid #dc3545;
+
+    border-radius: 4px;
+
+    padding: 5px 12px;
+
+    cursor: pointer;
+}
+
+
+.custom-delete-selected:hover {
+
+    background: #bb2d3b;
+
+    border-color: #bb2d3b;
+}
+
+
+/* =========================================================
+   Узкий экран
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    #changelist {
+
+        overflow-x: auto;
+    }
+
+    #changelist-form {
+
+        overflow-x: auto;
+    }
+
+    #result_list {
+
+        min-width: 850px;
+    }
+}
+
+.object-tools {
+    display: none !important;
+}
+
+#nav-sidebar .toggle {
+    display: none !important;
+}
+
+#content {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+#content-main {
+    flex: 1;
+    min-width: 0;
+}
+
+#content-related {
+    float: none !important;
+    width: 280px !important;
+    margin: 0 !important;
+    flex: 0 0 280px;
+}
+
+
+/* Главная страница Django Admin */
+body.dashboard #content.colMS {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr) !important;
+    gap: 20px;
+    align-items: start;
+}
+
+/* Основной контент слева */
+body.dashboard #content-main {
+    float: none !important;
+    width: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+/* Последние действия справа */
+body.dashboard #content-related {
+    float: none !important;
+    width: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+/* На узких экранах располагаем блоки друг под другом */
+@media (max-width: 700px) {
+    body.dashboard #content.colMS {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+
+/* Заголовок страницы всегда располагается сверху */
+#content > h1 {
+    display: block;
+    width: 100%;
+    float: none;
+    clear: both;
+    margin-bottom: 20px;
+}
+
+/* Основная область начинается под заголовком */
+#content-main {
+    float: none;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Блок фильтров не должен сдвигать заголовок */
+#changelist-filter {
+    float: right;
+    box-sizing: border-box;
+}
