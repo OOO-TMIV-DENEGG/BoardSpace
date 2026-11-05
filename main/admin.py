@@ -29,17 +29,6 @@ class HideSaveAndContinueMixin:
             request, context, *args, **kwargs
         )
 
-    def changelist_view(self, request, extra_context=None):
-        extra_context = {
-            **(extra_context or {}),
-            "title": getattr(
-                self, "list_title", self.model._meta.verbose_name_plural
-            ),
-        }
-        return super().changelist_view(
-            request, extra_context=extra_context
-        )
-
     def add_view(self, request, form_url="", extra_context=None):
         extra_context = {
             **(extra_context or {}),
@@ -64,44 +53,57 @@ class HideSaveAndContinueMixin:
             request, object_id, form_url, extra_context=extra_context
         )
 
+    # def changelist_view(self, request, extra_context=None):
+    #     # Правильная работа с QueryDict
+    #     get_params = request.GET.copy()
+    #     get_params["_facets"] = "True"
+        
+    #     extra_context = {
+    #         **(extra_context or {}),
+    #         "title": getattr(
+    #             self,
+    #             "list_title",
+    #             self.model._meta.verbose_name_plural
+    #         ),
+    #     }
+        
+    #     return super().changelist_view(
+    #         request,
+    #         extra_context=extra_context
+    #     )
+
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
-        field = super().formfield_for_foreignkey(
-            db_field, request, **kwargs
-        )
-
-        if field and hasattr(field, "empty_label"):
-            field.empty_label = "— выберите значение —"
-            field.widget.attrs["data-placeholder"] = "— выберите значение —"
-
-        return field
+        # Безопасная работа с super()
+        try:
+            field = super().formfield_for_foreignkey(
+                db_field, request, **kwargs
+            )
+            
+            if field and hasattr(field, "empty_label"):
+                field.empty_label = "— выберите значение —"
+                field.widget.attrs["data-placeholder"] = "— выберите значение —"
+            
+            return field
+        except (AttributeError, TypeError):
+            # Если у родителя нет этого метода
+            return super().formfield_for_foreignkey(
+                db_field, request, **kwargs
+            )
 
     def formfield_for_manytomany(self, db_field, request, **kwargs):
-        field = super().formfield_for_manytomany(
-            db_field, request, **kwargs
-        )
-
-        if field:
-            field.widget.attrs["data-placeholder"] = "— выберите значения —"
-
-        return field
-
-    def changelist_view(self, request, extra_context=None):
-        request.GET = request.GET.copy()
-        request.GET["_facets"] = "True"
-
-        extra_context = {
-            **(extra_context or {}),
-            "title": getattr(
-                self,
-                "list_title",
-                self.model._meta.verbose_name_plural
-            ),
-        }
-
-        return super().changelist_view(
-            request,
-            extra_context=extra_context
-        )
+        try:
+            field = super().formfield_for_manytomany(
+                db_field, request, **kwargs
+            )
+            
+            if field:
+                field.widget.attrs["data-placeholder"] = "— выберите значения —"
+            
+            return field
+        except (AttributeError, TypeError):
+            return super().formfield_for_manytomany(
+                db_field, request, **kwargs
+            )
 
 
 class AdminActionUXMixin:
