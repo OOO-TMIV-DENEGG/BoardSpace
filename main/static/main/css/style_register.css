@@ -483,3 +483,193 @@ input:checked + .slider i {
 .login-input.invalid {
     border-color: var(--error);
 }
+
+
+/* ============================================================
+   МОДАЛКА ЗАПИСИ (общая для всех страниц)
+   ============================================================ */
+
+.booking-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+    padding: 20px;
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.booking-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.booking-modal {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 35px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.booking-modal-overlay.active .booking-modal {
+    transform: scale(1);
+}
+
+.booking-modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.booking-modal::-webkit-scrollbar-thumb {
+    background: var(--card-inner);
+    border-radius: 3px;
+}
+
+.booking-modal::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+.booking-modal-title {
+    font-family: 'Inter';
+    color: var(--text-main);
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.booking-modal-subtitle {
+    font-family: 'Inter';
+    color: var(--accent-light);
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 25px;
+    transition: color 0.3s ease;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.booking-label {
+    font-family: 'Inter';
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.booking-input,
+.booking-textarea {
+    width: 100%;
+    background: var(--card-inner);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'Inter';
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.booking-input::placeholder,
+.booking-textarea::placeholder {
+    color: var(--text-dim);
+}
+
+.booking-input:focus,
+.booking-textarea:focus {
+    border-color: var(--accent);
+    background: var(--card-inner-hover);
+}
+
+.booking-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.booking-submit {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: 'Inter';
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.booking-submit:hover {
+    transform: scale(1.02);
+    background: var(--accent-hover);
+}
+
+.booking-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--card-inner);
+    border: none;
+    color: var(--text-muted);
+    font-size: 22px;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    z-index: 2;
+    transition: color 0.3s ease, background 0.3s ease;
+}
+
+.booking-modal-close:hover {
+    color: var(--text-main);
+    background: var(--card-inner-hover);
+}
+
+/* Подсказки в форме записи */
+.booking-email-hint,
+.booking-phone-hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    margin-top: 4px;
+    display: block;
+    min-height: 14px;
+}
+
+.booking-email-hint.valid,
+.booking-phone-hint.valid   { color: var(--green); }
+
+.booking-email-hint.invalid,
+.booking-phone-hint.invalid { color: var(--error, #e74c3c); }
+
+.booking-input.valid   { border-color: var(--green); }
+.booking-input.invalid { border-color: var(--error, #e74c3c); }
