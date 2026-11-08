@@ -1047,24 +1047,32 @@
 
 .profile_section {
     margin-top: 34px;
+    font-family: 'Inter', sans-serif;
 }
 
 .profile_section_title {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
     font-size: 22px;
+    font-weight: 600;
     margin-bottom: 14px;
 }
 
 .profile_empty {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-muted);
     font-size: 15px;
-    opacity: 0.8;
+    opacity: 0.9;
 }
 
 .profile_empty a {
-    color: inherit;
+    color: var(--accent-light);
     text-decoration: underline;
 }
 
 .profile_cancel_btn {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
     cursor: pointer;
     border: none;
     font: inherit;
