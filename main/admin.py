@@ -1,7 +1,10 @@
 from django.contrib import admin
+from django import forms
 from django.utils import timezone
 
 from .models import Game, Event, Registration, Rule, Profile
+
+LOCATION_DEFAULT = 'Клуб BoardSpace, ул. Советская, 15'
 
 
 # ============ ИГРЫ ============
@@ -26,8 +29,24 @@ class RegistrationInline(admin.TabularInline):
 
 # ============ МЕРОПРИЯТИЯ ============
 
+class EventAdminForm(forms.ModelForm):
+    """Форма события с подсказкой адреса клуба"""
+
+    class Meta:
+        model = Event
+        fields = '__all__'
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        location = self.fields['location']
+        location.widget.attrs['placeholder'] = LOCATION_DEFAULT
+        if not self.instance.pk and not location.initial:
+            location.initial = LOCATION_DEFAULT  # подставляется для нового события
+
+
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
+    form = EventAdminForm
     list_display = (
         'game', 'event_type', 'status', 'date_time', 'host',
         'location', 'seats_short',
