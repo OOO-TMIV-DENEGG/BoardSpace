@@ -7,4 +7,13 @@ urlpatterns = [
     path('about/', views.about, name='about'),
     path('rules/', views.rules, name='rules'),
     path('contacts/', views.contacts, name='contacts'),
+
+    path('profile/', views.profile, name='profile'),
+    path('accounts/send-code/', views.send_code, name='send_code'),
+    path('accounts/register/', views.register, name='register'),
+    path('accounts/login/', views.login_view, name='login'),
+    path('accounts/logout/', views.logout_view, name='logout'),
+
+    path('booking/', views.booking, name='booking'),
+    path('booking/<int:reg_id>/cancel/', views.cancel_booking, name='cancel_booking'),
 ]

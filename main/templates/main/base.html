@@ -1,0 +1,202 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BoardSpace{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'main/img/icon2.png' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% block css %}{% endblock %}
+</head>
+<body data-user="{% if user.is_authenticated %}1{% endif %}">
+
+    {% if messages %}
+    <div class="site-messages">
+        {% for message in messages %}
+        <div class="site-message site-message-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ШАПКА -->
+    <div class="heading">
+        <div class="logo">
+            <img src="{% static 'main/img/icon2.png' %}" class="logo-img">
+        </div>
+
+        <div class="logo-text">
+            <span class="brand-name">BoardSpace</span>
+            <span class="brand-subtitle">клуб настольных игр</span>
+        </div>
+
+        <nav class="links" id="mobile-menu">
+            <a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}class="active"{% endif %}>Афиша</a>
+            <a href="{% url 'library' %}" {% if request.resolver_match.url_name == 'library' %}class="active"{% endif %}>Игры</a>
+            <a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}class="active"{% endif %}>О клубе</a>
+            <a href="{% url 'rules' %}" {% if request.resolver_match.url_name == 'rules' %}class="active"{% endif %}>Правила</a>
+            <a href="{% url 'contacts' %}" {% if request.resolver_match.url_name == 'contacts' %}class="active"{% endif %}>Контакты</a>
+        </nav>
+
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="theme-toggle">
+                <input type="checkbox" id="theme-toggle" />
+                <span class="slider round">
+                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
+                </span>
+            </label>
+        </div>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}" class="user-profile">
+            <img src="{% static 'main/img/user_w.png' %}" class="user-icon" alt="Профиль">
+            <span>{{ user.first_name|default:user.username }}</span>
+        </a>
+        {% else %}
+        <a href="#" class="user-profile" id="user-open-login">
+            <img src="{% static 'main/img/user_w.png' %}" class="user-icon" alt="Профиль">
+            <span>Войти</span>
+        </a>
+        {% endif %}
+
+        <button class="burger" id="burger">☰</button>
+    </div>
+
+    {% block content %}{% endblock %}
+
+    <!-- МОДАЛКА «Записаться» -->
+    <div class="booking-modal-overlay" id="booking-modal">
+        <div class="booking-modal">
+            <button class="booking-modal-close" id="booking-modal-close">×</button>
+
+            <h2 class="booking-modal-title">Запись на игротеку</h2>
+            <p class="booking-modal-subtitle" id="booking-game-title"></p>
+
+            <form class="booking-form" id="booking-form" method="post" action="{% url 'booking' %}">
+                {% csrf_token %}
+                <input type="hidden" name="event_id" id="booking-event-id" value="">
+                <div class="booking-field">
+                    <label class="booking-label">Ваше имя</label>
+                    <input type="text" class="booking-input" id="booking-name" name="full_name" placeholder="Иван" required>
+                </div>
+
+                <div class="booking-field">
+                    <label class="booking-label">Телефон</label>
+                    <input type="tel" class="booking-input" id="booking-phone" name="phone" placeholder="+375 (29) 123-45-67" required>
+                    <span class="booking-phone-hint" id="booking-phone-hint"></span>
+                </div>
+
+                <div class="booking-field">
+                    <label class="booking-label">Email</label>
+                    <input type="email" class="booking-input" id="booking-email" name="email" placeholder="ivan@example.com" required>
+                    <span class="booking-email-hint" id="booking-email-hint"></span>
+                </div>
+
+                <div class="booking-field">
+                    <label class="booking-label">Комментарий (необязательно)</label>
+                    <textarea class="booking-textarea" id="booking-comment" name="comment" placeholder="Опыт игры, вопросы..."></textarea>
+                </div>
+
+                <button type="submit" class="booking-submit">Записаться</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА «Регистрация» -->
+    <div class="register-modal-overlay" id="register-modal">
+        <div class="register-modal">
+            <button class="register-modal-close" id="register-modal-close">×</button>
+
+            <h2 class="register-modal-title">Регистрация</h2>
+            <p class="register-modal-subtitle">Создайте аккаунт BoardSpace</p>
+
+            <form class="register-form" id="register-form" method="post" action="{% url 'register' %}">
+                {% csrf_token %}
+                <div class="register-field">
+                    <label class="register-label">Имя</label>
+                    <input type="text" class="register-input" id="register-name" name="name" placeholder="Иван" required>
+                </div>
+
+                <div class="register-field">
+                    <label class="register-label">Email</label>
+                    <input type="email" class="register-input" id="register-email" name="email" placeholder="ivan@example.com" required>
+                    <span class="register-email-hint" id="email-hint"></span>
+                </div>
+
+                <div class="register-field">
+                    <label class="register-label">Телефон</label>
+                    <div class="register-phone-row">
+                        <input type="tel" class="register-input" id="register-phone" name="phone" placeholder="+375 (29) 123-45-67" required>
+                        <button type="button" class="register-send-code" id="send-code-btn">Получить код</button>
+                    </div>
+                    <span class="register-phone-hint" id="phone-hint"></span>
+                </div>
+
+                <div class="register-field" id="code-field" style="display:none;">
+                    <label class="register-label">Код из SMS</label>
+                    <input type="text" class="register-input" id="register-code" name="code" placeholder="1234" maxlength="6">
+                    <span class="register-code-hint" id="code-hint"></span>
+                </div>
+
+                <div class="register-field">
+                    <label class="register-label">Пароль</label>
+                    <input type="password" class="register-input" id="register-password" name="password" placeholder="Минимум 6 символов" required>
+                </div>
+
+                <div class="register-field">
+                    <label class="register-label">Повторите пароль</label>
+                    <input type="password" class="register-input" id="register-password2" name="password2" placeholder="Ещё раз" required>
+                </div>
+
+                <button type="submit" class="register-submit">Зарегистрироваться</button>
+
+                <p class="register-login-link">
+                    Уже есть аккаунт? <a href="#" id="open-login">Войти</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА «Вход» -->
+    <div class="login-modal-overlay" id="login-modal">
+        <div class="login-modal">
+            <button class="login-modal-close" id="login-modal-close">×</button>
+
+            <h2 class="login-modal-title">Вход</h2>
+            <p class="login-modal-subtitle">Войдите в свой аккаунт</p>
+
+            <form class="login-form" id="login-form" method="post" action="{% url 'login' %}">
+                {% csrf_token %}
+                <div class="login-field">
+                    <label class="login-label">Email</label>
+                    <input type="email" class="login-input" id="login-email" name="email" placeholder="ivan@example.com" required>
+                    <span class="login-email-hint" id="login-email-hint"></span>
+                </div>
+
+                <div class="login-field">
+                    <label class="login-label">Телефон</label>
+                    <input type="tel" class="login-input" id="login-phone" name="phone" placeholder="+375 (29) 123-45-67" required>
+                    <span class="login-phone-hint" id="login-phone-hint"></span>
+                </div>
+
+                <div class="login-field">
+                    <label class="login-label">Пароль</label>
+                    <input type="password" class="login-input" id="login-password" name="password" placeholder="Ваш пароль" required>
+                </div>
+
+                <button type="submit" class="login-submit">Войти</button>
+
+                <p class="login-register-link">
+                    Нет аккаунта? <a href="#" id="open-register">Зарегистрироваться</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="{% static 'main/js/register_js.js' %}"></script>
+    <script src="{% static 'main/js/theme.js' %}"></script>
+    <script src="{% static 'main/js/burger_js.js' %}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

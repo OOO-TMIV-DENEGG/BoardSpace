@@ -165,7 +165,13 @@ const bookingPhoneHint  = document.getElementById("booking-phone-hint");
 const bookingButtons = document.querySelectorAll(".poster_butten, .modal-btn");
 
 bookingButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
+        // Кнопка записи из модалки игры (страница «Игры») — там нет мероприятий
+        if (!btn.dataset.eventId) {
+            window.location.href = "/";
+            return;
+        }
+
         let gameTitle = "Игротека";
 
         const posterCard = btn.closest(".game_block_poster");
@@ -174,10 +180,36 @@ bookingButtons.forEach(btn => {
             if (titleEl) gameTitle = titleEl.textContent;
         }
 
-        const modalTitle = document.getElementById("modal-title");
-        if (modalTitle && modalTitle.textContent) {
-            gameTitle = modalTitle.textContent;
+        // Запись в 1 клик для авторизованных пользователей
+        if (document.body.dataset.user === "1") {
+            try {
+                const fd = new FormData();
+                fd.set("event_id", btn.dataset.eventId);
+                const csrf = document.querySelector("[name=csrfmiddlewaretoken]");
+                if (csrf) fd.set("csrfmiddlewaretoken", csrf.value);
+
+                const res = await fetch("/booking/", {
+                    method: "POST",
+                    headers: { "X-Requested-With": "XMLHttpRequest" },
+                    body: fd,
+                });
+                const data = await res.json();
+
+                if (!data.ok) {
+                    alert(data.error || "Не удалось выполнить запись");
+                    return;
+                }
+                alert(data.message || "Вы записаны!");
+                window.location.reload();
+            } catch (err) {
+                console.error(err);
+                alert("Ошибка сети. Попробуйте ещё раз.");
+            }
+            return;
         }
+
+        const eventIdInput = document.getElementById("booking-event-id");
+        if (eventIdInput) eventIdInput.value = btn.dataset.eventId;
 
         bookingGameTitle.textContent = gameTitle;
         bookingModal.classList.add("active");
@@ -230,6 +262,7 @@ if (bookingForm) {
         const phone   = bookingPhoneInput.value.trim();
         const email   = bookingEmailInput.value.trim();
         const comment = document.getElementById("booking-comment").value;
+        const eventId = document.getElementById("booking-event-id").value;
 
         if (name.length < 2) {
             alert("Введите имя (минимум 2 символа)");
@@ -246,12 +279,29 @@ if (bookingForm) {
             return;
         }
 
-        console.log("Заявка:", { name, phone, email, comment });
-        alert(`Спасибо, ${name}! Мы свяжемся с вами для подтверждения записи.`);
+        try {
+            const fd = new FormData(bookingForm);
+            const res = await fetch("/booking/", {
+                method: "POST",
+                headers: { "X-Requested-With": "XMLHttpRequest" },
+                body: fd,
+            });
+            const data = await res.json();
 
-        bookingForm.reset();
-        setFieldState(bookingEmailInput, bookingEmailHint, null, "");
-        setFieldState(bookingPhoneInput, bookingPhoneHint, null, "");
-        bookingModal.classList.remove("active");
+            if (!data.ok) {
+                alert(data.error || "Не удалось выполнить запись");
+                return;
+            }
+
+            alert(data.message || "Вы записаны!");
+            bookingForm.reset();
+            setFieldState(bookingEmailInput, bookingEmailHint, null, "");
+            setFieldState(bookingPhoneInput, bookingPhoneHint, null, "");
+            bookingModal.classList.remove("active");
+            window.location.reload();
+        } catch (err) {
+            console.error(err);
+            alert("Ошибка сети. Попробуйте ещё раз.");
+        }
     });
 }

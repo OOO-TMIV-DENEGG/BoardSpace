@@ -2,14 +2,51 @@ from django.db import models
 from django.contrib.auth.models import User  # встроенная модель пользователей Django
 
 
+# ============ ТАБЛИЦА PROFILES (Профили) ============
+class Profile(models.Model):
+    """Дополнительная информация о пользователе"""
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='profile'
+    )
+    phone = models.CharField(max_length=20, blank=True)   # телефон для связи
+    birth_date = models.DateField(null=True, blank=True)  # дата рождения
+
+    class Meta:
+        db_table = 'profiles'
+        verbose_name = 'Профиль'
+        verbose_name_plural = 'Профили'
+
+    def __str__(self):
+        return f"Профиль: {self.user.username}"
+
+
 # ============ ТАБЛИЦА GAMES (Игры) ============
 class Game(models.Model):
     """Настольная игра"""
+    GENRE_CHOICES = [
+        ('strategy', 'Стратегия'),
+        ('family', 'Семейная'),
+        ('party', 'Вечеринка'),
+        ('rpg', 'Ролевая'),
+        ('coop', 'Кооперативная'),
+    ]
+    DIFFICULTY_CHOICES = [
+        ('easy', 'Лёгкая'),
+        ('medium', 'Средняя'),
+        ('hard', 'Сложная'),
+    ]
+
     title = models.CharField(max_length=200, unique=True)    # уникальное название
     description = models.TextField()                         # описание
     min_players = models.IntegerField()                      # мин. кол-во игроков
     max_players = models.IntegerField()                      # макс. кол-во игроков
-    image = models.CharField(max_length=255, blank=True)     # путь к картинке
+    image = models.ImageField(upload_to='games/', blank=True, null=True)  # картинка
+    genre = models.CharField(max_length=20, choices=GENRE_CHOICES, default='strategy')     # жанр
+    difficulty = models.CharField(max_length=10, choices=DIFFICULTY_CHOICES, default='easy')  # сложность
+    duration_min = models.IntegerField(null=True, blank=True)  # длительность партии, мин
+    age_limit = models.CharField(max_length=10, blank=True)  # возраст (12+ и т.п.)
 
     class Meta:
         db_table = 'games'  # имя таблицы в БД
@@ -23,8 +60,20 @@ class Game(models.Model):
 # ============ ТАБЛИЦА EVENTS (Мероприятия) ============
 class Event(models.Model):
     """Мероприятие — конкретная игровая сессия"""
+    TYPE_CHOICES = [
+        ('game_night', 'Игротека'),
+        ('tournament', 'Турнир'),
+        ('meetup', 'Офлайн-встреча'),
+    ]
+    STATUS_CHOICES = [
+        ('planned', 'Запланирована'),
+        ('ongoing', 'Идёт'),
+        ('done', 'Прошла'),
+        ('cancelled', 'Отменена'),
+    ]
+
     game = models.ForeignKey(
-        Game, 
+        Game,
         on_delete=models.CASCADE,             # если удалили игру — удалятся все её мероприятия
         related_name='events'                 # game.events.all() — все мероприятия этой игры
     )
@@ -36,59 +85,88 @@ class Event(models.Model):
     date_time = models.DateTimeField()        # дата и время
     max_seats = models.IntegerField()         # макс. мест
     table_info = models.CharField(max_length=50, blank=True)  # информация о столе
+    event_type = models.CharField(max_length=20, choices=TYPE_CHOICES, default='game_night')  # тип
+    location = models.CharField(max_length=150, blank=True)   # место проведения
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='planned')  # статус
 
     class Meta:
         db_table = 'events'
         verbose_name = 'Мероприятие'
         verbose_name_plural = 'Мероприятия'
+        ordering = ['date_time']
 
     def __str__(self):
         return f"{self.game.title} — {self.date_time}"
 
     def seats_left(self):
         """Сколько мест осталось"""
-        registered = self.registrations.count()
+        registered = self.registrations.filter(status__in=['registered', 'attended']).count()
         return self.max_seats - registered
 
 
 # ============ ТАБЛИЦА REGISTRATIONS (Регистрации) ============
 class Registration(models.Model):
     """Регистрация пользователя на мероприятие"""
+    STATUS_CHOICES = [
+        ('registered', 'Записан'),
+        ('attended', 'Посетил'),
+        ('no_show', 'Не пришёл'),
+        ('cancelled', 'Отменил'),
+    ]
+
     event = models.ForeignKey(
         Event,
         on_delete=models.CASCADE,
         related_name='registrations'        # event.registrations.all() — все регистрации
     )
-    user = models.ForeignKey( 
+    user = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
+        null=True,
+        blank=True,                         # гость может быть без аккаунта
         related_name='registrations'        # user.registrations.all() — все регистрации пользователя
     )
     full_name = models.CharField(max_length=150)
-    age = models.IntegerField()
+    age = models.IntegerField(null=True, blank=True)
     phone = models.CharField(max_length=20)
+    email = models.CharField(max_length=150, blank=True)
+    comment = models.TextField(blank=True)                    # комментарий гостя
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='registered')
     created_at = models.DateTimeField(auto_now_add=True)  # автоматически при создании
 
     class Meta:
         db_table = 'registrations'
         verbose_name = 'Регистрация'
         verbose_name_plural = 'Регистрации'
-        # Один пользователь не может зарегистрироваться дважды на одно мероприятие
-        unique_together = [['event', 'user']]
 
 
     def __str__(self):
         return f"{self.full_name} → {self.event}"
 
 class Rule(models.Model):
-    """Правила"""  # было "Правла"
+    """Правила"""
+    CATEGORY_CHOICES = [
+        ('general', 'Общие'),
+        ('behavior', 'Поведение'),
+        ('booking', 'Запись'),
+        ('games', 'Игротеки'),
+    ]
+
     title = models.CharField(max_length=200, unique=True)
     description = models.TextField()
+    points = models.TextField(blank=True)   # краткие пункты, по одному на строку
+    category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default='general')
+    icon = models.CharField(max_length=255, default='main/img/dice_a.png')  # путь внутри static
 
     class Meta:
         db_table = 'rules'
         verbose_name = 'Правило'
-        verbose_name_plural = 'Правила'  # было 'Rukes'
+        verbose_name_plural = 'Правила'
 
     def __str__(self):
         return self.title
+
+    @property
+    def points_list(self):
+        """Список кратких пунктов (строки поля points)"""
+        return [p.strip() for p in self.points.splitlines() if p.strip()]

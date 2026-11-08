@@ -1,21 +1,20 @@
 /* ============================================================
    REGISTER_JS.JS
-   Общие функции валидации + регистрация + вход
+   Модалка регистрации + входа + валидация + OTP (сервер)
    ============================================================ */
 
 
 /* ============================================================
-   1. ОБЩИЕ РЕГУЛЯРКИ И ФУНКЦИИ ВАЛИДАЦИИ
-   (используются во всех формах: регистрация, вход, запись)
+   1. ОБЩИЕ ФУНКЦИИ ВАЛИДАЦИИ (используются и другими страницами)
    ============================================================ */
 
-// Email: что-то @ домен . TLD (мин 2 буквы), без дефисов в начале/конце частей
+// Email: имя @ домен . TLD (TLD от 2 символов), плюс проверка домена через DNS
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/;
 
-// Телефон Беларуси: +375 / 80, коды 17, 25, 29, 33, 44
+// Формат телефонов: +375 / 80, коды 17, 25, 29, 33, 44
 const PHONE_REGEX = /^(\+375|80)\s?\(?(17|25|29|33|44)\)?\s?\d{3}[\s-]?\d{2}[\s-]?\d{2}$/;
 
-// Кэш проверенных доменов
+// Кэш доменов
 const domainCache = new Map();
 
 // Проверка MX-записей домена через Cloudflare DNS-over-HTTPS
@@ -37,7 +36,7 @@ async function checkDomainMX(domain) {
     }
 }
 
-// Универсальная подсветка поля + подсказка
+// Универсальная функция состояния поля + подсказки
 function setFieldState(input, hint, state, message) {
     if (hint) {
         hint.textContent = message || "";
@@ -117,6 +116,24 @@ function bindLiveValidation(input, hint, validator, delay = 0) {
     input.addEventListener("blur", () => validator(input, hint));
 }
 
+// CSRF-токен из формы
+function getCsrf(form) {
+    const el = form.querySelector("[name=csrfmiddlewaretoken]");
+    return el ? el.value : "";
+}
+
+// POST-запрос с формой
+async function postForm(url, form, extra = {}) {
+    const fd = new FormData(form);
+    for (const [k, v] of Object.entries(extra)) fd.set(k, v);
+    const res = await fetch(url, {
+        method: "POST",
+        headers: { "X-Requested-With": "XMLHttpRequest" },
+        body: fd,
+    });
+    return res.json();
+}
+
 
 /* ============================================================
    2. ЭЛЕМЕНТЫ
@@ -154,21 +171,21 @@ const loginPhoneHint  = document.getElementById("login-phone-hint");
 const openLoginLink    = document.getElementById("open-login");
 const openRegisterLink = document.getElementById("open-register");
 
-// Профиль
-const userProfile = document.querySelector(".user-profile");
+// Кнопка профиля (для гостей открывает вход)
+const userOpenLogin = document.getElementById("user-open-login");
 
-// Время жизни OTP
-const CODE_TTL = 5 * 60 * 1000;
+// Время жизни OTP на сервере — 10 минут
+const CODE_TTL = 10 * 60 * 1000;
 
 
 /* ============================================================
    3. ОТКРЫТИЕ / ЗАКРЫТИЕ МОДАЛОК
    ============================================================ */
 
-if (userProfile) {
-    userProfile.addEventListener("click", (e) => {
+if (userOpenLogin) {
+    userOpenLogin.addEventListener("click", (e) => {
         e.preventDefault();
-        registerModal.classList.add("active");
+        loginModal.classList.add("active");
     });
 }
 
@@ -226,7 +243,7 @@ if (loginClose) {
 
 
 /* ============================================================
-   5. ЖИВАЯ ВАЛИДАЦИЯ
+   5. ЖИВАЯ ВАЛИДАЦИЯ ПОЛЕЙ
    ============================================================ */
 
 bindLiveValidation(emailInput, emailHint, validateEmail, 600);
@@ -237,48 +254,60 @@ bindLiveValidation(loginPhoneInput, loginPhoneHint, validatePhone);
 
 
 /* ============================================================
-   6. ИМИТАЦИЯ OTP — ОТПРАВКА КОДА
+   6. OTP — ОТПРАВКА КОДА НА СЕРВЕР (SMS-заглушка)
    ============================================================ */
 
-let generatedCode = null;
-let codeSentAt    = null;
-
 if (sendCodeBtn) {
-    sendCodeBtn.addEventListener("click", () => {
+    sendCodeBtn.addEventListener("click", async () => {
         if (!validatePhone(phoneInput, phoneHint)) {
-            alert("Введите корректный номер телефона");
+            alert("Проверьте номер телефона");
             return;
         }
 
         const phone = phoneInput.value.trim();
 
-        generatedCode = String(Math.floor(1000 + Math.random() * 9000));
-        codeSentAt    = Date.now();
-
-        codeField.style.display = "block";
-        codeHint.textContent = `Код отправлен на ${phone} (демо: ${generatedCode})`;
-        console.log("SMS-код (демо):", generatedCode);
-
         sendCodeBtn.disabled = true;
-        let secondsLeft = 30;
-        sendCodeBtn.textContent = `Повтор через ${secondsLeft}с`;
+        sendCodeBtn.textContent = "Отправляем...";
 
-        const timer = setInterval(() => {
-            secondsLeft--;
-            if (secondsLeft <= 0) {
-                clearInterval(timer);
+        try {
+            const data = await postForm("/accounts/send-code/", registerForm, { phone });
+
+            if (!data.ok) {
+                alert(data.error || "Не удалось отправить код");
                 sendCodeBtn.disabled = false;
                 sendCodeBtn.textContent = "Получить код";
-            } else {
-                sendCodeBtn.textContent = `Повтор через ${secondsLeft}с`;
+                return;
             }
-        }, 1000);
+
+            codeField.style.display = "block";
+            // Демо-режим: сервер не шлёт настоящую SMS и показывает код здесь
+            codeHint.textContent = `Код отправлен на ${phone} (демо: ${data.demo_code})`;
+
+            let secondsLeft = 30;
+            sendCodeBtn.textContent = `Повторная отправка ${secondsLeft}с`;
+
+            const timer = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft <= 0) {
+                    clearInterval(timer);
+                    sendCodeBtn.disabled = false;
+                    sendCodeBtn.textContent = "Получить код";
+                } else {
+                    sendCodeBtn.textContent = `Повторная отправка ${secondsLeft}с`;
+                }
+            }, 1000);
+        } catch (err) {
+            console.error(err);
+            alert("Ошибка сети. Попробуйте ещё раз.");
+            sendCodeBtn.disabled = false;
+            sendCodeBtn.textContent = "Получить код";
+        }
     });
 }
 
 
 /* ============================================================
-   7. ОТПРАВКА ФОРМЫ РЕГИСТРАЦИИ
+   7. ОТПРАВКА РЕГИСТРАЦИИ НА СЕРВЕР
    ============================================================ */
 
 registerForm.addEventListener("submit", async (e) => {
@@ -315,66 +344,60 @@ registerForm.addEventListener("submit", async (e) => {
         return;
     }
 
-    if (!generatedCode) {
-        alert("Сначала получите код подтверждения");
-        return;
-    }
-    if (Date.now() - codeSentAt > CODE_TTL) {
-        alert("Код истёк. Запросите новый.");
-        return;
-    }
-    if (code !== generatedCode) {
-        alert("Неверный код. Попробуйте снова.");
+    if (!code) {
+        alert("Пожалуйста, получите код подтверждения.");
         return;
     }
 
-    console.log("Регистрация:", { name, email, phone });
-    alert(`Спасибо, ${name}! Аккаунт создан.`);
+    try {
+        const data = await postForm("/accounts/register/", registerForm);
 
-    registerForm.reset();
-    generatedCode = null;
-    codeSentAt    = null;
-    codeField.style.display = "none";
-    codeHint.textContent = "";
-    setFieldState(emailInput, emailHint, null, "");
-    setFieldState(phoneInput, phoneHint, null, "");
-    registerModal.classList.remove("active");
+        if (!data.ok) {
+            alert(data.error || "Не удалось зарегистрироваться");
+            return;
+        }
+
+        alert(`Добро пожаловать, ${data.name}! Вы вошли в аккаунт.`);
+        window.location.reload(); // перезагрузка: шапка покажет аккаунт
+    } catch (err) {
+        console.error(err);
+        alert("Ошибка сети. Попробуйте ещё раз.");
+    }
 });
 
 
 /* ============================================================
-   8. ОТПРАВКА ФОРМЫ ВХОДА
+   8. ОТПРАВКА ВХОДА НА СЕРВЕР
    ============================================================ */
 
 if (loginForm) {
     loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        const email    = loginEmailInput.value.trim();
-        const phone    = loginPhoneInput.value.trim();
-        const password = document.getElementById("login-password").value;
-
         if (!await validateEmail(loginEmailInput, loginEmailHint)) {
             alert("Проверьте email — он введён неверно.");
             return;
         }
 
-        if (!validatePhone(loginPhoneInput, loginPhoneHint)) {
-            alert("Проверьте номер телефона — формат +375 (XX) XXX-XX-XX");
-            return;
-        }
-
+        const password = document.getElementById("login-password").value;
         if (password.length < 6) {
             alert("Пароль должен быть минимум 6 символов!");
             return;
         }
 
-        console.log("Вход:", { email, phone, password });
-        alert("Добро пожаловать!");
+        try {
+            const data = await postForm("/accounts/login/", loginForm);
 
-        loginForm.reset();
-        setFieldState(loginEmailInput, loginEmailHint, null, "");
-        setFieldState(loginPhoneInput, loginPhoneHint, null, "");
-        loginModal.classList.remove("active");
+            if (!data.ok) {
+                alert(data.error || "Не удалось войти");
+                return;
+            }
+
+            alert(`С возвращением, ${data.name}!`);
+            window.location.reload();
+        } catch (err) {
+            console.error(err);
+            alert("Ошибка сети. Попробуйте ещё раз.");
+        }
     });
 }

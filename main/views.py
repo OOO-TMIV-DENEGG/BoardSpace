@@ -1,14 +1,45 @@
-from django.shortcuts import render
+import json
+import re
+import secrets
+
+from django.contrib import messages
+from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
+from django.db import IntegrityError
+from django.http import JsonResponse
+from django.shortcuts import render, redirect, get_object_or_404
+from django.utils import timezone
+from django.views.decorators.http import require_POST
+
+from .forms import RegistrationForm
+from .models import Game, Event, Registration, Rule, Profile
+
+PHONE_RE = re.compile(r'^(\+375|80)\s?\(?(17|25|29|33|44)\)?\s?\d{3}[\s-]?\d{2}[\s-]?\d{2}$')
 
 
 def index(request):
     """Главная страница (Афиша)"""
-    return render(request, 'main/index.html')
+    now = timezone.now()
+    events = (
+        Event.objects
+        .filter(status='planned', date_time__gte=now)
+        .select_related('game', 'host')
+    )
+    upcoming = events[:2]
+    popular_games = Game.objects.all()[:8]
+    context = {
+        'events': events,
+        'upcoming': upcoming,
+        'popular_games': popular_games,
+    }
+    return render(request, 'main/index.html', context)
 
 
 def library(request):
     """Страница с играми"""
-    return render(request, 'main/library.html')
+    games = Game.objects.all()
+    return render(request, 'main/library.html', {'games': games})
 
 
 def about(request):
@@ -18,9 +49,187 @@ def about(request):
 
 def rules(request):
     """Страница с правилами"""
-    return render(request, 'main/rules.html')
+    rules_list = Rule.objects.all()
+    return render(request, 'main/rules.html', {'rules': rules_list})
 
 
 def contacts(request):
     """Страница контактов"""
     return render(request, 'main/contacts.html')
+
+
+@login_required
+def profile(request):
+    """Личный кабинет: будущие записи + история игр"""
+    now = timezone.now()
+    my_regs = (
+        Registration.objects
+        .filter(user=request.user)
+        .select_related('event', 'event__game')
+    )
+    upcoming_regs = my_regs.filter(
+        event__date_time__gte=now, status='registered'
+    ).order_by('event__date_time')
+    history_regs = my_regs.filter(
+        event__date_time__lt=now
+    ).exclude(status='cancelled').order_by('-event__date_time')
+    context = {
+        'upcoming_regs': upcoming_regs,
+        'history_regs': history_regs,
+    }
+    return render(request, 'main/profile.html', context)
+
+
+# ============ АУТЕНТИФИКАЦИЯ ============
+
+@require_POST
+def send_code(request):
+    """Заглушка отправки SMS-кода: код хранится в сессии"""
+    phone = (request.POST.get('phone') or '').strip()
+    if not PHONE_RE.match(phone):
+        return JsonResponse({'ok': False, 'error': 'Неверный формат телефона'}, status=400)
+    if User.objects.filter(profile__phone=phone).exists():
+        return JsonResponse({'ok': False, 'error': 'Пользователь с таким телефоном уже зарегистрирован'}, status=400)
+
+    code = f"{secrets.randbelow(9000) + 1000}"
+    request.session['sms_code'] = code
+    request.session['sms_phone'] = phone
+    request.session['sms_sent_at'] = timezone.now().isoformat()
+    # Демо-режим: настоящая SMS не отправляется, код возвращается клиенту
+    return JsonResponse({'ok': True, 'demo_code': code})
+
+
+@require_POST
+def register(request):
+    """Регистрация аккаунта (email + телефон + пароль)"""
+    name = (request.POST.get('name') or '').strip()
+    email = (request.POST.get('email') or '').strip().lower()
+    phone = (request.POST.get('phone') or '').strip()
+    code = (request.POST.get('code') or '').strip()
+    password = request.POST.get('password') or ''
+    password2 = request.POST.get('password2') or ''
+
+    if len(name) < 2:
+        return JsonResponse({'ok': False, 'error': 'Введите имя (минимум 2 символа)'}, status=400)
+    if '@' not in email or '.' not in email.split('@')[-1]:
+        return JsonResponse({'ok': False, 'error': 'Некорректный email'}, status=400)
+    if not PHONE_RE.match(phone):
+        return JsonResponse({'ok': False, 'error': 'Некорректный телефон. Формат +375 (XX) XXX-XX-XX'}, status=400)
+    if len(password) < 6:
+        return JsonResponse({'ok': False, 'error': 'Пароль должен быть не короче 6 символов'}, status=400)
+    if password != password2:
+        return JsonResponse({'ok': False, 'error': 'Пароли не совпадают'}, status=400)
+
+    sent_code = request.session.get('sms_code')
+    sent_phone = request.session.get('sms_phone')
+    sent_at = request.session.get('sms_sent_at')
+    if not sent_code or not sent_at:
+        return JsonResponse({'ok': False, 'error': 'Сначала получите код'}, status=400)
+    if sent_phone != phone:
+        return JsonResponse({'ok': False, 'error': 'Телефон не совпадает с тем, куда отправлен код'}, status=400)
+    sent_time = timezone.datetime.fromisoformat(sent_at)
+    if timezone.now() - sent_time > timezone.timedelta(minutes=10):
+        return JsonResponse({'ok': False, 'error': 'Код истёк. Запросите новый'}, status=400)
+    if code != sent_code:
+        return JsonResponse({'ok': False, 'error': 'Неверный код. Проверьте и попробуйте снова'}, status=400)
+
+    if User.objects.filter(username=email).exists():
+        return JsonResponse({'ok': False, 'error': 'Пользователь с таким email уже зарегистрирован'}, status=400)
+    if Profile.objects.filter(phone=phone).exists():
+        return JsonResponse({'ok': False, 'error': 'Пользователь с таким телефоном уже зарегистрирован'}, status=400)
+
+    first_name = name.split(' ')[0]
+    user = User.objects.create_user(
+        username=email,
+        email=email,
+        password=password,
+        first_name=first_name,
+        last_name=' '.join(name.split(' ')[1:]),
+    )
+    Profile.objects.create(user=user, phone=phone)
+    request.session.pop('sms_code', None)
+    request.session.pop('sms_phone', None)
+    request.session.pop('sms_sent_at', None)
+    auth_login(request, user)
+    return JsonResponse({'ok': True, 'name': user.first_name})
+
+
+@require_POST
+def login_view(request):
+    """Вход по email и паролю"""
+    email = (request.POST.get('email') or '').strip().lower()
+    password = request.POST.get('password') or ''
+    if not email or not password:
+        return JsonResponse({'ok': False, 'error': 'Заполните email и пароль'}, status=400)
+    user = authenticate(request, username=email, password=password)
+    if user is None:
+        return JsonResponse({'ok': False, 'error': 'Неверный email или пароль'}, status=400)
+    auth_login(request, user)
+    return JsonResponse({'ok': True, 'name': user.first_name or user.username})
+
+
+@require_POST
+@login_required
+def logout_view(request):
+    """Выход"""
+    auth_logout(request)
+    return redirect('index')
+
+
+# ============ ЗАПИСЬ НА ИГРУ ============
+
+@require_POST
+def booking(request):
+    """Запись на мероприятие: авторизованный — 1 клик, гость — форма"""
+    event_id = request.POST.get('event_id')
+    if not event_id:
+        return JsonResponse({'ok': False, 'error': 'Не указано мероприятие'}, status=400)
+    event = get_object_or_404(Event, pk=event_id)
+
+    now = timezone.now()
+    if event.status != 'planned' or event.date_time < now:
+        return JsonResponse({'ok': False, 'error': 'Запись на это мероприятие закрыта'}, status=400)
+    if event.seats_left() <= 0:
+        return JsonResponse({'ok': False, 'error': 'Свободных мест не осталось'}, status=400)
+
+    if request.user.is_authenticated:
+        # Запись в 1 клик: данные берём из аккаунта
+        user = request.user
+        full_name = (user.get_full_name() or user.username).strip()
+        phone = getattr(user.profile, 'phone', '') if hasattr(user, 'profile') else ''
+        if Registration.objects.filter(event=event, user=user).exclude(status='cancelled').exists():
+            return JsonResponse({'ok': False, 'error': 'Вы уже записаны на эту игротеку'}, status=400)
+        Registration.objects.create(
+            event=event, user=user,
+            full_name=full_name, phone=phone, email=user.email,
+        )
+        return JsonResponse({'ok': True, 'message': f'Вы записаны на «{event.game.title}»!'})
+
+    # Гостевая запись через форму
+    form = RegistrationForm(request.POST)
+    if not form.is_valid():
+        first_error = next(iter(form.errors.values()))[0]
+        return JsonResponse({'ok': False, 'error': first_error}, status=400)
+    data = form.cleaned_data
+    phone = data['phone']
+    email = data.get('email', '')
+    if Registration.objects.filter(event=event, phone=phone).exclude(status='cancelled').exists():
+        return JsonResponse({'ok': False, 'error': 'С этим телефоном уже есть запись на эту игротеку'}, status=400)
+    Registration.objects.create(
+        event=event, user=None,
+        full_name=data['full_name'], phone=phone, email=email,
+        age=data.get('age'), comment=data.get('comment', ''),
+    )
+    return JsonResponse({'ok': True, 'message': f'Спасибо, {data["full_name"]}! Вы записаны на «{event.game.title}».'})
+
+
+@require_POST
+@login_required
+def cancel_booking(request, reg_id):
+    """Отмена своей записи"""
+    reg = get_object_or_404(Registration, pk=reg_id, user=request.user)
+    if reg.status == 'registered':
+        reg.status = 'cancelled'
+        reg.save()
+        messages.success(request, 'Запись отменена.')
+    return redirect('profile')

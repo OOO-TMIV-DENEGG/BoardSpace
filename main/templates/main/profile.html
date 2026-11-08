@@ -1,0 +1,80 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}BoardSpace - Профиль{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/style_Library.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <div class="library_game">
+        <p class="name">Личный кабинет</p>
+
+        <!-- Будущие записи -->
+        <div class="profile_section">
+            <h2 class="profile_section_title">Мои записи</h2>
+
+            {% if upcoming_regs %}
+            <div class="library">
+                {% for reg in upcoming_regs %}
+                <div class="game">
+                    <div class="img_wrapper">
+                        <img src="{{ reg.event.game.image.url }}" class="img">
+                        <span class="game_tag tag_strategy">{{ reg.event.get_event_type_display }}</span>
+                    </div>
+
+                    <p class="name">{{ reg.event.game.title }}</p>
+                    <p class="info">{{ reg.event.date_time|date:'j E, H:i' }}</p>
+                    <p class="info">Место: {{ reg.event.location|default:'в клубе' }}</p>
+                    <p class="info">Статус: {{ reg.get_status_display }}</p>
+
+                    <form method="post" action="{% url 'cancel_booking' reg.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="button_more profile_cancel_btn">Отменить запись</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="profile_empty">Пока нет активных записей. Выберите игру в <a href="{% url 'index' %}">афише</a>!</p>
+            {% endif %}
+        </div>
+
+        <!-- История игр -->
+        <div class="profile_section">
+            <h2 class="profile_section_title">История игр</h2>
+
+            {% if history_regs %}
+            <div class="library">
+                {% for reg in history_regs %}
+                <div class="game">
+                    <div class="img_wrapper">
+                        <img src="{{ reg.event.game.image.url }}" class="img">
+                        <span class="game_tag {% if reg.status == 'attended' %}tag_family{% else %}tag_party{% endif %}">{{ reg.get_status_display }}</span>
+                    </div>
+
+                    <p class="name">{{ reg.event.game.title }}</p>
+                    <p class="info">{{ reg.event.date_time|date:'j E Y, H:i' }}</p>
+                    <p class="info">Ведущий: {{ reg.event.host.first_name|default:reg.event.host.username }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="profile_empty">Здесь появится история ваших игр после первых игротек.</p>
+            {% endif %}
+        </div>
+
+        <!-- Выход -->
+        <div class="profile_section">
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="button_more">Выйти из аккаунта</button>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}
