@@ -64,6 +64,22 @@
         height: auto;
     }
 
+        /* Скрыть скроллбар, но оставить прокрутку */
+
+    /* Chrome, Edge, Safari */
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    /* Firefox */
+    html, body {
+        scrollbar-width: none;      /* Firefox */
+        -ms-overflow-style: none;   /* IE, Edge */
+    }
+
     /* ---------- ШАПКА ---------- */
 
     .heading {
@@ -268,7 +284,7 @@
     /* КАРТИНКА HERO — на всю ширину, вниз, градиент сверху */
     .image_hero {
         grid-area: image_hero;
-        background: var(--card-bg) url("hero_image.jpg");
+        background: var(--card-bg) url("img/hero_image.jpg");
         background-size: cover;
         background-position: center top;
         background-repeat: no-repeat;

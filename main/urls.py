@@ -2,9 +2,9 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.index, name='index'), 
-    path('games/', views.game_list, name='game_list'),
-    path('events/<int:event_id>/', views.event_detail, name='event_detail'),
-    path('rules/', views.rules_list, name='rules'),      # ← ОБЯЗАТЕЛЬНО name='rules'
-    path('rule_try/', views.rules_list, name='rule_try'),  # ← изменили на rules_list
+    path('', views.index, name='index'),
+    path('library/', views.library, name='library'),
+    path('about/', views.about, name='about'),
+    path('rules/', views.rules, name='rules'),
+    path('contacts/', views.contacts, name='contacts'),
 ]
