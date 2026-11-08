@@ -120,12 +120,20 @@ class Command(BaseCommand):
         # 1. Ведущие
         hosts = {}
         for h in HOSTS:
+            email = f"{h['username']}@demo.by"
             user, created = User.objects.get_or_create(
                 username=h['username'],
-                defaults=dict(first_name=h['first_name'], last_name=h['last_name']),
+                defaults=dict(
+                    first_name=h['first_name'],
+                    last_name=h['last_name'],
+                    email=email,
+                ),
             )
             if created:
                 user.set_password('demo12345')
+                user.save()
+            elif not user.email:
+                user.email = email
                 user.save()
             hosts[h['first_name']] = user
         self.stdout.write(f"Ведущие: {len(hosts)}")

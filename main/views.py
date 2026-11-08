@@ -150,7 +150,7 @@ def register(request):
     request.session.pop('sms_code', None)
     request.session.pop('sms_phone', None)
     request.session.pop('sms_sent_at', None)
-    auth_login(request, user)
+    auth_login(request, user, backend='main.backends.EmailOrUsernameBackend')
     return JsonResponse({'ok': True, 'name': user.first_name})
 
 
