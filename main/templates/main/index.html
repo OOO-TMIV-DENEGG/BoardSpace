@@ -1,4 +1,4 @@
-{% extends "main/base.html" %}
+﻿{% extends "main/base.html" %}
 {% load static %}
 
 {% block title %}BoardSpace{% endblock %}
@@ -62,7 +62,7 @@
                             <!-- {{ forloop.counter }}. {{ event.game.title }} -->
                             <div class="game_block_poster" data-date="{{ event.date_time|date:'Y-m-d' }}">
                                 <div class="poster_img">
-                                    <img src="{{ event.game.image.url }}" class="poster_imgg">
+                                    <img src="{{ event.game.image_url }}" class="poster_imgg">
                                 </div>
 
                                 <div class="poster_info">
@@ -100,7 +100,7 @@
 
                             {% for event in upcoming %}
                             <div class="row{% if forloop.first %}1{% else %}2{% endif %}">
-                                <img class="upcoming_games_img" src="{{ event.game.image.url }}">
+                                <img class="upcoming_games_img" src="{{ event.game.image_url }}">
 
                                 <div class="date_upcomug_games">
                                     <p class="date_text1">{{ event.date_time|date:'j' }}</p>
@@ -133,7 +133,7 @@
 
                                 {% for game in popular_games %}
                                 <div class="game_page">
-                                    <img src="{{ game.image.url }}" class="game_page_img">
+                                    <img src="{{ game.image_url }}" class="game_page_img">
                                     <p class="game_page_text">{{ game.title }}</p>
                                 </div>
                                 {% endfor %}

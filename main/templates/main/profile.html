@@ -1,4 +1,4 @@
-{% extends "main/base.html" %}
+﻿{% extends "main/base.html" %}
 {% load static %}
 
 {% block title %}BoardSpace - Профиль{% endblock %}
@@ -23,7 +23,7 @@
                 {% for reg in upcoming_regs %}
                 <div class="game">
                     <div class="img_wrapper">
-                        <img src="{{ reg.event.game.image.url }}" class="img">
+                        <img src="{{ reg.event.game.image_url }}" class="img">
                         <span class="game_tag tag_strategy">{{ reg.event.get_event_type_display }}</span>
                     </div>
 
@@ -53,7 +53,7 @@
                 {% for reg in history_regs %}
                 <div class="game">
                     <div class="img_wrapper">
-                        <img src="{{ reg.event.game.image.url }}" class="img">
+                        <img src="{{ reg.event.game.image_url }}" class="img">
                         <span class="game_tag {% if reg.status == 'attended' %}tag_family{% else %}tag_party{% endif %}">{{ reg.get_status_display }}</span>
                     </div>
 

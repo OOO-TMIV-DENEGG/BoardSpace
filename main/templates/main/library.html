@@ -1,4 +1,4 @@
-{% extends "main/base.html" %}
+﻿{% extends "main/base.html" %}
 {% load static %}
 
 {% block title %}BoardSpace - Игры{% endblock %}
@@ -30,7 +30,7 @@
                 <!-- {{ forloop.counter }}. {{ game.title }} -->
                 <div class="game" data-category="{{ game.genre }}">
                     <div class="img_wrapper">
-                        <img src="{{ game.image.url }}" class="img">
+                        <img src="{{ game.image_url }}" class="img">
                         <span class="game_tag tag_{{ game.genre }}">{{ game.get_genre_display }}</span>
                     </div>
 
@@ -39,7 +39,7 @@
 
                     <div class="button_more"
                         data-title="{{ game.title }}"
-                        data-img="{{ game.image.url }}"
+                        data-img="{{ game.image_url }}"
                         data-tag1="{{ game.get_genre_display }}"
                         data-tag2="{{ game.get_difficulty_display }}"
                         data-text="{{ game.description }}"

@@ -1,5 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User  # встроенная модель пользователей Django
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 
 
 # ============ ТАБЛИЦА PROFILES (Профили) ============
@@ -55,6 +57,14 @@ class Game(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def image_url(self):
+        """URL картинки или заглушка, если обложка не загружена"""
+        if self.image:
+            return self.image.url
+        from django.conf import settings
+        return f"{settings.STATIC_URL}main/img/game_placeholder.jpg"
 
 
 # ============ ТАБЛИЦА EVENTS (Мероприятия) ============
@@ -170,3 +180,10 @@ class Rule(models.Model):
     def points_list(self):
         """Список кратких пунктов (строки поля points)"""
         return [p.strip() for p in self.points.splitlines() if p.strip()]
+
+
+# Автоматическое создание профиля при регистрации пользователя
+@receiver(post_save, sender=User)
+def create_user_profile(sender, instance, created, **kwargs):
+    if created:
+        Profile.objects.get_or_create(user=instance)

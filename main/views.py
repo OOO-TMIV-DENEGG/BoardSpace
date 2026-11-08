@@ -146,7 +146,7 @@ def register(request):
         first_name=first_name,
         last_name=' '.join(name.split(' ')[1:]),
     )
-    Profile.objects.create(user=user, phone=phone)
+    Profile.objects.update_or_create(user=user, defaults={'phone': phone})
     request.session.pop('sms_code', None)
     request.session.pop('sms_phone', None)
     request.session.pop('sms_sent_at', None)
