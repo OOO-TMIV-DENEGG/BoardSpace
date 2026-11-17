@@ -135,15 +135,25 @@ body {
     color: var(--accent-light);
 }
 
-/* микро-пульс при съедании кости */
+/* микро-пульс при съедании кости (только transform — композитная анимация) */
 @keyframes snakePulse {
     0%   { transform: scale(1); }
-    40%  { transform: scale(1.22); color: var(--green); }
+    40%  { transform: scale(1.22); }
     100% { transform: scale(1); }
 }
 
 .snake_score.snake_pulse {
     animation: snakePulse 0.3s ease;
+}
+
+/* статус игры для скринридеров */
+.snake_sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

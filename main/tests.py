@@ -124,6 +124,24 @@ class AuthTests(TestCase):
         self.assertFalse(resp.json()['ok'])
 
 
+class SnakePageTests(TestCase):
+    def test_snake_page_renders(self):
+        resp = self.client.get(reverse('snake'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'id="snake-canvas"')
+        self.assertContains(resp, 'snake_js.js')
+
+    def test_snake_in_navigation(self):
+        resp = self.client.get(reverse('index'))
+        self.assertContains(resp, 'href="/snake/"')
+        self.assertContains(resp, 'Играть в змейку')
+
+    def test_snake_static_served(self):
+        from django.contrib.staticfiles import finders
+        self.assertIsNotNone(finders.find('main/js/snake_js.js'))
+        self.assertIsNotNone(finders.find('main/css/style_snake.css'))
+
+
 class BookingTests(TestCase):
     def setUp(self):
         self.event = make_event(max_seats=2)

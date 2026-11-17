@@ -7,24 +7,26 @@
     <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}">
     <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}">
     <link rel="stylesheet" href="{% static 'main/css/style_snake.css' %}">
+    <meta name="theme-color" content="#0d1220">
 {% endblock %}
 
 {% block content %}
 
     <div class="snake_container">
-        <p class="name">Змейка</p>
+        <h1 class="name">Змейка</h1>
         <p class="snake_subtitle">Собирай кости на игровом столе, пока ждёшь свою игротеку.</p>
 
         <div class="snake_layout">
             <div class="snake_board_wrap">
                 <canvas id="snake-canvas" width="600" height="600"
                         aria-label="Игровое поле змейки. Управление: стрелки или WASD" tabindex="0"></canvas>
+                <span class="snake_sr" id="snake-status" aria-live="polite"></span>
             </div>
 
             <aside class="snake_side">
                 <div class="snake_card">
                     <span class="snake_card_label">Счёт</span>
-                    <span class="snake_score" id="snake-score">0</span>
+                    <span class="snake_score" id="snake-score" aria-live="polite">0</span>
                 </div>
 
                 <div class="snake_card">

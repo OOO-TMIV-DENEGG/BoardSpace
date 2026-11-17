@@ -12,6 +12,11 @@
 
     var scoreEl = document.getElementById('snake-score');
     var bestEl = document.getElementById('snake-best');
+    var statusEl = document.getElementById('snake-status');
+
+    function announce(text) {
+        if (statusEl) statusEl.textContent = text;
+    }
 
     var BEST_KEY = 'snake_best';
 
@@ -104,6 +109,7 @@
         placeDie();
         state = STATE_READY;
         lastTick = performance.now();
+        announce('Новая партия. Нажми стрелку, чтобы начать.');
     }
 
     function placeDie() {
@@ -169,13 +175,16 @@
     function gameOver() {
         state = STATE_OVER;
         saveBest();
+        announce('Игра окончена. Счёт: ' + score + '. Пробел или клик — сыграть ещё.');
     }
 
     function togglePause() {
         if (state === STATE_RUNNING) {
             state = STATE_PAUSED;
+            announce('Пауза. Нажми P, чтобы продолжить.');
         } else if (state === STATE_PAUSED) {
             state = STATE_RUNNING;
+            announce('Игра продолжается.');
             lastTick = performance.now();
         }
     }
