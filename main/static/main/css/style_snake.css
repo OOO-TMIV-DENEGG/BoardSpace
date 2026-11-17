@@ -135,6 +135,23 @@ body {
     color: var(--accent-light);
 }
 
+/* микро-пульс при съедании кости */
+@keyframes snakePulse {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.22); color: var(--green); }
+    100% { transform: scale(1); }
+}
+
+.snake_score.snake_pulse {
+    animation: snakePulse 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snake_score.snake_pulse {
+        animation: none;
+    }
+}
+
 .snake_hint_list {
     list-style: none;
     padding: 0;
@@ -172,5 +189,12 @@ body {
 
     .snake_card {
         flex: 1 1 140px;
+    }
+}
+
+/* отступ под фиксированную мобильную шапку */
+@media (max-width: 768px) {
+    .snake_container {
+        padding: 76px 15px 30px 15px;
     }
 }

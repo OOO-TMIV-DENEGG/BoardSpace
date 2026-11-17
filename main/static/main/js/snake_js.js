@@ -26,6 +26,7 @@
 
     var STATE_READY = 'ready';
     var STATE_RUNNING = 'running';
+    var STATE_PAUSED = 'paused';
     var STATE_OVER = 'over';
 
     var ctx = canvas.getContext('2d');
@@ -157,6 +158,7 @@
         if (willEat) {
             score += 1;
             updateScore();
+            pulseScore();
             tickMs = Math.max(SPEED_MIN, SPEED_START - score * SPEED_STEP);
             placeDie();
         } else {
@@ -167,6 +169,29 @@
     function gameOver() {
         state = STATE_OVER;
         saveBest();
+    }
+
+    function togglePause() {
+        if (state === STATE_RUNNING) {
+            state = STATE_PAUSED;
+        } else if (state === STATE_PAUSED) {
+            state = STATE_RUNNING;
+            lastTick = performance.now();
+        }
+    }
+
+    function pauseIfRunning() {
+        if (state === STATE_RUNNING) state = STATE_PAUSED;
+    }
+
+    // микро-пульс счёта при съедании (уважает prefers-reduced-motion)
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function pulseScore() {
+        if (reducedMotion) return;
+        scoreEl.classList.remove('snake_pulse');
+        void scoreEl.offsetWidth; // перезапуск анимации
+        scoreEl.classList.add('snake_pulse');
     }
 
     // ---------- отрисовка ----------
@@ -289,6 +314,8 @@
 
         if (state === STATE_READY) {
             drawOverlay(colors, 'Змейка', 'Нажми стрелку, чтобы начать');
+        } else if (state === STATE_PAUSED) {
+            drawOverlay(colors, 'Пауза', 'Нажми P, чтобы продолжить');
         } else if (state === STATE_OVER) {
             drawOverlay(colors, 'Игра окончена', 'Счёт: ' + score + ' · Пробел или клик — заново');
         }
@@ -321,6 +348,11 @@
         if (KEY_DIRS[e.code]) {
             e.preventDefault(); // чтобы страница не прокручивалась
             setDirection(KEY_DIRS[e.code].x, KEY_DIRS[e.code].y);
+        } else if (e.code === 'KeyP') {
+            if (state === STATE_RUNNING || state === STATE_PAUSED) {
+                e.preventDefault();
+                togglePause();
+            }
         } else if (e.code === 'Space') {
             if (state === STATE_OVER) {
                 e.preventDefault();
@@ -331,7 +363,39 @@
 
     canvas.addEventListener('click', function () {
         if (state === STATE_OVER) resetGame();
+        canvas.focus();
     });
+
+    // авто-пауза: ушли со вкладки или окна
+    document.addEventListener('visibilitychange', pauseIfRunning);
+    window.addEventListener('blur', pauseIfRunning);
+
+    // свайпы на мобильных
+    var touchStart = null;
+
+    canvas.addEventListener('touchstart', function (e) {
+        var t = e.changedTouches[0];
+        touchStart = { x: t.clientX, y: t.clientY };
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', function (e) {
+        if (!touchStart) return;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - touchStart.x;
+        var dy = t.clientY - touchStart.y;
+        touchStart = null;
+
+        var THRESHOLD = 24;
+        if (Math.abs(dx) < THRESHOLD && Math.abs(dy) < THRESHOLD) {
+            if (state === STATE_OVER) resetGame();
+            return;
+        }
+        if (Math.abs(dx) > Math.abs(dy)) {
+            setDirection(dx > 0 ? 1 : -1, 0);
+        } else {
+            setDirection(0, dy > 0 ? 1 : -1);
+        }
+    }, { passive: true });
 
     // ---------- старт ----------
 
