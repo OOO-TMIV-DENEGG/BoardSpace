@@ -1,0 +1,156 @@
+/* ============================================================
+   ЗМЕЙКА — мини-игра на игровом столе клуба
+   Поле — «сукно» (card-inner), еда — кости, змейка — акцент
+   ============================================================ */
+
+@font-face {
+    font-family: 'Inter';
+    src: url('Inter-V.ttf') format('truetype-variations');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* ============================================================
+   СТРАНИЦА
+   ============================================================ */
+
+.snake_container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+    font-family: 'Inter', sans-serif;
+}
+
+.snake_container .name {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    transition: color 0.3s ease;
+}
+
+.snake_subtitle {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 24px;
+    transition: color 0.3s ease;
+}
+
+
+/* ============================================================
+   РАСКЛАДКА: поле + панель счёта
+   ============================================================ */
+
+.snake_layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 20px;
+    align-items: start;
+}
+
+.snake_board_wrap {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    transition: background 0.3s ease;
+}
+
+/* «сукно» игрового стола */
+#snake-canvas {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 0 auto;
+    background: var(--card-inner);
+    border-radius: 12px;
+    outline: none;
+    touch-action: none;
+}
+
+#snake-canvas:focus-visible {
+    box-shadow: 0 0 0 2px var(--accent-light);
+}
+
+.snake_side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.snake_card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    transition: background 0.3s ease;
+}
+
+.snake_card_label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+.snake_score {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s ease;
+}
+
+.snake_score_best {
+    color: var(--accent-light);
+}
+
+.snake_hint_list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.snake_hint_list li {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.snake_hint_list b {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   МОБИЛЬНАЯ РАСКЛАДКА
+   ============================================================ */
+
+@media (max-width: 760px) {
+    .snake_layout {
+        grid-template-columns: 1fr;
+    }
+
+    .snake_side {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .snake_card {
+        flex: 1 1 140px;
+    }
+}

@@ -36,6 +36,7 @@
             <a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}class="active"{% endif %}>О клубе</a>
             <a href="{% url 'rules' %}" {% if request.resolver_match.url_name == 'rules' %}class="active"{% endif %}>Правила</a>
             <a href="{% url 'contacts' %}" {% if request.resolver_match.url_name == 'contacts' %}class="active"{% endif %}>Контакты</a>
+            <a href="{% url 'snake' %}" {% if request.resolver_match.url_name == 'snake' %}class="active"{% endif %}>Змейка</a>
         </nav>
 
         <div class="theme-switch-wrapper">

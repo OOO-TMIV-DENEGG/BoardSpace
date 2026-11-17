@@ -7,6 +7,7 @@ urlpatterns = [
     path('about/', views.about, name='about'),
     path('rules/', views.rules, name='rules'),
     path('contacts/', views.contacts, name='contacts'),
+    path('snake/', views.snake, name='snake'),
 
     path('profile/', views.profile, name='profile'),
     path('accounts/send-code/', views.send_code, name='send_code'),

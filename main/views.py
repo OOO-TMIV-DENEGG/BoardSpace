@@ -58,6 +58,11 @@ def contacts(request):
     return render(request, 'main/contacts.html')
 
 
+def snake(request):
+    """Мини-игра «Змейка» — убить время до игротеки"""
+    return render(request, 'main/snake.html')
+
+
 @login_required
 def profile(request):
     """Личный кабинет: будущие записи + история игр"""
