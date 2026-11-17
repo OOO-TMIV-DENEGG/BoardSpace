@@ -16,6 +16,12 @@
    СТРАНИЦА
    ============================================================ */
 
+body {
+    background: var(--bg);
+    color: var(--text-main);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
 .snake_container {
     max-width: 1000px;
     margin: 0 auto;
@@ -38,6 +44,20 @@
     font-size: 15px;
     margin-bottom: 24px;
     transition: color 0.3s ease;
+}
+
+
+/* ============================================================
+   ШАПКА: на этой странице пунктов меню больше — ужимаем
+   ============================================================ */
+
+.links {
+    margin-left: auto;
+    gap: 26px;
+}
+
+.links a {
+    white-space: nowrap;
 }
 
 

@@ -1,4 +1,341 @@
 /* ============================================================
    SNAKE_JS.JS
-   Змейка на игровом столе: кости-еда, сукно, счёт.
+   Змейка на игровом столе: кости-еда, сукно, счёт, рекорд.
+   Управление: стрелки / WASD, рестарт — Пробел или клик.
    ============================================================ */
+
+(function () {
+    'use strict';
+
+    var canvas = document.getElementById('snake-canvas');
+    if (!canvas) return;
+
+    var scoreEl = document.getElementById('snake-score');
+    var bestEl = document.getElementById('snake-best');
+
+    var BEST_KEY = 'snake_best';
+
+    // Поле 20x20 клеток, логический размер 600x600
+    var GRID = 20;
+    var BASE = 600;
+    var CELL = BASE / GRID;
+
+    var SPEED_START = 150;  // мс на клетку
+    var SPEED_STEP = 3;     // ускорение за каждую кость
+    var SPEED_MIN = 80;
+
+    var STATE_READY = 'ready';
+    var STATE_RUNNING = 'running';
+    var STATE_OVER = 'over';
+
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    // Бэкинг-стор с учётом плотности пикселей (чёткие линии)
+    canvas.width = BASE * dpr;
+    canvas.height = BASE * dpr;
+    ctx.scale(dpr, dpr);
+
+    var state = STATE_READY;
+    var snake = [];
+    var dir = { x: 1, y: 0 };
+    var nextDir = { x: 1, y: 0 };
+    var queuedDir = null;
+    var die = null;          // { x, y, value }
+    var score = 0;
+    var best = 0;
+    var tickMs = SPEED_START;
+    var lastTick = 0;
+    var rafId = null;
+
+    // ---------- утилиты ----------
+
+    function themeColors() {
+        var light = document.body.classList.contains('light-theme');
+        return {
+            felt: getComputedStyle(canvas).backgroundColor,
+            grid: light ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.04)',
+            snake: light ? '#6243ba' : '#a48fff',
+            snakeHead: light ? '#4e3491' : '#7b51d3',
+            eyes: '#15152c',
+            dieFace: light ? '#ffffff' : '#f2f1f5',
+            dieBorder: light ? 'rgba(0, 0, 0, 0.18)' : 'rgba(255, 255, 255, 0.25)',
+            pips: '#1f2240',
+            text: light ? '#1a1d2e' : '#f2f1f5',
+            muted: light ? '#6b7089' : '#9992a3',
+            overlay: light ? 'rgba(245, 246, 250, 0.82)' : 'rgba(13, 18, 32, 0.82)',
+        };
+    }
+
+    function loadBest() {
+        var stored = 0;
+        try { stored = parseInt(localStorage.getItem(BEST_KEY) || '0', 10); } catch (err) { stored = 0; }
+        best = isNaN(stored) ? 0 : stored;
+        bestEl.textContent = String(best);
+    }
+
+    function saveBest() {
+        if (score > best) {
+            best = score;
+            try { localStorage.setItem(BEST_KEY, String(best)); } catch (err) { /* приватный режим */ }
+            bestEl.textContent = String(best);
+        }
+    }
+
+    function updateScore() {
+        scoreEl.textContent = String(score);
+    }
+
+    // ---------- логика ----------
+
+    function resetGame() {
+        snake = [
+            { x: 10, y: 10 },
+            { x: 9, y: 10 },
+            { x: 8, y: 10 },
+        ];
+        dir = { x: 1, y: 0 };
+        nextDir = { x: 1, y: 0 };
+        queuedDir = null;
+        score = 0;
+        tickMs = SPEED_START;
+        updateScore();
+        placeDie();
+        state = STATE_READY;
+        lastTick = performance.now();
+    }
+
+    function placeDie() {
+        var free = [];
+        var taken = {};
+        snake.forEach(function (s) { taken[s.x + ':' + s.y] = true; });
+        for (var x = 0; x < GRID; x++) {
+            for (var y = 0; y < GRID; y++) {
+                if (!taken[x + ':' + y]) free.push({ x: x, y: y });
+            }
+        }
+        if (!free.length) { die = null; return; } // поле заполнено — победа
+        var cell = free[Math.floor(Math.random() * free.length)];
+        die = { x: cell.x, y: cell.y, value: 1 + Math.floor(Math.random() * 6) };
+    }
+
+    function setDirection(dx, dy) {
+        // нельзя развернуться в себя; за тик принимается одно направление
+        if (state === STATE_READY) state = STATE_RUNNING;
+        if (state !== STATE_RUNNING) return;
+        if (dir.x === -dx && dir.y === -dy) return;
+        queuedDir = { x: dx, y: dy };
+    }
+
+    function step() {
+        if (queuedDir) {
+            // защита от разворота с учётом очереди (двойной поворот за тик)
+            if (!(dir.x === -queuedDir.x && dir.y === -queuedDir.y)) {
+                dir = queuedDir;
+            }
+            queuedDir = null;
+        }
+
+        var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+        // стены
+        if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID) {
+            return gameOver();
+        }
+
+        // свой хвост (хвост уйдёт, если кость не съедена)
+        var willEat = die && head.x === die.x && head.y === die.y;
+        var bodyLimit = willEat ? snake.length : snake.length - 1;
+        for (var i = 0; i < bodyLimit; i++) {
+            if (snake[i].x === head.x && snake[i].y === head.y) {
+                return gameOver();
+            }
+        }
+
+        snake.unshift(head);
+
+        if (willEat) {
+            score += 1;
+            updateScore();
+            tickMs = Math.max(SPEED_MIN, SPEED_START - score * SPEED_STEP);
+            placeDie();
+        } else {
+            snake.pop();
+        }
+    }
+
+    function gameOver() {
+        state = STATE_OVER;
+        saveBest();
+    }
+
+    // ---------- отрисовка ----------
+
+    function roundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+    }
+
+    // пипсы на грани кости: позиции на сетке 3x3
+    var PIP_LAYOUT = {
+        1: [4],
+        2: [0, 8],
+        3: [0, 4, 8],
+        4: [0, 2, 6, 8],
+        5: [0, 2, 4, 6, 8],
+        6: [0, 2, 3, 5, 6, 8],
+    };
+
+    function drawDie(c, colors) {
+        var size = CELL * 0.72;
+        var pad = (CELL - size) / 2;
+        var x = c.x * CELL + pad;
+        var y = c.y * CELL + pad;
+        var r = size * 0.24;
+
+        ctx.fillStyle = colors.dieFace;
+        roundRect(x, y, size, size, r);
+        ctx.fill();
+        ctx.strokeStyle = colors.dieBorder;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        var pip = size * 0.14;
+        var cell3 = size / 3;
+        var slots = PIP_LAYOUT[c.value] || PIP_LAYOUT[1];
+        ctx.fillStyle = colors.pips;
+        slots.forEach(function (slot) {
+            var sx = slot % 3;
+            var sy = Math.floor(slot / 3);
+            var px = x + cell3 * sx + cell3 / 2 - pip / 2;
+            var py = y + cell3 * sy + cell3 / 2 - pip / 2;
+            ctx.beginPath();
+            ctx.arc(px + pip / 2, py + pip / 2, pip / 2, 0, Math.PI * 2);
+            ctx.fill();
+        });
+    }
+
+    function drawSnake(colors) {
+        for (var i = snake.length - 1; i >= 0; i--) {
+            var s = snake[i];
+            var inset = CELL * 0.06;
+            var size = CELL - inset * 2;
+            var x = s.x * CELL + inset;
+            var y = s.y * CELL + inset;
+
+            ctx.fillStyle = i === 0 ? colors.snakeHead : colors.snake;
+            roundRect(x, y, size, size, CELL * 0.28);
+            ctx.fill();
+
+            if (i === 0) {
+                // глазки по направлению движения
+                ctx.fillStyle = colors.eyes;
+                var ex = CELL * 0.26;
+                var ey = CELL * 0.24;
+                var eyeR = CELL * 0.07;
+                var p1, p2;
+                if (dir.y === -1)      { p1 = { x: x + ex, y: y + ey }; p2 = { x: x + size - ex, y: y + ey }; }
+                else if (dir.y === 1)  { p1 = { x: x + ex, y: y + size - ey }; p2 = { x: x + size - ex, y: y + size - ey }; }
+                else if (dir.x === -1) { p1 = { x: x + ey, y: y + ex }; p2 = { x: x + ey, y: y + size - ex }; }
+                else                   { p1 = { x: x + size - ey, y: y + ex }; p2 = { x: x + size - ey, y: y + size - ex }; }
+                ctx.beginPath(); ctx.arc(p1.x, p1.y, eyeR, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(p2.x, p2.y, eyeR, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+    }
+
+    function drawOverlay(colors, title, sub) {
+        ctx.fillStyle = colors.overlay;
+        ctx.fillRect(0, 0, BASE, BASE);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = colors.text;
+        ctx.font = '700 34px Inter, sans-serif';
+        ctx.fillText(title, BASE / 2, BASE / 2 - 10);
+
+        ctx.fillStyle = colors.muted;
+        ctx.font = '400 16px Inter, sans-serif';
+        ctx.fillText(sub, BASE / 2, BASE / 2 + 26);
+    }
+
+    function draw() {
+        var colors = themeColors();
+
+        // сукно
+        ctx.fillStyle = colors.felt;
+        ctx.fillRect(0, 0, BASE, BASE);
+
+        // сетка игрового поля
+        ctx.strokeStyle = colors.grid;
+        ctx.lineWidth = 1;
+        for (var g = 1; g < GRID; g++) {
+            ctx.beginPath();
+            ctx.moveTo(g * CELL, 0);
+            ctx.lineTo(g * CELL, BASE);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(0, g * CELL);
+            ctx.lineTo(BASE, g * CELL);
+            ctx.stroke();
+        }
+
+        if (die) drawDie(die, colors);
+        drawSnake(colors);
+
+        if (state === STATE_READY) {
+            drawOverlay(colors, 'Змейка', 'Нажми стрелку, чтобы начать');
+        } else if (state === STATE_OVER) {
+            drawOverlay(colors, 'Игра окончена', 'Счёт: ' + score + ' · Пробел или клик — заново');
+        }
+    }
+
+    // ---------- цикл ----------
+
+    function loop(now) {
+        rafId = requestAnimationFrame(loop);
+        if (state === STATE_RUNNING && now - lastTick >= tickMs) {
+            lastTick = now;
+            step();
+        }
+        draw();
+    }
+
+    // ---------- управление ----------
+
+    var KEY_DIRS = {
+        ArrowUp: { x: 0, y: -1 }, KeyW: { x: 0, y: -1 },
+        ArrowDown: { x: 0, y: 1 }, KeyS: { x: 0, y: 1 },
+        ArrowLeft: { x: -1, y: 0 }, KeyA: { x: -1, y: 0 },
+        ArrowRight: { x: 1, y: 0 }, KeyD: { x: 1, y: 0 },
+    };
+
+    document.addEventListener('keydown', function (e) {
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+
+        if (KEY_DIRS[e.code]) {
+            e.preventDefault(); // чтобы страница не прокручивалась
+            setDirection(KEY_DIRS[e.code].x, KEY_DIRS[e.code].y);
+        } else if (e.code === 'Space') {
+            if (state === STATE_OVER) {
+                e.preventDefault();
+                resetGame();
+            }
+        }
+    });
+
+    canvas.addEventListener('click', function () {
+        if (state === STATE_OVER) resetGame();
+    });
+
+    // ---------- старт ----------
+
+    loadBest();
+    resetGame();
+    rafId = requestAnimationFrame(loop);
+})();
