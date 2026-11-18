@@ -121,7 +121,7 @@
         }
         if (!free.length) { die = null; return; } // поле заполнено — победа
         var cell = free[Math.floor(Math.random() * free.length)];
-        die = { x: cell.x, y: cell.y, value: 1 + Math.floor(Math.random() * 6) };
+        die = { x: cell.x, y: cell.y, value: 1 + Math.floor(Math.random() * 6), born: performance.now() };
     }
 
     function setDirection(dx, dy) {
@@ -168,6 +168,7 @@
             score += 1;
             updateScore();
             pulseScore();
+            spawnRing(head);
             tickMs = Math.max(SPEED_MIN, SPEED_START - score * SPEED_STEP);
             placeDie();
         } else {
@@ -177,7 +178,9 @@
 
     function gameOver() {
         state = STATE_OVER;
+        deathAt = performance.now();
         saveBest();
+        submitScore();
         announce('Игра окончена. Счёт: ' + score + '. Пробел или клик — сыграть ещё.');
     }
 
@@ -228,8 +231,17 @@
         6: [0, 2, 3, 5, 6, 8],
     };
 
-    function drawDie(c, colors) {
-        var size = CELL * 0.72;
+    // pop-анимация появления кости (scale 0.4 -> 1 за 200 мс)
+    function dieScale(now) {
+        if (!die.born || reducedMotion) return 1;
+        var t = Math.min(1, (now - die.born) / 200);
+        var eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+        return 0.4 + 0.6 * eased;
+    }
+
+    function drawDie(c, colors, now) {
+        var scale = dieScale(now);
+        var size = CELL * 0.72 * scale;
         var pad = (CELL - size) / 2;
         var x = c.x * CELL + pad;
         var y = c.y * CELL + pad;
@@ -257,33 +269,92 @@
         });
     }
 
-    function drawSnake(colors) {
-        for (var i = snake.length - 1; i >= 0; i--) {
-            var s = snake[i];
-            var inset = CELL * 0.06;
-            var size = CELL - inset * 2;
-            var x = s.x * CELL + inset;
-            var y = s.y * CELL + inset;
+    // интерполированная позиция сегмента: прошлый тик -> текущий
+    function segmentPos(i, t) {
+        var cur = snake[i];
+        var prev = snake[i + 1] || cur; // хвост тянется от предыдущего сегмента
+        return {
+            x: prev.x + (cur.x - prev.x) * t,
+            y: prev.y + (cur.y - prev.y) * t,
+        };
+    }
 
-            ctx.fillStyle = i === 0 ? colors.snakeHead : colors.snake;
-            roundRect(x, y, size, size, CELL * 0.28);
-            ctx.fill();
+    // непрерывный корпус змейки: лента через интерполированные центры сегментов
+    function drawSnake(colors, t) {
+        var w = CELL * 0.72;
+        var half = w / 2;
 
-            if (i === 0) {
-                // глазки по направлению движения
-                ctx.fillStyle = colors.eyes;
-                var ex = CELL * 0.26;
-                var ey = CELL * 0.24;
-                var eyeR = CELL * 0.07;
-                var p1, p2;
-                if (dir.y === -1)      { p1 = { x: x + ex, y: y + ey }; p2 = { x: x + size - ex, y: y + ey }; }
-                else if (dir.y === 1)  { p1 = { x: x + ex, y: y + size - ey }; p2 = { x: x + size - ex, y: y + size - ey }; }
-                else if (dir.x === -1) { p1 = { x: x + ey, y: y + ex }; p2 = { x: x + ey, y: y + size - ex }; }
-                else                   { p1 = { x: x + size - ey, y: y + ex }; p2 = { x: x + size - ey, y: y + size - ex }; }
-                ctx.beginPath(); ctx.arc(p1.x, p1.y, eyeR, 0, Math.PI * 2); ctx.fill();
-                ctx.beginPath(); ctx.arc(p2.x, p2.y, eyeR, 0, Math.PI * 2); ctx.fill();
-            }
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        ctx.beginPath();
+        for (var i = 0; i < snake.length; i++) {
+            var p = segmentPos(i, t);
+            var cx = p.x * CELL + CELL / 2;
+            var cy = p.y * CELL + CELL / 2;
+            if (i === 0) ctx.moveTo(cx, cy);
+            else ctx.lineTo(cx, cy);
         }
+        ctx.strokeStyle = colors.snake;
+        ctx.lineWidth = w;
+        ctx.stroke();
+
+        // голова
+        var h = segmentPos(0, t);
+        var hx = h.x * CELL + CELL / 2;
+        var hy = h.y * CELL + CELL / 2;
+        ctx.fillStyle = colors.snakeHead;
+        ctx.beginPath();
+        ctx.arc(hx, hy, half, 0, Math.PI * 2);
+        ctx.fill();
+
+        // глазки смотрят по направлению движения
+        ctx.fillStyle = colors.eyes;
+        var eyeR = CELL * 0.09;
+        var perpX = -dir.y, perpY = dir.x;
+        var eyeOff = half * 0.42;
+        var fwdOff = half * 0.3;
+        var e1 = { x: hx + perpX * eyeOff + dir.x * fwdOff, y: hy + perpY * eyeOff + dir.y * fwdOff };
+        var e2 = { x: hx - perpX * eyeOff + dir.x * fwdOff, y: hy - perpY * eyeOff + dir.y * fwdOff };
+        ctx.beginPath(); ctx.arc(e1.x, e1.y, eyeR, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(e2.x, e2.y, eyeR, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // расходящееся кольцо на месте съеденной кости
+    var rings = [];
+
+    function spawnRing(cell) {
+        if (reducedMotion) return;
+        rings.push({ x: cell.x, y: cell.y, t0: performance.now() });
+    }
+
+    function drawRings(colors, now) {
+        rings = rings.filter(function (ring) {
+            var t = (now - ring.t0) / 350;
+            if (t >= 1) return false;
+            var radius = CELL * (0.4 + t * 1.1);
+            ctx.strokeStyle = colors.snake;
+            ctx.globalAlpha = 0.5 * (1 - t);
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(ring.x * CELL + CELL / 2, ring.y * CELL + CELL / 2, radius, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+            return true;
+        });
+    }
+
+    // мягкая смерть: короткая вспышка поля перед оверлеем
+    var deathAt = 0;
+
+    function drawDeathFlash(colors, now) {
+        if (reducedMotion) return;
+        var t = (now - deathAt) / 400;
+        if (t >= 1) return;
+        ctx.fillStyle = colors.snake;
+        ctx.globalAlpha = 0.18 * (1 - t);
+        ctx.fillRect(0, 0, BASE, BASE);
+        ctx.globalAlpha = 1;
     }
 
     function drawOverlay(colors, title, sub) {
@@ -300,7 +371,14 @@
         ctx.fillText(sub, BASE / 2, BASE / 2 + 26);
     }
 
-    function draw() {
+    function draw(now) {
+        // доля прогресса до следующего тика (для плавного скольжения)
+        var t = 0;
+        if (state === STATE_RUNNING) {
+            t = Math.min(1, (now - lastTick) / tickMs);
+        } else {
+            t = 1; // пауза/готов/проигрыш — сегменты в целевых клетках
+        }
         var colors = themeColors();
 
         // сукно
@@ -321,8 +399,10 @@
             ctx.stroke();
         }
 
-        if (die) drawDie(die, colors);
-        drawSnake(colors);
+        drawRings(colors, now);
+        if (die) drawDie(die, colors, now);
+        drawSnake(colors, t);
+        drawDeathFlash(colors, now);
 
         if (state === STATE_READY) {
             drawOverlay(colors, 'Змейка', 'Нажми стрелку, чтобы начать');
@@ -341,7 +421,7 @@
             lastTick = now;
             step();
         }
-        draw();
+        draw(now);
     }
 
     // ---------- управление ----------
@@ -408,6 +488,12 @@
             setDirection(0, dy > 0 ? 1 : -1);
         }
     }, { passive: true });
+
+    // ---------- отправка результата (шаг 5) ----------
+
+    function submitScore() {
+        // реализуется в шаге 5: POST /snake/score/ для авторизованных
+    }
 
     // ---------- старт ----------
 
