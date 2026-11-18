@@ -3,6 +3,7 @@
    ============================================================ */
 
 :root {
+    color-scheme: dark;
     --bg: #0d1220;
     --header-bg: #12182a;
     --card-bg: #13192b;
@@ -28,6 +29,7 @@
 }
 
 body.light-theme {
+    color-scheme: light;
     --bg: #f5f6fa;
     --header-bg: #ffffff;
     --card-bg: #ffffff;
