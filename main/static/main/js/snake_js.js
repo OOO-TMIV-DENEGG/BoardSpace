@@ -25,9 +25,9 @@
     var BASE = 600;
     var CELL = BASE / GRID;
 
-    var SPEED_START = 150;  // мс на клетку
+    var SPEED_START = 120;  // мс на клетку
     var SPEED_STEP = 3;     // ускорение за каждую кость
-    var SPEED_MIN = 80;
+    var SPEED_MIN = 70;
 
     var STATE_READY = 'ready';
     var STATE_RUNNING = 'running';
@@ -45,9 +45,8 @@
     var state = STATE_READY;
     var snake = [];
     var dir = { x: 1, y: 0 };
-    var nextDir = { x: 1, y: 0 };
-    var queuedDir = null;
-    var die = null;          // { x, y, value }
+    var dirQueue = [];       // буфер направлений (до 3 ходов)
+    var die = null;          // { x, y, value, born }
     var score = 0;
     var best = 0;
     var tickMs = SPEED_START;
@@ -101,8 +100,7 @@
             { x: 8, y: 10 },
         ];
         dir = { x: 1, y: 0 };
-        nextDir = { x: 1, y: 0 };
-        queuedDir = null;
+        dirQueue = [];
         score = 0;
         tickMs = SPEED_START;
         updateScore();
@@ -127,20 +125,25 @@
     }
 
     function setDirection(dx, dy) {
-        // нельзя развернуться в себя; за тик принимается одно направление
         if (state === STATE_READY) state = STATE_RUNNING;
         if (state !== STATE_RUNNING) return;
-        if (dir.x === -dx && dir.y === -dy) return;
-        queuedDir = { x: dx, y: dy };
+
+        // Буфер на 3 хода: быстрые двойные повороты не теряются.
+        var last = dirQueue.length ? dirQueue[dirQueue.length - 1] : dir;
+        if (last.x === dx && last.y === dy) return;          // то же направление
+        if (last.x === -dx && last.y === -dy) return;        // разворот на 180
+        if (dirQueue.length >= 3) return;
+        dirQueue.push({ x: dx, y: dy });
     }
 
     function step() {
-        if (queuedDir) {
-            // защита от разворота с учётом очереди (двойной поворот за тик)
-            if (!(dir.x === -queuedDir.x && dir.y === -queuedDir.y)) {
-                dir = queuedDir;
+        // берём из буфера первый валидный поворот
+        while (dirQueue.length) {
+            var nd = dirQueue.shift();
+            if (!(dir.x === -nd.x && dir.y === -nd.y)) {
+                dir = nd;
+                break;
             }
-            queuedDir = null;
         }
 
         var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
