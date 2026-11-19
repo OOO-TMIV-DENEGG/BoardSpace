@@ -525,10 +525,65 @@
     if (drawerClose) drawerClose.addEventListener('click', function () { setDrawer(false); });
     if (drawerBackdrop) drawerBackdrop.addEventListener('click', function () { setDrawer(false); });
 
-    // ---------- отправка результата (шаг 5) ----------
+    // ---------- отправка результата и обновление лидерборда ----------
+
+    var userIdEl = document.getElementById('snake-user-id');
+    window.__snakeUserId = userIdEl ? parseInt(userIdEl.dataset.id, 10) : null;
+
+    function renderLeaders(leaders) {
+        var lists = [
+            document.getElementById('snake-leaders-list'),
+            document.getElementById('snake-leaders-list-mobile'),
+        ];
+        lists.forEach(function (ol) {
+            if (!ol) return;
+            ol.innerHTML = '';
+            leaders.forEach(function (l, i) {
+                var li = document.createElement('li');
+                if (window.__snakeUserId && l.user_id === window.__snakeUserId) li.className = 'me';
+                li.innerHTML =
+                    '<span class="pos">' + (i + 1) + '</span>' +
+                    '<span class="name"></span>' +
+                    '<span class="pts">' + l.best + '</span>';
+                li.querySelector('.name').textContent = l.name;
+                ol.appendChild(li);
+            });
+            if (!leaders.length) {
+                var li = document.createElement('li');
+                li.className = 'snake_leaders_empty';
+                li.textContent = 'Пока никто не играл. Стань первым!';
+                ol.appendChild(li);
+            }
+        });
+    }
 
     function submitScore() {
-        // реализуется в шаге 5: POST /snake/score/ для авторизованных
+        // гости не попадают в серверный топ
+        var authed = document.body.dataset.user === '1';
+        if (!authed || score <= 0) return;
+
+        var csrfEl = document.querySelector('#snake-drawer [name=csrfmiddlewaretoken], form [name=csrfmiddlewaretoken]');
+        var csrf = csrfEl ? csrfEl.value : '';
+
+        var fd = new FormData();
+        fd.set('score', String(score));
+        if (csrf) fd.set('csrfmiddlewaretoken', csrf);
+
+        fetch('/snake/score/', {
+            method: 'POST',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            body: fd,
+        })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                if (data.ok && data.leaders) {
+                    renderLeaders(data.leaders);
+                    if (data.position) {
+                        announce('Результат сохранён. Твоё место в топе: ' + data.position);
+                    }
+                }
+            })
+            .catch(function () { /* оффлайн — просто пропускаем */ });
     }
 
     // ---------- старт ----------

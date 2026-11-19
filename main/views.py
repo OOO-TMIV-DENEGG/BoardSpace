@@ -13,7 +13,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from .forms import RegistrationForm
-from .models import Game, Event, Registration, Rule, Profile
+from .models import Game, Event, Registration, Rule, Profile, SnakeScore
 
 PHONE_RE = re.compile(r'^(\+375|80)\s?\(?(17|25|29|33|44)\)?\s?\d{3}[\s-]?\d{2}[\s-]?\d{2}$')
 
@@ -60,7 +60,25 @@ def contacts(request):
 
 def snake(request):
     """Мини-игра «Змейка» — убить время до игротеки"""
-    return render(request, 'main/snake.html')
+    leaders = SnakeScore.leaders()
+    return render(request, 'main/snake.html', {'leaders': leaders})
+
+
+@login_required
+@require_POST
+def snake_score(request):
+    """Сохранение результата партии змейки (авторизованные)"""
+    try:
+        score = int(request.POST.get('score', ''))
+    except ValueError:
+        return JsonResponse({'ok': False, 'error': 'Некорректный счёт'}, status=400)
+    if score < 0 or score > 10000:
+        return JsonResponse({'ok': False, 'error': 'Некорректный счёт'}, status=400)
+
+    SnakeScore.objects.create(user=request.user, score=score)
+    leaders = SnakeScore.leaders()
+    me_pos = next((i + 1 for i, l in enumerate(leaders) if l['user_id'] == request.user.id), None)
+    return JsonResponse({'ok': True, 'position': me_pos, 'leaders': leaders})
 
 
 @login_required

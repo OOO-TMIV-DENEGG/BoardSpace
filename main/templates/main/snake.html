@@ -12,6 +12,8 @@
 {% block content %}
 
     <div class="snake_page">
+        {% csrf_token %}
+        {% if user.is_authenticated %}<span id="snake-user-id" data-id="{{ user.id }}" hidden></span>{% endif %}
         <div class="snake_container">
             <h1 class="name">Змейка</h1>
             <p class="snake_subtitle">Собирай кости на игровом столе, пока ждёшь свою игротеку.</p>

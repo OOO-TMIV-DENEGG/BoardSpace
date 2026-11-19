@@ -2,7 +2,7 @@ from django.contrib import admin
 from django import forms
 from django.utils import timezone
 
-from .models import Game, Event, Registration, Rule, Profile
+from .models import Game, Event, Registration, Rule, Profile, SnakeScore
 
 LOCATION_DEFAULT = 'Клуб BoardSpace, ул. Советская, 15'
 
@@ -99,6 +99,16 @@ class RuleAdmin(admin.ModelAdmin):
 class ProfileAdmin(admin.ModelAdmin):
     list_display = ('user', 'phone', 'birth_date')
     search_fields = ('user__username', 'user__first_name', 'phone')
+
+
+# ============ РЕЗУЛЬТАТЫ ЗМЕЙКИ ============
+
+@admin.register(SnakeScore)
+class SnakeScoreAdmin(admin.ModelAdmin):
+    list_display = ('user', 'score', 'created_at')
+    list_filter = ('user',)
+    date_hierarchy = 'created_at'
+    search_fields = ('user__username', 'user__first_name')
 
 
 # ============ ОФОРМЛЕНИЕ АДМИНКИ ============

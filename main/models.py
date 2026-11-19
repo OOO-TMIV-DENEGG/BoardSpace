@@ -182,6 +182,50 @@ class Rule(models.Model):
         return [p.strip() for p in self.points.splitlines() if p.strip()]
 
 
+# ============ ТАБЛИЦА SNAKE SCORES (Результаты змейки) ============
+class SnakeScore(models.Model):
+    """Результат партии в змейку (для таблицы лидеров)"""
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='snake_scores'
+    )
+    score = models.IntegerField()                             # очки за партию
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'snake_scores'
+        verbose_name = 'Результат змейки'
+        verbose_name_plural = 'Результаты змейки'
+        ordering = ['-score', 'created_at']
+
+    def __str__(self):
+        return f"{self.user.username}: {self.score}"
+
+    @classmethod
+    def leaders(cls, limit=10):
+        """Топ игроков: лучший результат каждого, отсортирован по убыванию"""
+        bests = (
+            cls.objects
+            .values('user_id')
+            .annotate(best=models.Max('score'))
+            .order_by('-best')[:limit]
+        )
+        user_ids = [b['user_id'] for b in bests]
+        users = {u.id: u for u in User.objects.filter(id__in=user_ids)}
+        result = []
+        for b in bests:
+            u = users.get(b['user_id'])
+            if not u:
+                continue
+            result.append({
+                'user_id': b['user_id'],
+                'name': u.get_full_name() or u.username,
+                'best': b['best'],
+            })
+        return result
+
+
 # Автоматическое создание профиля при регистрации пользователя
 @receiver(post_save, sender=User)
 def create_user_profile(sender, instance, created, **kwargs):
