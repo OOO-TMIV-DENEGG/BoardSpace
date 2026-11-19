@@ -11,37 +11,87 @@
 
 {% block content %}
 
-    <div class="snake_container">
-        <h1 class="name">Змейка</h1>
-        <p class="snake_subtitle">Собирай кости на игровом столе, пока ждёшь свою игротеку.</p>
+    <div class="snake_page">
+        <div class="snake_container">
+            <h1 class="name">Змейка</h1>
+            <p class="snake_subtitle">Собирай кости на игровом столе, пока ждёшь свою игротеку.</p>
 
-        <div class="snake_layout">
-            <div class="snake_board_wrap">
-                <canvas id="snake-canvas" width="600" height="600"
-                        aria-label="Игровое поле змейки. Управление: стрелки или WASD" tabindex="0"></canvas>
-                <span class="snake_sr" id="snake-status" aria-live="polite"></span>
+            <div class="snake_layout">
+
+                <!-- Лидеры (слева) -->
+                <aside class="snake_side snake_leaders" aria-label="Таблица лидеров">
+                    <div class="snake_card snake_leaders">
+                        <span class="snake_card_label">Лидеры клуба</span>
+                        <ol class="snake_leaders_list" id="snake-leaders-list">
+                            {% if not leaders %}
+                            <li class="snake_leaders_empty">Пока никто не играл.<br>Стань первым!</li>
+                            {% endif %}
+                            {% for leader in leaders %}
+                            <li {% if leader.user_id == user.id %}class="me"{% endif %}>
+                                <span class="pos">{{ forloop.counter }}</span>
+                                <span class="name">{{ leader.name }}</span>
+                                <span class="pts">{{ leader.best }}</span>
+                            </li>
+                            {% endfor %}
+                        </ol>
+                        {% if not user.is_authenticated %}
+                        <p class="snake_login_hint"><a href="#" id="user-open-login">Войди</a>, чтобы попасть в топ</p>
+                        {% endif %}
+                    </div>
+                </aside>
+
+                <!-- Поле (центр) -->
+                <div class="snake_board_wrap">
+                    <canvas id="snake-canvas" width="600" height="600"
+                            aria-label="Игровое поле змейки. Управление: стрелки или WASD" tabindex="0"></canvas>
+                    <span class="snake_sr" id="snake-status" aria-live="polite"></span>
+                </div>
+
+                <!-- Счёт (справа) -->
+                <aside class="snake_side">
+                    <div class="snake_card">
+                        <span class="snake_card_label">Счёт</span>
+                        <span class="snake_score" id="snake-score" aria-live="polite">0</span>
+                    </div>
+
+                    <div class="snake_card">
+                        <span class="snake_card_label">Рекорд</span>
+                        <span class="snake_score snake_score_best" id="snake-best">0</span>
+                    </div>
+
+                    <div class="snake_card">
+                        <span class="snake_card_label">Управление</span>
+                        <ul class="snake_hint_list">
+                            <li><b>Стрелки / WASD</b> — движение</li>
+                            <li><b>P</b> — пауза</li>
+                            <li><b>Пробел</b> — заново</li>
+                        </ul>
+                    </div>
+                </aside>
+
             </div>
 
-            <aside class="snake_side">
-                <div class="snake_card">
-                    <span class="snake_card_label">Счёт</span>
-                    <span class="snake_score" id="snake-score" aria-live="polite">0</span>
+            <!-- Шторка лидеров (мобильные) -->
+            <button type="button" class="snake_drawer_toggle" id="snake-drawer-open" aria-expanded="false">Лидеры</button>
+            <div class="snake_drawer" id="snake-drawer" role="dialog" aria-label="Таблица лидеров" aria-hidden="true">
+                <div class="snake_drawer_backdrop" id="snake-drawer-backdrop"></div>
+                <div class="snake_drawer_panel">
+                    <button type="button" class="snake_drawer_close" id="snake-drawer-close" aria-label="Закрыть таблицу лидеров">×</button>
+                    <p class="snake_drawer_title">Лидеры клуба</p>
+                    <ol class="snake_leaders_list" id="snake-leaders-list-mobile">
+                        {% for leader in leaders %}
+                        <li {% if leader.user_id == user.id %}class="me"{% endif %}>
+                            <span class="pos">{{ forloop.counter }}</span>
+                            <span class="name">{{ leader.name }}</span>
+                            <span class="pts">{{ leader.best }}</span>
+                        </li>
+                        {% endfor %}
+                    </ol>
+                    {% if not user.is_authenticated %}
+                    <p class="snake_login_hint"><a href="#" id="user-open-login-mobile">Войди</a>, чтобы попасть в топ</p>
+                    {% endif %}
                 </div>
-
-                <div class="snake_card">
-                    <span class="snake_card_label">Рекорд</span>
-                    <span class="snake_score snake_score_best" id="snake-best">0</span>
-                </div>
-
-                <div class="snake_card">
-                    <span class="snake_card_label">Управление</span>
-                    <ul class="snake_hint_list">
-                        <li><b>Стрелки / WASD</b> — движение</li>
-                        <li><b>P</b> — пауза</li>
-                        <li><b>Пробел</b> — заново</li>
-                    </ul>
-                </div>
-            </aside>
+            </div>
         </div>
     </div>
 

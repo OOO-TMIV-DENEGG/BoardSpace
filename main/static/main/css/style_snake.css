@@ -1,6 +1,7 @@
 /* ============================================================
    ЗМЕЙКА — мини-игра на игровом столе клуба
    Поле — «сукно» (card-inner), еда — кости, змейка — акцент
+   Страница без скролла: ровно 100vh
    ============================================================ */
 
 @font-face {
@@ -13,102 +14,106 @@
 
 
 /* ============================================================
-   СТРАНИЦА
+   СТРАНИЦА: шапка + контент = 100vh, скролла нет
    ============================================================ */
 
-body {
-    background: var(--bg);
-    color: var(--text-main);
-    transition: background 0.3s ease, color 0.3s ease;
+.snake_page {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 10vh - 24px); /* минус шапка и её отступ */
+    min-height: 0;
+    overflow: hidden;
 }
 
 .snake_container {
-    max-width: 1000px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-width: 1240px;
+    width: 100%;
     margin: 0 auto;
-    padding: 30px 20px 60px;
+    padding: 10px 20px 16px;
     font-family: 'Inter', sans-serif;
 }
 
 .snake_container .name {
     font-family: 'Inter', sans-serif;
     color: var(--text-main);
-    font-size: 30px;
+    font-size: 24px;
     font-weight: 700;
-    margin-bottom: 6px;
+    margin-bottom: 2px;
     transition: color 0.3s ease;
 }
 
 .snake_subtitle {
     font-family: 'Inter', sans-serif;
     color: var(--text-muted);
-    font-size: 15px;
-    margin-bottom: 24px;
+    font-size: 13px;
+    margin-bottom: 12px;
     transition: color 0.3s ease;
 }
 
 
 /* ============================================================
-   ШАПКА: на этой странице пунктов меню больше — ужимаем
-   ============================================================ */
-
-.links {
-    margin-left: auto;
-    gap: 26px;
-}
-
-.links a {
-    white-space: nowrap;
-}
-
-
-/* ============================================================
-   РАСКЛАДКА: поле + панель счёта
+   РАСКЛАДКА: лидеры слева · поле по центру · счёт справа
    ============================================================ */
 
 .snake_layout {
+    flex: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    gap: 20px;
-    align-items: start;
+    grid-template-columns: 230px minmax(0, 1fr) 220px;
+    gap: 16px;
+    min-height: 0;
 }
+
+/* ---------- поле: канвас вписывается в доступное место ---------- */
 
 .snake_board_wrap {
     background: var(--card-bg);
     border-radius: 16px;
-    padding: 16px;
+    padding: 12px;
     box-shadow: var(--shadow);
     transition: background 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    min-width: 0;
+    position: relative;
 }
 
-/* «сукно» игрового стола */
 #snake-canvas {
     display: block;
-    width: 100%;
-    max-width: 600px;
-    height: auto;
-    margin: 0 auto;
     background: var(--card-inner);
     border-radius: 12px;
     outline: none;
     touch-action: none;
+    /* размер задаётся из JS по размеру обёртки (квадрат) */
 }
 
 #snake-canvas:focus-visible {
     box-shadow: 0 0 0 2px var(--accent-light);
 }
 
+
+/* ---------- боковые колонки ---------- */
+
 .snake_side {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
+    min-height: 0;
+    overflow-y: auto;
 }
 
 .snake_card {
     background: var(--card-bg);
     border-radius: 16px;
-    padding: 16px 18px;
+    padding: 14px 16px;
     box-shadow: var(--shadow);
     transition: background 0.3s ease;
+    flex-shrink: 0;
 }
 
 .snake_card_label {
@@ -123,7 +128,7 @@ body {
 .snake_score {
     display: block;
     font-family: 'Inter', sans-serif;
-    font-size: 34px;
+    font-size: 32px;
     font-weight: 700;
     color: var(--text-main);
     line-height: 1.1;
@@ -135,7 +140,186 @@ body {
     color: var(--accent-light);
 }
 
-/* микро-пульс при съедании кости (только transform — композитная анимация) */
+.snake_hint_list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.snake_hint_list li {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.snake_hint_list b {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+
+/* ---------- таблица лидеров ---------- */
+
+.snake_leaders {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.snake_leaders_list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.snake_leaders_list li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    color: var(--text-muted);
+}
+
+.snake_leaders_list li.me {
+    background: var(--card-inner);
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.snake_leaders_list .pos {
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+    min-width: 18px;
+}
+
+.snake_leaders_list .name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.snake_leaders_list .pts {
+    color: var(--accent-light);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.snake_leaders_empty {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.snake_login_hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.snake_login_hint a {
+    color: var(--accent-light);
+    text-decoration: underline;
+}
+
+
+/* ---------- шторка лидеров на мобильных ---------- */
+
+.snake_drawer_toggle {
+    display: none;
+    align-self: flex-start;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.snake_drawer_toggle:hover {
+    background: var(--accent-hover);
+}
+
+.snake_drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: none;
+}
+
+.snake_drawer.open {
+    display: block;
+}
+
+.snake_drawer_backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay);
+}
+
+.snake_drawer_panel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(320px, 85vw);
+    background: var(--card-bg);
+    padding: 20px 16px;
+    box-sizing: border-box;
+    box-shadow: 12px 0 40px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overscroll-behavior: contain;
+}
+
+.snake_drawer_title {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.snake_drawer_close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--card-inner);
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+}
+
+.snake_drawer_close:hover {
+    color: var(--text-main);
+}
+
+
+/* ---------- пульс счёта ---------- */
+
 @keyframes snakePulse {
     0%   { transform: scale(1); }
     40%  { transform: scale(1.22); }
@@ -162,39 +346,30 @@ body {
     }
 }
 
-.snake_hint_list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.snake_hint_list li {
-    font-family: 'Inter', sans-serif;
-    color: var(--text-muted);
-    font-size: 13px;
-}
-
-.snake_hint_list b {
-    color: var(--text-main);
-    font-weight: 600;
-}
-
 
 /* ============================================================
-   МОБИЛЬНАЯ РАСКЛАДКА
+   МОБИЛЬНАЯ РАСКЛАДКА: поле + панель счёта, лидеры в шторке
    ============================================================ */
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
     .snake_layout {
         grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+    }
+
+    /* лидеры из потока -> в шторку */
+    .snake_leaders {
+        display: none;
+    }
+
+    .snake_drawer_toggle {
+        display: inline-flex;
     }
 
     .snake_side {
         flex-direction: row;
         flex-wrap: wrap;
+        overflow-y: visible;
     }
 
     .snake_card {
@@ -202,9 +377,20 @@ body {
     }
 }
 
-/* отступ под фиксированную мобильную шапку */
 @media (max-width: 768px) {
+    .snake_page {
+        height: auto;
+        min-height: calc(100vh - 56px);
+        overflow: visible;
+    }
+
     .snake_container {
-        padding: 76px 15px 30px 15px;
+        padding: 76px 15px 20px;
+    }
+
+    /* на мобилке поле квадратом по ширине, без вертикального скролла по возможности */
+    #snake-canvas {
+        width: 100%;
+        height: auto;
     }
 }

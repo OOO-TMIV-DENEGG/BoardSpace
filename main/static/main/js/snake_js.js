@@ -489,6 +489,42 @@
         }
     }, { passive: true });
 
+    // ---------- вписывание канваса в доступное место (страница без скролла) ----------
+
+    var boardWrap = canvas.parentElement;
+
+    function fitCanvas() {
+        if (!boardWrap) return;
+        var rect = boardWrap.getBoundingClientRect();
+        var size = Math.max(200, Math.floor(Math.min(rect.width - 24, rect.height - 24)));
+        canvas.style.width = size + 'px';
+        canvas.style.height = size + 'px';
+    }
+
+    if (window.ResizeObserver && boardWrap) {
+        new ResizeObserver(fitCanvas).observe(boardWrap);
+    }
+    window.addEventListener('resize', fitCanvas);
+    fitCanvas();
+
+    // ---------- шторка лидеров (мобильные) ----------
+
+    var drawer = document.getElementById('snake-drawer');
+    var drawerOpen = document.getElementById('snake-drawer-open');
+    var drawerClose = document.getElementById('snake-drawer-close');
+    var drawerBackdrop = document.getElementById('snake-drawer-backdrop');
+
+    function setDrawer(open) {
+        if (!drawer) return;
+        drawer.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (drawerOpen) drawerOpen.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    if (drawerOpen) drawerOpen.addEventListener('click', function () { setDrawer(true); });
+    if (drawerClose) drawerClose.addEventListener('click', function () { setDrawer(false); });
+    if (drawerBackdrop) drawerBackdrop.addEventListener('click', function () { setDrawer(false); });
+
     // ---------- отправка результата (шаг 5) ----------
 
     function submitScore() {
