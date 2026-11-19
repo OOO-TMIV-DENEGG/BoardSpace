@@ -1,11 +1,11 @@
-from datetime import timedelta
+﻿from datetime import timedelta
 
 from django.contrib.auth.models import User
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from .models import Game, Event, Registration, Rule
+from .models import Game, Event, Registration, Rule, SnakeScore
 
 
 def make_user(username='player', phone='+375 (29) 000-11-22'):
@@ -125,6 +125,9 @@ class AuthTests(TestCase):
 
 
 class SnakePageTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(username='gamer', password='secret123')
+
     def test_snake_page_renders(self):
         resp = self.client.get(reverse('snake'))
         self.assertEqual(resp.status_code, 200)
@@ -134,12 +137,47 @@ class SnakePageTests(TestCase):
     def test_snake_in_navigation(self):
         resp = self.client.get(reverse('index'))
         self.assertContains(resp, 'href="/snake/"')
-        self.assertContains(resp, 'Играть в змейку')
+        self.assertContains(resp, 'Мини-игры')
 
-    def test_snake_static_served(self):
+    def test_snake_static_exists(self):
         from django.contrib.staticfiles import finders
         self.assertIsNotNone(finders.find('main/js/snake_js.js'))
         self.assertIsNotNone(finders.find('main/css/style_snake.css'))
+
+    def test_score_requires_login(self):
+        resp = self.client.post(reverse('snake_score'), {'score': 5})
+        self.assertEqual(resp.status_code, 302)
+        self.assertEqual(SnakeScore.objects.count(), 0)
+
+    def test_score_saved_and_ranked(self):
+        self.client.login(username='gamer', password='secret123')
+        resp = self.client.post(reverse('snake_score'), {'score': 15})
+        data = resp.json()
+        self.assertTrue(data['ok'])
+        self.assertEqual(data['position'], 1)
+        self.assertEqual(SnakeScore.objects.filter(user=self.user).count(), 1)
+
+        # второй игрок выше — топ пересортировался
+        other = User.objects.create_user(username='champ', password='secret123')
+        c2 = Client()
+        c2.login(username='champ', password='secret123')
+        data2 = c2.post(reverse('snake_score'), {'score': 40}).json()
+        self.assertEqual(data2['position'], 1)
+        self.assertEqual(len(data2['leaders']), 2)
+        self.assertEqual(data2['leaders'][0]['best'], 40)
+
+    def test_score_validation(self):
+        self.client.login(username='gamer', password='secret123')
+        for bad in ('abc', '-1', ''):
+            resp = self.client.post(reverse('snake_score'), {'score': bad})
+            self.assertEqual(resp.status_code, 400)
+        self.assertEqual(SnakeScore.objects.count(), 0)
+
+    def test_leaders_page_shows_top(self):
+        SnakeScore.objects.create(user=self.user, score=30)
+        resp = self.client.get(reverse('snake'))
+        self.assertContains(resp, 'gamer')
+        self.assertContains(resp, '30')
 
 
 class BookingTests(TestCase):
