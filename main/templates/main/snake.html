@@ -23,7 +23,7 @@
                 <!-- Лидеры (слева) -->
                 <aside class="snake_side snake_leaders" aria-label="Таблица лидеров">
                     <div class="snake_card snake_leaders">
-                        <span class="snake_card_label">Лидеры клуба</span>
+                        <span class="snake_card_label">Лидеры клуба <span class="snake_legend">(длина · очки)</span></span>
                         <ol class="snake_leaders_list" id="snake-leaders-list">
                             {% if not leaders %}
                             <li class="snake_leaders_empty">Пока никто не играл.<br>Стань первым!</li>
@@ -32,7 +32,8 @@
                             <li {% if leader.user_id == user.id %}class="me"{% endif %}>
                                 <span class="pos">{{ forloop.counter }}</span>
                                 <span class="name">{{ leader.name }}</span>
-                                <span class="pts">{{ leader.best }}</span>
+                                <span class="len" title="длина">{{ leader.length }}</span>
+                                <span class="pts" title="очки">{{ leader.points }}</span>
                             </li>
                             {% endfor %}
                         </ol>
@@ -52,13 +53,15 @@
                 <!-- Счёт (справа) -->
                 <aside class="snake_side">
                     <div class="snake_card">
-                        <span class="snake_card_label">Счёт</span>
-                        <span class="snake_score" id="snake-score" aria-live="polite">0</span>
+                        <span class="snake_card_label">Длина</span>
+                        <span class="snake_score" id="snake-length" aria-live="polite">3</span>
+                        <span class="snake_best_inline">рекорд: <b id="snake-best-length">3</b></span>
                     </div>
 
                     <div class="snake_card">
-                        <span class="snake_card_label">Рекорд</span>
-                        <span class="snake_score snake_score_best" id="snake-best">0</span>
+                        <span class="snake_card_label">Очки</span>
+                        <span class="snake_score snake_score_best" id="snake-points" aria-live="polite">0</span>
+                        <span class="snake_best_inline">рекорд: <b id="snake-best-points">0</b></span>
                     </div>
 
                     <div class="snake_card">
@@ -79,13 +82,14 @@
                 <div class="snake_drawer_backdrop" id="snake-drawer-backdrop"></div>
                 <div class="snake_drawer_panel">
                     <button type="button" class="snake_drawer_close" id="snake-drawer-close" aria-label="Закрыть таблицу лидеров">×</button>
-                    <p class="snake_drawer_title">Лидеры клуба</p>
+                    <p class="snake_drawer_title">Лидеры клуба <span class="snake_legend">(длина · очки)</span></p>
                     <ol class="snake_leaders_list" id="snake-leaders-list-mobile">
                         {% for leader in leaders %}
                         <li {% if leader.user_id == user.id %}class="me"{% endif %}>
                             <span class="pos">{{ forloop.counter }}</span>
                             <span class="name">{{ leader.name }}</span>
-                            <span class="pts">{{ leader.best }}</span>
+                            <span class="len" title="длина">{{ leader.length }}</span>
+                            <span class="pts" title="очки">{{ leader.points }}</span>
                         </li>
                         {% endfor %}
                     </ol>

@@ -151,30 +151,50 @@ class SnakePageTests(TestCase):
 
     def test_score_saved_and_ranked(self):
         self.client.login(username='gamer', password='secret123')
-        resp = self.client.post(reverse('snake_score'), {'score': 15})
+        resp = self.client.post(reverse('snake_score'), {'length': 10, 'points': 22})
         data = resp.json()
         self.assertTrue(data['ok'])
         self.assertEqual(data['position'], 1)
         self.assertEqual(SnakeScore.objects.filter(user=self.user).count(), 1)
 
-        # второй игрок выше — топ пересортировался
-        other = User.objects.create_user(username='champ', password='secret123')
+        # второй игрок с большей длиной — выше в топе
+        User.objects.create_user(username='champ', password='secret123')
         c2 = Client()
         c2.login(username='champ', password='secret123')
-        data2 = c2.post(reverse('snake_score'), {'score': 40}).json()
+        data2 = c2.post(reverse('snake_score'), {'length': 14, 'points': 5}).json()
         self.assertEqual(data2['position'], 1)
         self.assertEqual(len(data2['leaders']), 2)
-        self.assertEqual(data2['leaders'][0]['best'], 40)
+        self.assertEqual(data2['leaders'][0]['length'], 14)
+
+    def test_rank_tiebreak_by_points(self):
+        # при равной длине выше тот, у кого больше очков
+        u1 = User.objects.create_user(username='a1', password='secret123')
+        u2 = User.objects.create_user(username='b2', password='secret123')
+        SnakeScore.objects.create(user=u1, length=10, points=30)
+        SnakeScore.objects.create(user=u2, length=10, points=45)
+        top = SnakeScore.leaders()
+        self.assertEqual(top[0]['name'], 'b2')
+        self.assertEqual(top[1]['name'], 'a1')
+
+    def test_best_party_per_user(self):
+        # у игрока учитывается лучшая партия: длина, затем очки
+        SnakeScore.objects.create(user=self.user, length=8, points=50)
+        SnakeScore.objects.create(user=self.user, length=12, points=10)
+        SnakeScore.objects.create(user=self.user, length=8, points=60)
+        top = SnakeScore.leaders()
+        self.assertEqual(len(top), 1)
+        self.assertEqual(top[0]['length'], 12)
 
     def test_score_validation(self):
         self.client.login(username='gamer', password='secret123')
-        for bad in ('abc', '-1', ''):
-            resp = self.client.post(reverse('snake_score'), {'score': bad})
+        for bad in ({'length': 'abc', 'points': 1}, {'length': -1, 'points': 1},
+                    {'length': 5, 'points': 'x'}, {}):
+            resp = self.client.post(reverse('snake_score'), bad)
             self.assertEqual(resp.status_code, 400)
         self.assertEqual(SnakeScore.objects.count(), 0)
 
     def test_leaders_page_shows_top(self):
-        SnakeScore.objects.create(user=self.user, score=30)
+        SnakeScore.objects.create(user=self.user, length=7, points=30)
         resp = self.client.get(reverse('snake'))
         self.assertContains(resp, 'gamer')
         self.assertContains(resp, '30')

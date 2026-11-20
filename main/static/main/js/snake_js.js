@@ -10,15 +10,18 @@
     var canvas = document.getElementById('snake-canvas');
     if (!canvas) return;
 
-    var scoreEl = document.getElementById('snake-score');
-    var bestEl = document.getElementById('snake-best');
+    var lengthEl = document.getElementById('snake-length');
+    var pointsEl = document.getElementById('snake-points');
+    var bestLenEl = document.getElementById('snake-best-length');
+    var bestPtsEl = document.getElementById('snake-best-points');
     var statusEl = document.getElementById('snake-status');
 
     function announce(text) {
         if (statusEl) statusEl.textContent = text;
     }
 
-    var BEST_KEY = 'snake_best';
+    var BEST_LEN_KEY = 'snake_best_length';
+    var BEST_PTS_KEY = 'snake_best_points';
 
     // Поле 20x20 клеток, логический размер 600x600
     var GRID = 20;
@@ -48,8 +51,10 @@
     var dir = { x: 1, y: 0 };
     var dirQueue = [];       // буфер направлений (до 3 ходов)
     var die = null;          // { x, y, value, born }
-    var score = 0;
-    var best = 0;
+    var points = 0;          // очки: сумма граней собранных костей
+    var length = 3;          // длина змейки (сегменты)
+    var bestLength = 3;
+    var bestPoints = 0;
     var tickMs = SPEED_START;
     var lastTick = 0;
     var rafId = null;
@@ -74,22 +79,33 @@
     }
 
     function loadBest() {
-        var stored = 0;
-        try { stored = parseInt(localStorage.getItem(BEST_KEY) || '0', 10); } catch (err) { stored = 0; }
-        best = isNaN(stored) ? 0 : stored;
-        bestEl.textContent = String(best);
+        var bl = 3, bp = 0;
+        try {
+            bl = parseInt(localStorage.getItem(BEST_LEN_KEY) || '3', 10);
+            bp = parseInt(localStorage.getItem(BEST_PTS_KEY) || '0', 10);
+        } catch (err) { bl = 3; bp = 0; }
+        bestLength = isNaN(bl) ? 3 : bl;
+        bestPoints = isNaN(bp) ? 0 : bp;
+        bestLenEl.textContent = String(bestLength);
+        bestPtsEl.textContent = String(bestPoints);
     }
 
     function saveBest() {
-        if (score > best) {
-            best = score;
-            try { localStorage.setItem(BEST_KEY, String(best)); } catch (err) { /* приватный режим */ }
-            bestEl.textContent = String(best);
+        if (length > bestLength) {
+            bestLength = length;
+            try { localStorage.setItem(BEST_LEN_KEY, String(bestLength)); } catch (err) { /* приватный режим */ }
+            bestLenEl.textContent = String(bestLength);
+        }
+        if (points > bestPoints) {
+            bestPoints = points;
+            try { localStorage.setItem(BEST_PTS_KEY, String(bestPoints)); } catch (err) { /* приватный режим */ }
+            bestPtsEl.textContent = String(bestPoints);
         }
     }
 
     function updateScore() {
-        scoreEl.textContent = String(score);
+        lengthEl.textContent = String(length);
+        pointsEl.textContent = String(points);
     }
 
     // ---------- логика ----------
@@ -103,7 +119,8 @@
         dir = { x: 1, y: 0 };
         dirQueue = [];
         prevSnake = snake.map(function (s) { return { x: s.x, y: s.y }; });
-        score = 0;
+        points = 0;
+        length = snake.length;
         tickMs = SPEED_START;
         updateScore();
         placeDie();
@@ -169,11 +186,12 @@
         snake.unshift(head);
 
         if (willEat) {
-            score += 1;
+            points += die.value;   // очки = число на грани кубика
+            length = snake.length; // длина = сегменты (+1 за косточку)
             updateScore();
             pulseScore();
             spawnRing(head);
-            tickMs = Math.max(SPEED_MIN, SPEED_START - score * SPEED_STEP);
+            tickMs = Math.max(SPEED_MIN, SPEED_START - points * SPEED_STEP);
             placeDie();
         } else {
             snake.pop();
@@ -185,7 +203,7 @@
         deathAt = performance.now();
         saveBest();
         submitScore();
-        announce('Игра окончена. Счёт: ' + score + '. Пробел или клик — сыграть ещё.');
+        announce('Игра окончена. Длина: ' + length + ', очки: ' + points + '. Пробел или клик — сыграть ещё.');
     }
 
     function togglePause() {
@@ -434,7 +452,7 @@
         } else if (state === STATE_PAUSED) {
             drawOverlay(colors, 'Пауза', 'Нажми P, чтобы продолжить');
         } else if (state === STATE_OVER) {
-            drawOverlay(colors, 'Игра окончена', 'Счёт: ' + score + ' · Пробел или клик — заново');
+            drawOverlay(colors, 'Игра окончена', 'Длина: ' + length + ' · Очки: ' + points + ' · Пробел — заново');
         }
     }
 
@@ -569,7 +587,8 @@
                 li.innerHTML =
                     '<span class="pos">' + (i + 1) + '</span>' +
                     '<span class="name"></span>' +
-                    '<span class="pts">' + l.best + '</span>';
+                    '<span class="len" title="длина">' + l.length + '</span>' +
+                    '<span class="pts" title="очки">' + l.points + '</span>';
                 li.querySelector('.name').textContent = l.name;
                 ol.appendChild(li);
             });
@@ -585,13 +604,14 @@
     function submitScore() {
         // гости не попадают в серверный топ
         var authed = document.body.dataset.user === '1';
-        if (!authed || score <= 0) return;
+        if (!authed || length <= 3) return; // нет смысла отправлять стартовую змейку
 
         var csrfEl = document.querySelector('#snake-drawer [name=csrfmiddlewaretoken], form [name=csrfmiddlewaretoken]');
         var csrf = csrfEl ? csrfEl.value : '';
 
         var fd = new FormData();
-        fd.set('score', String(score));
+        fd.set('length', String(length));
+        fd.set('points', String(points));
         if (csrf) fd.set('csrfmiddlewaretoken', csrf);
 
         fetch('/snake/score/', {

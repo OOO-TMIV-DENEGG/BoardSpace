@@ -1,4 +1,4 @@
-from django.contrib import admin
+﻿from django.contrib import admin
 from django import forms
 from django.utils import timezone
 
@@ -105,7 +105,7 @@ class ProfileAdmin(admin.ModelAdmin):
 
 @admin.register(SnakeScore)
 class SnakeScoreAdmin(admin.ModelAdmin):
-    list_display = ('user', 'score', 'created_at')
+    list_display = ('user', 'length', 'points', 'created_at')
     list_filter = ('user',)
     date_hierarchy = 'created_at'
     search_fields = ('user__username', 'user__first_name')

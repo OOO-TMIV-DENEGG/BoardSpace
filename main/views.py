@@ -69,13 +69,14 @@ def snake(request):
 def snake_score(request):
     """Сохранение результата партии змейки (авторизованные)"""
     try:
-        score = int(request.POST.get('score', ''))
+        length = int(request.POST.get('length', ''))
+        points = int(request.POST.get('points', ''))
     except ValueError:
-        return JsonResponse({'ok': False, 'error': 'Некорректный счёт'}, status=400)
-    if score < 0 or score > 10000:
-        return JsonResponse({'ok': False, 'error': 'Некорректный счёт'}, status=400)
+        return JsonResponse({'ok': False, 'error': 'Некорректный результат'}, status=400)
+    if not (0 <= length <= 10000) or not (0 <= points <= 100000):
+        return JsonResponse({'ok': False, 'error': 'Некорректный результат'}, status=400)
 
-    SnakeScore.objects.create(user=request.user, score=score)
+    SnakeScore.objects.create(user=request.user, length=length, points=points)
     leaders = SnakeScore.leaders()
     me_pos = next((i + 1 for i, l in enumerate(leaders) if l['user_id'] == request.user.id), None)
     return JsonResponse({'ok': True, 'position': me_pos, 'leaders': leaders})

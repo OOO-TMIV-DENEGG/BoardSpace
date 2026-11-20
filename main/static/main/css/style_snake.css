@@ -394,3 +394,40 @@
         height: auto;
     }
 }
+
+/* ---------- два счёта в списке лидеров ---------- */
+
+.snake_leaders_list .len {
+    color: var(--text-main);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    min-width: 22px;
+    text-align: right;
+}
+
+.snake_leaders_list .pts {
+    color: var(--accent-light);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    min-width: 26px;
+    text-align: right;
+}
+
+.snake_legend {
+    color: var(--text-dim);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.snake_best_inline {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.snake_best_inline b {
+    color: var(--accent-light);
+    font-variant-numeric: tabular-nums;
+}

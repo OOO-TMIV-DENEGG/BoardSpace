@@ -190,40 +190,41 @@ class SnakeScore(models.Model):
         on_delete=models.CASCADE,
         related_name='snake_scores'
     )
-    score = models.IntegerField()                             # очки за партию
+    length = models.IntegerField()                           # длина змейки в конце партии
+    points = models.IntegerField(default=0)                  # очки (сумма граней собранных костей)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = 'snake_scores'
         verbose_name = 'Результат змейки'
         verbose_name_plural = 'Результаты змейки'
-        ordering = ['-score', 'created_at']
+        ordering = ['-length', '-points', 'created_at']
 
     def __str__(self):
-        return f"{self.user.username}: {self.score}"
+        return f"{self.user.username}: {self.length} / {self.points}"
 
     @classmethod
     def leaders(cls, limit=10):
-        """Топ игроков: лучший результат каждого, отсортирован по убыванию"""
-        bests = (
-            cls.objects
-            .values('user_id')
-            .annotate(best=models.Max('score'))
-            .order_by('-best')[:limit]
-        )
-        user_ids = [b['user_id'] for b in bests]
-        users = {u.id: u for u in User.objects.filter(id__in=user_ids)}
-        result = []
-        for b in bests:
-            u = users.get(b['user_id'])
-            if not u:
-                continue
-            result.append({
-                'user_id': b['user_id'],
-                'name': u.get_full_name() or u.username,
-                'best': b['best'],
-            })
-        return result
+        """Топ игроков: лучшая партия каждого (длина, затем очки), по убыванию"""
+        best_by_user = {}
+        for s in cls.objects.select_related('user'):
+            cur = best_by_user.get(s.user_id)
+            if cur is None or (s.length, s.points) > (cur.length, cur.points):
+                best_by_user[s.user_id] = s
+        ranked = sorted(
+            best_by_user.values(),
+            key=lambda s: (s.length, s.points),
+            reverse=True,
+        )[:limit]
+        return [
+            {
+                'user_id': s.user_id,
+                'name': s.user.get_full_name() or s.user.username,
+                'length': s.length,
+                'points': s.points,
+            }
+            for s in ranked
+        ]
 
 
 # Автоматическое создание профиля при регистрации пользователя
