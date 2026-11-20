@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    SNAKE_JS.JS
    Змейка на игровом столе: кости-еда, сукно, счёт, рекорд.
    Управление: стрелки / WASD, рестарт — Пробел или клик.
@@ -44,6 +44,7 @@
 
     var state = STATE_READY;
     var snake = [];
+    var prevSnake = [];      // позиции сегментов до текущего тика (для плавности)
     var dir = { x: 1, y: 0 };
     var dirQueue = [];       // буфер направлений (до 3 ходов)
     var die = null;          // { x, y, value, born }
@@ -101,6 +102,7 @@
         ];
         dir = { x: 1, y: 0 };
         dirQueue = [];
+        prevSnake = snake.map(function (s) { return { x: s.x, y: s.y }; });
         score = 0;
         tickMs = SPEED_START;
         updateScore();
@@ -137,6 +139,8 @@
     }
 
     function step() {
+        prevSnake = snake.map(function (s) { return { x: s.x, y: s.y }; });
+
         // берём из буфера первый валидный поворот
         while (dirQueue.length) {
             var nd = dirQueue.shift();
@@ -241,11 +245,11 @@
 
     function drawDie(c, colors, now) {
         var scale = dieScale(now);
-        var size = CELL * 0.72 * scale;
+        var size = Math.max(2, CELL * 0.72 * scale);
         var pad = (CELL - size) / 2;
         var x = c.x * CELL + pad;
         var y = c.y * CELL + pad;
-        var r = size * 0.24;
+        var r = Math.min(size / 2, size * 0.24);
 
         ctx.fillStyle = colors.dieFace;
         roundRect(x, y, size, size, r);
@@ -269,13 +273,24 @@
         });
     }
 
-    // интерполированная позиция сегмента: прошлый тик -> текущий
+    // интерполированная позиция сегмента: позиция до тика -> текущая.
+    // Каждый сегмент честно движется из своей прошлой клетки — хвост не «телепортируется».
     function segmentPos(i, t) {
         var cur = snake[i];
-        var prev = snake[i + 1] || cur; // хвост тянется от предыдущего сегмента
+        var prev = prevSnake[i] || cur;
         return {
             x: prev.x + (cur.x - prev.x) * t,
             y: prev.y + (cur.y - prev.y) * t,
+        };
+    }
+
+    // скругление угла ленты: квадратичная кривая через угол клетки
+    function bendPoint(a, corner, b, radiusCells) {
+        // возвращает пару точек (до угла, после угла) для quadraticCurveTo
+        var cut = Math.max(0, Math.min(0.5, radiusCells));
+        return {
+            p1: { x: corner.x + (a.x - corner.x) * cut, y: corner.y + (a.y - corner.y) * cut },
+            p2: { x: corner.x + (b.x - corner.x) * cut, y: corner.y + (b.y - corner.y) * cut },
         };
     }
 
@@ -287,13 +302,23 @@
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
 
-        ctx.beginPath();
+        var pts = [];
         for (var i = 0; i < snake.length; i++) {
             var p = segmentPos(i, t);
-            var cx = p.x * CELL + CELL / 2;
-            var cy = p.y * CELL + CELL / 2;
-            if (i === 0) ctx.moveTo(cx, cy);
-            else ctx.lineTo(cx, cy);
+            pts.push({ x: p.x * CELL + CELL / 2, y: p.y * CELL + CELL / 2 });
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (var k = 1; k < pts.length - 1; k++) {
+            // скругляем угол: линия до точки среза, дуга через угол, линия после
+            var bend = bendPoint(pts[k - 1], pts[k], pts[k + 1], 0.35);
+            ctx.lineTo(bend.p1.x, bend.p1.y);
+            ctx.quadraticCurveTo(pts[k].x, pts[k].y, bend.p2.x, bend.p2.y);
+        }
+        if (pts.length > 1) {
+            var last = pts[pts.length - 1];
+            ctx.lineTo(last.x, last.y);
         }
         ctx.strokeStyle = colors.snake;
         ctx.lineWidth = w;
