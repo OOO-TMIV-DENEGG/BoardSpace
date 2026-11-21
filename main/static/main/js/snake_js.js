@@ -33,8 +33,8 @@
     var SPEED_MIN = 70;
 
     // спринт: удерживаешь текущее направление — змейка постепенно ускоряется
-    var HOLD_DELAY = 400;       // мс удержания до начала ускорения (чтобы не срабатывало случайно)
-    var HOLD_RAMP = 6;          // чем делится hold сверх задержки (больше — плавнее разгон)
+    var HOLD_DELAY = 250;       // мс удержания до начала ускорения (раньше — отзывчивее)
+    var HOLD_RAMP = 3;          // чем делится hold сверх задержки (меньше — быстрее разгон)
     var HOLD_MAX_BOOST = 50;    // максимальное ускорение, мс от базового тика
     var keysHeld = {};          // code -> { x, y }
     var holdMs = 0;             // сколько мс уже удерживается текущее направление
@@ -58,7 +58,7 @@
     var prevSnake = [];      // позиции сегментов до текущего тика (для плавности)
     var dir = { x: 1, y: 0 };
     var dirQueue = [];       // буфер направлений (до 3 ходов)
-    var die = null;          // { x, y, value, born }
+    var dice = [];           // кубики на поле: { x, y, value, born }
     var points = 0;          // очки: сумма граней собранных костей
     var length = 3;          // длина змейки (сегменты)
     var bestLength = 3;
@@ -127,6 +127,7 @@
         dir = { x: 1, y: 0 };
         dirQueue = [];
         prevSnake = snake.map(function (s) { return { x: s.x, y: s.y }; });
+        dice = [];
         points = 0;
         length = snake.length;
         tickMs = SPEED_START;
@@ -138,19 +139,28 @@
         announce('Новая партия. Нажми стрелку, чтобы начать.');
     }
 
-    function placeDie() {
+    var DICE_ON_FIELD = 10; // кубиков одновременно на поле
+
+    function spawnDice() {
         var free = [];
         var taken = {};
         snake.forEach(function (s) { taken[s.x + ':' + s.y] = true; });
+        dice.forEach(function (d) { taken[d.x + ':' + d.y] = true; });
         for (var x = 0; x < GRID; x++) {
             for (var y = 0; y < GRID; y++) {
                 if (!taken[x + ':' + y]) free.push({ x: x, y: y });
             }
         }
-        if (!free.length) { die = null; return; } // поле заполнено — победа
-        var cell = free[Math.floor(Math.random() * free.length)];
-        die = { x: cell.x, y: cell.y, value: 1 + Math.floor(Math.random() * 6), born: performance.now() };
+        // добираем кубики до нужного количества (сколько осталось свободных клеток)
+        while (dice.length < DICE_ON_FIELD && free.length) {
+            var idx = Math.floor(Math.random() * free.length);
+            var cell = free.splice(idx, 1)[0];
+            dice.push({ x: cell.x, y: cell.y, value: 1 + Math.floor(Math.random() * 6), born: performance.now() });
+        }
     }
+
+    // одна кость: ближняя к голове (для совместимости с прежней логикой рендера)
+    function placeDie() { spawnDice(); }
 
     function setDirection(dx, dy) {
         if (state === STATE_READY) state = STATE_RUNNING;
@@ -185,7 +195,11 @@
         }
 
         // свой хвост (хвост уйдёт, если кость не съедена)
-        var willEat = die && head.x === die.x && head.y === die.y;
+        var eatenIdx = -1;
+        for (var di = 0; di < dice.length; di++) {
+            if (dice[di].x === head.x && dice[di].y === head.y) { eatenIdx = di; break; }
+        }
+        var willEat = eatenIdx >= 0;
         var bodyLimit = willEat ? snake.length : snake.length - 1;
         for (var i = 0; i < bodyLimit; i++) {
             if (snake[i].x === head.x && snake[i].y === head.y) {
@@ -196,13 +210,14 @@
         snake.unshift(head);
 
         if (willEat) {
-            points += die.value;   // очки = число на грани кубика
-            length = snake.length; // длина = сегменты (+1 за косточку)
+            points += dice[eatenIdx].value; // очки = число на грани кубика
+            length = snake.length;          // длина = сегменты (+1 за косточку)
+            dice.splice(eatenIdx, 1);
             updateScore();
             pulseScore();
             spawnRing(head);
             tickMs = Math.max(SPEED_MIN, SPEED_START - points * SPEED_STEP);
-            placeDie();
+            spawnDice(); // добираем до 10 кубиков
         } else {
             snake.pop();
         }
@@ -266,15 +281,15 @@
     };
 
     // pop-анимация появления кости (scale 0.4 -> 1 за 200 мс)
-    function dieScale(now) {
-        if (!die.born || reducedMotion) return 1;
-        var t = Math.min(1, (now - die.born) / 200);
+    function dieScale(d, now) {
+        if (!d.born || reducedMotion) return 1;
+        var t = Math.min(1, (now - d.born) / 200);
         var eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
         return 0.4 + 0.6 * eased;
     }
 
     function drawDie(c, colors, now) {
-        var scale = dieScale(now);
+        var scale = dieScale(c, now);
         var size = Math.max(2, CELL * 0.72 * scale);
         var pad = (CELL - size) / 2;
         var x = c.x * CELL + pad;
@@ -455,7 +470,7 @@
         }
 
         drawRings(colors, now);
-        if (die) drawDie(die, colors, now);
+        dice.forEach(function (d) { drawDie(d, colors, now); });
         drawSnake(colors, t);
         drawDeathFlash(colors, now);
 
