@@ -146,13 +146,51 @@
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
 }
 
 .snake_hint_list li {
     font-family: 'Inter', sans-serif;
     color: var(--text-muted);
-    font-size: 13px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.snake_keys {
+    display: inline-flex;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.snake_keys kbd {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-main);
+    background: var(--card-inner);
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 2px 6px;
+    min-width: 20px;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.snake_keys .snake_hold {
+    font-size: 9px;
+    color: var(--accent-light);
+    border-style: dashed;
+    font-weight: 500;
+    align-self: center;
+}
+
+.snake_hint {
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .snake_hint_list b {
