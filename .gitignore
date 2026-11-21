@@ -1,4 +1,4 @@
-# Node.js
+﻿# Node.js
 node_modules/
 npm-debug.log*
 yarn-debug.log*
@@ -88,3 +88,6 @@ Icon
 
 # DB
 .sqlite3
+
+# Serena (AI navigation memories)
+.serena/
