@@ -1,6 +1,7 @@
 ﻿/* ============================================================
    SNAKE_JS.JS
    Змейка на игровом столе: кости-еда, сукно, счёт, рекорд.
+   Поле замкнуто: края сквозные — выходишь справа, входишь слева.
    Управление: стрелки / WASD, рестарт — Пробел или клик.
    ============================================================ */
 
@@ -187,12 +188,11 @@
             }
         }
 
-        var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-
-        // стены
-        if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID) {
-            return gameOver();
-        }
+        // сквозные края: вышли за границу — появились с противоположной стороны
+        var head = {
+            x: (snake[0].x + dir.x + GRID) % GRID,
+            y: (snake[0].y + dir.y + GRID) % GRID,
+        };
 
         // свой хвост (хвост уйдёт, если кость не съедена)
         var eatenIdx = -1;
@@ -320,26 +320,34 @@
 
     // интерполированная позиция сегмента: позиция до тика -> текущая.
     // Каждый сегмент честно движется из своей прошлой клетки — хвост не «телепортируется».
+    // Края поля сквозные: дельту берём по кратчайшей дуге тора, чтобы сегмент
+    // уезжал за край, а не тянулся через всё поле.
     function segmentPos(i, t) {
         var cur = snake[i];
         var prev = prevSnake[i] || cur;
+        var dx = cur.x - prev.x;
+        var dy = cur.y - prev.y;
+        if (dx > GRID / 2) dx -= GRID; else if (dx < -GRID / 2) dx += GRID;
+        if (dy > GRID / 2) dy -= GRID; else if (dy < -GRID / 2) dy += GRID;
         return {
-            x: prev.x + (cur.x - prev.x) * t,
-            y: prev.y + (cur.y - prev.y) * t,
+            x: prev.x + dx * t,
+            y: prev.y + dy * t,
         };
     }
 
     // скругление угла ленты: квадратичная кривая через угол клетки
-    function bendPoint(a, corner, b, radiusCells) {
+    function bendPoint(ax, ay, corner, b, radiusCells) {
         // возвращает пару точек (до угла, после угла) для quadraticCurveTo
         var cut = Math.max(0, Math.min(0.5, radiusCells));
         return {
-            p1: { x: corner.x + (a.x - corner.x) * cut, y: corner.y + (a.y - corner.y) * cut },
+            p1: { x: corner.x + (ax - corner.x) * cut, y: corner.y + (ay - corner.y) * cut },
             p2: { x: corner.x + (b.x - corner.x) * cut, y: corner.y + (b.y - corner.y) * cut },
         };
     }
 
-    // непрерывный корпус змейки: лента через интерполированные центры сегментов
+    // непрерывный корпус змейки: лента через интерполированные центры сегментов.
+    // На сквозных краях сегмент уходит за одну сторону и входит с противоположной:
+    // ленту рвём на прогоны, а шов рисуем дважды — с обеих сторон поля.
     function drawSnake(colors, t) {
         var w = CELL * 0.72;
         var half = w / 2;
@@ -353,41 +361,80 @@
             pts.push({ x: p.x * CELL + CELL / 2, y: p.y * CELL + CELL / 2 });
         }
 
-        ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-        for (var k = 1; k < pts.length - 1; k++) {
-            // скругляем угол: линия до точки среза, дуга через угол, линия после
-            var bend = bendPoint(pts[k - 1], pts[k], pts[k + 1], 0.35);
-            ctx.lineTo(bend.p1.x, bend.p1.y);
-            ctx.quadraticCurveTo(pts[k].x, pts[k].y, bend.p2.x, bend.p2.y);
+        // разбиваем на прогоны: соседние точки дальше 1.5 клетки — шов замыкания поля
+        var runs = [[]];
+        for (var s = 0; s < pts.length; s++) {
+            var cur = pts[s];
+            var prevPt = runs[runs.length - 1][runs[runs.length - 1].length - 1];
+            if (prevPt && (Math.abs(cur.x - prevPt.x) > CELL * 1.5 || Math.abs(cur.y - prevPt.y) > CELL * 1.5)) {
+                runs.push([]);
+            }
+            runs[runs.length - 1].push(cur);
         }
-        if (pts.length > 1) {
-            var last = pts[pts.length - 1];
-            ctx.lineTo(last.x, last.y);
-        }
-        ctx.strokeStyle = colors.snake;
-        ctx.lineWidth = w;
-        ctx.stroke();
 
-        // голова
+        // одна дуга ленты; off = BASE рисует её копию на противоположной стороне шва
+        function strokeArc(run, off) {
+            ctx.beginPath();
+            ctx.moveTo(run[0].x + off, run[0].y);
+            for (var i = 1; i < run.length - 1; i++) {
+                // скругляем угол: линия до точки среза, дуга через угол, линия после
+                var bend = bendPoint(run[i - 1].x + off, run[i - 1].y, run[i], run[i + 1], 0.35);
+                ctx.lineTo(bend.p1.x, bend.p1.y);
+                ctx.quadraticCurveTo(run[i].x + off, run[i].y + off, bend.p2.x, bend.p2.y);
+            }
+            if (run.length > 1) {
+                ctx.lineTo(run[run.length - 1].x + off, run[run.length - 1].y);
+            }
+            ctx.strokeStyle = colors.snake;
+            ctx.lineWidth = w;
+            ctx.stroke();
+        }
+
+        runs.forEach(function (run) {
+            if (run.length < 2) {
+                if (runs.length > 1) {
+                    // одиночная точка на шве — круг с обеих сторон поля
+                    [0, BASE].forEach(function (off) {
+                        ctx.beginPath();
+                        ctx.arc(run[0].x + off, run[0].y, half, 0, Math.PI * 2);
+                        ctx.arc(run[0].x, run[0].y + off, half, 0, Math.PI * 2);
+                        ctx.fillStyle = colors.snake;
+                        ctx.fill();
+                    });
+                }
+                return;
+            }
+            if (runs.length > 1) {
+                [0, BASE].forEach(function (off) { strokeArc(run, off); });
+            } else {
+                strokeArc(run, 0);
+            }
+        });
+
+        // голова: у края рисуем с обеих сторон шва
         var h = segmentPos(0, t);
         var hx = h.x * CELL + CELL / 2;
         var hy = h.y * CELL + CELL / 2;
         ctx.fillStyle = colors.snakeHead;
-        ctx.beginPath();
-        ctx.arc(hx, hy, half, 0, Math.PI * 2);
-        ctx.fill();
+        var offs = (hx < half || hx > BASE - half || hy < half || hy > BASE - half)
+            ? [0, BASE] : [0];
+        offs.forEach(function (off) {
+            ctx.beginPath();
+            ctx.arc(hx + off, hy, half, 0, Math.PI * 2);
+            ctx.fill();
 
-        // глазки смотрят по направлению движения
-        ctx.fillStyle = colors.eyes;
-        var eyeR = CELL * 0.09;
-        var perpX = -dir.y, perpY = dir.x;
-        var eyeOff = half * 0.42;
-        var fwdOff = half * 0.3;
-        var e1 = { x: hx + perpX * eyeOff + dir.x * fwdOff, y: hy + perpY * eyeOff + dir.y * fwdOff };
-        var e2 = { x: hx - perpX * eyeOff + dir.x * fwdOff, y: hy - perpY * eyeOff + dir.y * fwdOff };
-        ctx.beginPath(); ctx.arc(e1.x, e1.y, eyeR, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(e2.x, e2.y, eyeR, 0, Math.PI * 2); ctx.fill();
+            // глазки смотрят по направлению движения
+            ctx.fillStyle = colors.eyes;
+            var eyeR = CELL * 0.09;
+            var perpX = -dir.y, perpY = dir.x;
+            var eyeOff = half * 0.42;
+            var fwdOff = half * 0.3;
+            var e1 = { x: hx + off + perpX * eyeOff + dir.x * fwdOff, y: hy + perpY * eyeOff + dir.y * fwdOff };
+            var e2 = { x: hx + off - perpX * eyeOff + dir.x * fwdOff, y: hy - perpY * eyeOff + dir.y * fwdOff };
+            ctx.beginPath(); ctx.arc(e1.x, e1.y, eyeR, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(e2.x, e2.y, eyeR, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = colors.snakeHead;
+        });
     }
 
     // расходящееся кольцо на месте съеденной кости
