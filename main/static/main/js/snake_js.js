@@ -33,14 +33,6 @@
     var SPEED_STEP = 3;     // ускорение за каждую кость
     var SPEED_MIN = 70;
 
-    // спринт: удерживаешь текущее направление — змейка постепенно ускоряется
-    var HOLD_DELAY = 250;       // мс удержания до начала ускорения (раньше — отзывчивее)
-    var HOLD_RAMP = 3;          // чем делится hold сверх задержки (меньше — быстрее разгон)
-    var HOLD_MAX_BOOST = 50;    // максимальное ускорение, мс от базового тика
-    var keysHeld = {};          // code -> { x, y }
-    var holdMs = 0;             // сколько мс уже удерживается текущее направление
-    var prevFrame = 0;
-
     var STATE_READY = 'ready';
     var STATE_RUNNING = 'running';
     var STATE_PAUSED = 'paused';
@@ -132,7 +124,6 @@
         points = 0;
         length = snake.length;
         tickMs = SPEED_START;
-        holdMs = 0;
         updateScore();
         placeDie();
         state = STATE_READY;
@@ -183,7 +174,6 @@
             var nd = dirQueue.shift();
             if (!(dir.x === -nd.x && dir.y === -nd.y)) {
                 dir = nd;
-                holdMs = 0; // спрут начинается заново после каждого поворота
                 break;
             }
         }
@@ -532,31 +522,10 @@
 
     // ---------- цикл ----------
 
-    function heldCurrentDir() {
-        for (var code in keysHeld) {
-            var v = keysHeld[code];
-            if (v.x === dir.x && v.y === dir.y) return true;
-        }
-        return false;
-    }
-
     function loop(now) {
         rafId = requestAnimationFrame(loop);
 
-        // спрут: удержание направления плавно ускоряет после паузы-задержки
-        var dt = prevFrame ? now - prevFrame : 0;
-        prevFrame = now;
-        if (state === STATE_RUNNING && heldCurrentDir()) {
-            holdMs = Math.min(holdMs + dt, HOLD_DELAY + HOLD_RAMP * HOLD_MAX_BOOST);
-        } else {
-            holdMs = Math.max(0, holdMs - dt * 2); // плавный спад
-        }
-        var boost = holdMs > HOLD_DELAY
-            ? Math.min(HOLD_MAX_BOOST, (holdMs - HOLD_DELAY) / HOLD_RAMP)
-            : 0;
-        var effectiveTick = Math.max(SPEED_MIN, tickMs - boost);
-
-        if (state === STATE_RUNNING && now - lastTick >= effectiveTick) {
+        if (state === STATE_RUNNING && now - lastTick >= tickMs) {
             lastTick = now;
             step();
         }
@@ -578,7 +547,6 @@
 
         if (KEY_DIRS[e.code]) {
             e.preventDefault(); // чтобы страница не прокручивалась
-            keysHeld[e.code] = KEY_DIRS[e.code];
             setDirection(KEY_DIRS[e.code].x, KEY_DIRS[e.code].y);
         } else if (e.code === 'KeyP') {
             if (state === STATE_RUNNING || state === STATE_PAUSED) {
@@ -591,14 +559,6 @@
                 resetGame();
             }
         }
-    });
-
-    document.addEventListener('keyup', function (e) {
-        delete keysHeld[e.code];
-    });
-
-    window.addEventListener('blur', function () {
-        keysHeld = {}; // при потере фокуса клавиши «отпускаем»
     });
 
     canvas.addEventListener('click', function () {
