@@ -69,6 +69,7 @@
         var light = document.body.classList.contains('light-theme');
         return {
             felt: getComputedStyle(canvas).backgroundColor,
+            vignette: light ? 'rgba(31, 34, 64, 0.05)' : 'rgba(0, 0, 0, 0.2)',
             grid: light ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.04)',
             snake: light ? '#6243ba' : '#a48fff',
             snakeHead: light ? '#4e3491' : '#7b51d3',
@@ -525,6 +526,13 @@
             ctx.lineTo(BASE, g * CELL);
             ctx.stroke();
         }
+
+        // виньетка: «лампа над игровым столом» — мягкое затемнение краёв
+        var vg = ctx.createRadialGradient(BASE / 2, BASE / 2, BASE * 0.34, BASE / 2, BASE / 2, BASE * 0.74);
+        vg.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        vg.addColorStop(1, colors.vignette);
+        ctx.fillStyle = vg;
+        ctx.fillRect(0, 0, BASE, BASE);
 
         drawRings(colors, now);
         dice.forEach(function (d) { drawDie(d, colors, now); });

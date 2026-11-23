@@ -91,3 +91,9 @@ Icon
 
 # Serena (AI navigation memories)
 .serena/
+
+# Playwright MCP session artifacts
+.playwright-mcp/
+
+# Local screenshots (root-level)
+/*.png

@@ -37,7 +37,7 @@
     font-family: 'Inter', sans-serif;
 }
 
-.snake_container .name {
+.snake_container h1.name {
     font-family: 'Inter', sans-serif;
     color: var(--text-main);
     font-size: 24px;
@@ -473,6 +473,11 @@
     min-width: 26px;
     text-align: right;
 }
+
+/* ранги топ-3: золото, серебро, бронза */
+.snake_leaders_list li:nth-child(1) .pos { color: #e0a83f; font-weight: 700; }
+.snake_leaders_list li:nth-child(2) .pos { color: #a9b2c3; font-weight: 700; }
+.snake_leaders_list li:nth-child(3) .pos { color: #c78a52; font-weight: 700; }
 
 .snake_legend {
     color: var(--text-dim);
