@@ -374,43 +374,47 @@
             runs[runs.length - 1].push(cur);
         }
 
-        // одна дуга ленты; off = BASE рисует её копию на противоположной стороне шва
-        function strokeArc(run, off) {
+        // одна дуга ленты по готовым (уже сдвинутым) точкам
+        function strokeArc(run) {
             ctx.beginPath();
-            ctx.moveTo(run[0].x + off, run[0].y);
+            ctx.moveTo(run[0].x, run[0].y);
             for (var i = 1; i < run.length - 1; i++) {
                 // скругляем угол: линия до точки среза, дуга через угол, линия после
-                var bend = bendPoint(run[i - 1].x + off, run[i - 1].y, run[i], run[i + 1], 0.35);
+                var bend = bendPoint(run[i - 1].x, run[i - 1].y, run[i], run[i + 1], 0.35);
                 ctx.lineTo(bend.p1.x, bend.p1.y);
-                ctx.quadraticCurveTo(run[i].x + off, run[i].y + off, bend.p2.x, bend.p2.y);
+                ctx.quadraticCurveTo(run[i].x, run[i].y, bend.p2.x, bend.p2.y);
             }
             if (run.length > 1) {
-                ctx.lineTo(run[run.length - 1].x + off, run[run.length - 1].y);
+                ctx.lineTo(run[run.length - 1].x, run[run.length - 1].y);
             }
             ctx.strokeStyle = colors.snake;
             ctx.lineWidth = w;
             ctx.stroke();
         }
 
+        function shifted(run, dx, dy) {
+            return run.map(function (p) { return { x: p.x + dx, y: p.y + dy }; });
+        }
+
         runs.forEach(function (run) {
             if (run.length < 2) {
                 if (runs.length > 1) {
                     // одиночная точка на шве — круг с обеих сторон поля
-                    [0, BASE].forEach(function (off) {
+                    ctx.fillStyle = colors.snake;
+                    [[BASE, 0], [0, BASE]].forEach(function (s) {
                         ctx.beginPath();
-                        ctx.arc(run[0].x + off, run[0].y, half, 0, Math.PI * 2);
-                        ctx.arc(run[0].x, run[0].y + off, half, 0, Math.PI * 2);
-                        ctx.fillStyle = colors.snake;
+                        ctx.arc(run[0].x + s[0], run[0].y + s[1], half, 0, Math.PI * 2);
                         ctx.fill();
                     });
                 }
                 return;
             }
             if (runs.length > 1) {
-                [0, BASE].forEach(function (off) { strokeArc(run, off); });
-            } else {
-                strokeArc(run, 0);
+                // копии прогона у шва (лишнее канвас обрежет), основная поверх
+                strokeArc(shifted(run, BASE, 0));
+                strokeArc(shifted(run, 0, BASE));
             }
+            strokeArc(run);
         });
 
         // голова: у края рисуем с обеих сторон шва
@@ -418,11 +422,15 @@
         var hx = h.x * CELL + CELL / 2;
         var hy = h.y * CELL + CELL / 2;
         ctx.fillStyle = colors.snakeHead;
-        var offs = (hx < half || hx > BASE - half || hy < half || hy > BASE - half)
-            ? [0, BASE] : [0];
-        offs.forEach(function (off) {
+        var copies = [[0, 0]];
+        if (hx < half) copies.push([BASE, 0]);
+        if (hx > BASE - half) copies.push([-BASE, 0]);
+        if (hy < half) copies.push([0, BASE]);
+        if (hy > BASE - half) copies.push([0, -BASE]);
+        copies.forEach(function (c) {
+            var cx = hx + c[0], cy = hy + c[1];
             ctx.beginPath();
-            ctx.arc(hx + off, hy, half, 0, Math.PI * 2);
+            ctx.arc(cx, cy, half, 0, Math.PI * 2);
             ctx.fill();
 
             // глазки смотрят по направлению движения
@@ -431,8 +439,8 @@
             var perpX = -dir.y, perpY = dir.x;
             var eyeOff = half * 0.42;
             var fwdOff = half * 0.3;
-            var e1 = { x: hx + off + perpX * eyeOff + dir.x * fwdOff, y: hy + perpY * eyeOff + dir.y * fwdOff };
-            var e2 = { x: hx + off - perpX * eyeOff + dir.x * fwdOff, y: hy - perpY * eyeOff + dir.y * fwdOff };
+            var e1 = { x: cx + perpX * eyeOff + dir.x * fwdOff, y: cy + perpY * eyeOff + dir.y * fwdOff };
+            var e2 = { x: cx - perpX * eyeOff + dir.x * fwdOff, y: cy - perpY * eyeOff + dir.y * fwdOff };
             ctx.beginPath(); ctx.arc(e1.x, e1.y, eyeR, 0, Math.PI * 2); ctx.fill();
             ctx.beginPath(); ctx.arc(e2.x, e2.y, eyeR, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = colors.snakeHead;
