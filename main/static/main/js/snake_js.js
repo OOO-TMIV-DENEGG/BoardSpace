@@ -15,6 +15,8 @@
     var pointsEl = document.getElementById('snake-points');
     var bestLenEl = document.getElementById('snake-best-length');
     var bestPtsEl = document.getElementById('snake-best-points');
+    var speedEl = document.getElementById('snake-speed');
+    var speedBarEl = document.getElementById('snake-speed-bar');
     var statusEl = document.getElementById('snake-status');
 
     function announce(text) {
@@ -29,9 +31,9 @@
     var BASE = 600;
     var CELL = BASE / GRID;
 
-    var SPEED_START = 120;  // мс на клетку
-    var SPEED_STEP = 3;     // ускорение за каждую кость
-    var SPEED_MIN = 70;
+    var SPEED_START = 120;  // мс на клетку на старте
+    var SPEED_STEP = 5;     // ускорение за каждый съеденный кубик
+    var SPEED_MIN = 70;     // потолок скорости (мс на клетку)
 
     var STATE_READY = 'ready';
     var STATE_RUNNING = 'running';
@@ -54,6 +56,7 @@
     var dice = [];           // кубики на поле: { x, y, value, born }
     var points = 0;          // очки: сумма граней собранных костей
     var length = 3;          // длина змейки (сегменты)
+    var eaten = 0;           // съедено кубиков (управляет скоростью)
     var bestLength = 3;
     var bestPoints = 0;
     var tickMs = SPEED_START;
@@ -107,6 +110,13 @@
     function updateScore() {
         lengthEl.textContent = String(length);
         pointsEl.textContent = String(points);
+        if (speedEl) speedEl.textContent = 'x' + (SPEED_START / tickMs).toFixed(1);
+        if (speedBarEl) {
+            var cells = speedBarEl.children;
+            for (var i = 0; i < cells.length; i++) {
+                cells[i].classList.toggle('on', i < eaten);
+            }
+        }
     }
 
     // ---------- логика ----------
@@ -122,6 +132,7 @@
         prevSnake = snake.map(function (s) { return { x: s.x, y: s.y }; });
         dice = [];
         points = 0;
+        eaten = 0;
         length = snake.length;
         tickMs = SPEED_START;
         updateScore();
@@ -202,11 +213,12 @@
         if (willEat) {
             points += dice[eatenIdx].value; // очки = число на грани кубика
             length = snake.length;          // длина = сегменты (+1 за косточку)
+            eaten += 1;                     // каждый кубик ускоряет
             dice.splice(eatenIdx, 1);
             updateScore();
             pulseScore();
             spawnRing(head);
-            tickMs = Math.max(SPEED_MIN, SPEED_START - points * SPEED_STEP);
+            tickMs = Math.max(SPEED_MIN, SPEED_START - eaten * SPEED_STEP);
             spawnDice(); // добираем до 10 кубиков
         } else {
             snake.pop();

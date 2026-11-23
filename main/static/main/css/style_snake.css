@@ -140,6 +140,37 @@
     color: var(--accent-light);
 }
 
+/* ---------- индикатор скорости ---------- */
+
+.snake_speed_value {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s ease;
+}
+
+.snake_speed_bar {
+    display: flex;
+    gap: 3px;
+    margin-top: 7px;
+}
+
+.snake_speed_seg {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--card-inner);
+    transition: background 0.25s ease;
+}
+
+.snake_speed_seg.on {
+    background: var(--accent-light);
+}
+
 .snake_hint_list {
     list-style: none;
     padding: 0;

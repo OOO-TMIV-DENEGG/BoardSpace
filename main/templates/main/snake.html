@@ -4,9 +4,9 @@
 {% block title %}BoardSpace - Мини-игры{% endblock %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}?v=3">
-    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}?v=3">
-    <link rel="stylesheet" href="{% static 'main/css/style_snake.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'main/css/style_snake.css' %}?v=4">
 {% endblock %}
 
 {% block content %}
@@ -65,6 +65,24 @@
                     </div>
 
                     <div class="snake_card">
+                        <span class="snake_card_label">Скорость</span>
+                        <span class="snake_speed_value" id="snake-speed">x1.0</span>
+                        <div class="snake_speed_bar" id="snake-speed-bar" aria-hidden="true">
+                            <span class="snake_speed_seg"></span>
+                            <span class="snake_speed_seg"></span>
+                            <span class="snake_speed_seg"></span>
+                            <span class="snake_speed_seg"></span>
+                            <span class="snake_speed_seg"></span>
+                            <span class="snake_speed_seg"></span>
+                            <span class="snake_speed_seg"></span>
+                            <span class="snake_speed_seg"></span>
+                            <span class="snake_speed_seg"></span>
+                            <span class="snake_speed_seg"></span>
+                        </div>
+                        <span class="snake_best_inline">+1 деление за косточку</span>
+                    </div>
+
+                    <div class="snake_card">
                         <span class="snake_card_label">Управление</span>
                         <ul class="snake_hint_list">
                             <li><span class="snake_keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><span class="snake_hint">движение</span></li>
@@ -104,5 +122,5 @@
 {% endblock %}
 
 {% block scripts %}
-    <script src="{% static 'main/js/snake_js.js' %}"></script>
+    <script src="{% static 'main/js/snake_js.js' %}?v=4"></script>
 {% endblock %}
