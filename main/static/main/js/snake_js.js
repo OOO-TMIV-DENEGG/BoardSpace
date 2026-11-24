@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    SNAKE_JS.JS
    Змейка на игровом столе: кости-еда, сукно, счёт, рекорд.
    Поле замкнуто: края сквозные — выходишь справа, входишь слева.
@@ -31,9 +31,9 @@
     var BASE = 600;
     var CELL = BASE / GRID;
 
-    var SPEED_START = 120;  // мс на клетку на старте
-    var SPEED_STEP = 5;     // ускорение за каждый съеденный кубик
-    var SPEED_MIN = 70;     // потолок скорости (мс на клетку)
+    var SPEED_START = 120;  // мс на клетку на старте (x1.0)
+    var SPEED_STEP = 2;     // ускорение за каждое очко (грань кубика)
+    var SPEED_MIN = 40;     // предел скорости: 120/40 = x3.0
 
     var STATE_READY = 'ready';
     var STATE_RUNNING = 'running';
@@ -54,9 +54,8 @@
     var dir = { x: 1, y: 0 };
     var dirQueue = [];       // буфер направлений (до 3 ходов)
     var dice = [];           // кубики на поле: { x, y, value, born }
-    var points = 0;          // очки: сумма граней собранных костей
+    var points = 0;          // очки: сумма граней собранных костей (управляет скоростью)
     var length = 3;          // длина змейки (сегменты)
-    var eaten = 0;           // съедено кубиков (управляет скоростью)
     var bestLength = 3;
     var bestPoints = 0;
     var tickMs = SPEED_START;
@@ -65,11 +64,22 @@
 
     // ---------- утилиты ----------
 
+    // цвета темы пересчитываем только при переключении темы (кэш),
+    // чтобы каждый кадр не звать getComputedStyle
+    var themeCache = null;
+    var themeCacheKey = null;
+
     function themeColors() {
         var light = document.body.classList.contains('light-theme');
-        return {
+        var key = light ? 'light' : 'dark';
+        if (themeCache && themeCacheKey === key) return themeCache;
+        themeCacheKey = key;
+        var vg = ctx.createRadialGradient(BASE / 2, BASE / 2, BASE * 0.34, BASE / 2, BASE / 2, BASE * 0.74);
+        vg.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        vg.addColorStop(1, light ? 'rgba(31, 34, 64, 0.05)' : 'rgba(0, 0, 0, 0.2)');
+        themeCache = {
             felt: getComputedStyle(canvas).backgroundColor,
-            vignette: light ? 'rgba(31, 34, 64, 0.05)' : 'rgba(0, 0, 0, 0.2)',
+            vignette: vg,
             grid: light ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.04)',
             snake: light ? '#6243ba' : '#a48fff',
             snakeHead: light ? '#4e3491' : '#7b51d3',
@@ -113,9 +123,11 @@
         pointsEl.textContent = String(points);
         if (speedEl) speedEl.textContent = 'x' + (SPEED_START / tickMs).toFixed(1);
         if (speedBarEl) {
+            var progress = (SPEED_START - tickMs) / (SPEED_START - SPEED_MIN);
+            var lit = Math.round(progress * speedBarEl.children.length);
             var cells = speedBarEl.children;
             for (var i = 0; i < cells.length; i++) {
-                cells[i].classList.toggle('on', i < eaten);
+                cells[i].classList.toggle('on', i < lit);
             }
         }
     }
@@ -133,7 +145,6 @@
         prevSnake = snake.map(function (s) { return { x: s.x, y: s.y }; });
         dice = [];
         points = 0;
-        eaten = 0;
         length = snake.length;
         tickMs = SPEED_START;
         updateScore();
@@ -214,12 +225,11 @@
         if (willEat) {
             points += dice[eatenIdx].value; // очки = число на грани кубика
             length = snake.length;          // длина = сегменты (+1 за косточку)
-            eaten += 1;                     // каждый кубик ускоряет
             dice.splice(eatenIdx, 1);
             updateScore();
             pulseScore();
             spawnRing(head);
-            tickMs = Math.max(SPEED_MIN, SPEED_START - eaten * SPEED_STEP);
+            tickMs = Math.max(SPEED_MIN, SPEED_START - points * SPEED_STEP);
             spawnDice(); // добираем до 10 кубиков
         } else {
             snake.pop();
@@ -381,7 +391,7 @@
             ctx.moveTo(run[0].x, run[0].y);
             for (var i = 1; i < run.length - 1; i++) {
                 // скругляем угол: линия до точки среза, дуга через угол, линия после
-                var bend = bendPoint(run[i - 1].x, run[i - 1].y, run[i], run[i + 1], 0.35);
+                var bend = bendPoint(run[i - 1].x, run[i - 1].y, run[i], run[i + 1], 0.45);
                 ctx.lineTo(bend.p1.x, bend.p1.y);
                 ctx.quadraticCurveTo(run[i].x, run[i].y, bend.p2.x, bend.p2.y);
             }
@@ -397,25 +407,44 @@
             return run.map(function (p) { return { x: p.x + dx, y: p.y + dy }; });
         }
 
+        // у какого края прогон — такие сдвиги-копии с противоположных сторон
+        function edgeShifts(run) {
+            var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            run.forEach(function (p) {
+                if (p.x < minX) minX = p.x;
+                if (p.x > maxX) maxX = p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.y > maxY) maxY = p.y;
+            });
+            var shifts = [];
+            if (maxX + half > BASE) shifts.push([-BASE, 0]);
+            if (minX - half < 0) shifts.push([BASE, 0]);
+            if (maxY + half > BASE) shifts.push([0, -BASE]);
+            if (minY - half < 0) shifts.push([0, BASE]);
+            return shifts;
+        }
+
         runs.forEach(function (run) {
-            if (run.length < 2) {
-                if (runs.length > 1) {
-                    // одиночная точка на шве — круг с обеих сторон поля
-                    ctx.fillStyle = colors.snake;
-                    [[BASE, 0], [0, BASE]].forEach(function (s) {
+            if (runs.length > 1) {
+                ctx.fillStyle = colors.snake;
+                edgeShifts(run).forEach(function (s) {
+                    if (run.length < 2) {
                         ctx.beginPath();
                         ctx.arc(run[0].x + s[0], run[0].y + s[1], half, 0, Math.PI * 2);
                         ctx.fill();
-                    });
-                }
-                return;
+                    } else {
+                        strokeArc(shifted(run, s[0], s[1]));
+                    }
+                });
             }
-            if (runs.length > 1) {
-                // копии прогона у шва (лишнее канвас обрежет), основная поверх
-                strokeArc(shifted(run, BASE, 0));
-                strokeArc(shifted(run, 0, BASE));
+            if (run.length < 2) {
+                ctx.fillStyle = colors.snake;
+                ctx.beginPath();
+                ctx.arc(run[0].x, run[0].y, half, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                strokeArc(run);
             }
-            strokeArc(run);
         });
 
         // голова: у края рисуем с обеих сторон шва
@@ -513,25 +542,20 @@
         ctx.fillStyle = colors.felt;
         ctx.fillRect(0, 0, BASE, BASE);
 
-        // сетка игрового поля
+        // сетка игрового поля (один путь — один штрих)
         ctx.strokeStyle = colors.grid;
         ctx.lineWidth = 1;
-        for (var g = 1; g < GRID; g++) {
-            ctx.beginPath();
-            ctx.moveTo(g * CELL, 0);
-            ctx.lineTo(g * CELL, BASE);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(0, g * CELL);
-            ctx.lineTo(BASE, g * CELL);
-            ctx.stroke();
+        ctx.beginPath();
+        for (var g = CELL; g < BASE; g += CELL) {
+            ctx.moveTo(g, 0);
+            ctx.lineTo(g, BASE);
+            ctx.moveTo(0, g);
+            ctx.lineTo(BASE, g);
         }
+        ctx.stroke();
 
         // виньетка: «лампа над игровым столом» — мягкое затемнение краёв
-        var vg = ctx.createRadialGradient(BASE / 2, BASE / 2, BASE * 0.34, BASE / 2, BASE / 2, BASE * 0.74);
-        vg.addColorStop(0, 'rgba(0, 0, 0, 0)');
-        vg.addColorStop(1, colors.vignette);
-        ctx.fillStyle = vg;
+        ctx.fillStyle = colors.vignette;
         ctx.fillRect(0, 0, BASE, BASE);
 
         drawRings(colors, now);
