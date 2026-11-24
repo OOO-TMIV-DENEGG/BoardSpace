@@ -32,7 +32,7 @@
     var CELL = BASE / GRID;
 
     var SPEED_START = 120;  // мс на клетку на старте (x1.0)
-    var SPEED_STEP = 2;     // ускорение за каждое очко (грань кубика)
+    var SPEED_STEP = 0.4;   // ускорение за каждое очко (грань кубика); x3.0 после 200 очков
     var SPEED_MIN = 40;     // предел скорости: 120/40 = x3.0
 
     var STATE_READY = 'ready';
@@ -359,8 +359,10 @@
     }
 
     // непрерывный корпус змейки: лента через интерполированные центры сегментов.
-    // На сквозных краях сегмент уходит за одну сторону и входит с противоположной:
-    // ленту рвём на прогоны, а шов рисуем дважды — с обеих сторон поля.
+    // Края поля сквозные, поэтому цепочку «разворачиваем» в непрерывные координаты:
+    // каждый следующий сегмент — ближайший сосед предыдущего (±BASE при переходе
+    // через шов). Лента рисуется целиком без разрывов, а её копии со сдвигом
+    // показывают части тела с обеих сторон шва.
     function drawSnake(colors, t) {
         var w = CELL * 0.72;
         var half = w / 2;
@@ -368,24 +370,43 @@
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
 
+        // развернуть цепочку: устраняем скачки через шов
         var pts = [];
         for (var i = 0; i < snake.length; i++) {
             var p = segmentPos(i, t);
-            pts.push({ x: p.x * CELL + CELL / 2, y: p.y * CELL + CELL / 2 });
-        }
-
-        // разбиваем на прогоны: соседние точки дальше 1.5 клетки — шов замыкания поля
-        var runs = [[]];
-        for (var s = 0; s < pts.length; s++) {
-            var cur = pts[s];
-            var prevPt = runs[runs.length - 1][runs[runs.length - 1].length - 1];
-            if (prevPt && (Math.abs(cur.x - prevPt.x) > CELL * 1.5 || Math.abs(cur.y - prevPt.y) > CELL * 1.5)) {
-                runs.push([]);
+            var px = p.x * CELL + CELL / 2;
+            var py = p.y * CELL + CELL / 2;
+            if (i > 0) {
+                // сосед по цепочке не может быть дальше клетки: выбираем ближайший вариант
+                var prev = pts[i - 1];
+                if (px - prev.x > BASE / 2) px -= BASE;
+                else if (px - prev.x < -BASE / 2) px += BASE;
+                if (py - prev.y > BASE / 2) py -= BASE;
+                else if (py - prev.y < -BASE / 2) py += BASE;
             }
-            runs[runs.length - 1].push(cur);
+            pts.push({ x: px, y: py });
         }
 
-        // одна дуга ленты по готовым (уже сдвинутым) точкам
+        // сдвиги-копии: если тело касается края — рисуем и с противоположной стороны шва
+        function shiftsFor(arr) {
+            var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            arr.forEach(function (p) {
+                if (p.x < minX) minX = p.x;
+                if (p.x > maxX) maxX = p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.y > maxY) maxY = p.y;
+            });
+            var shifts = [[0, 0]];
+            if (maxX + half > BASE) shifts.push([-BASE, 0]);
+            if (minX - half < 0) shifts.push([BASE, 0]);
+            if (maxY + half > BASE) shifts.push([0, -BASE]);
+            if (minY - half < 0) shifts.push([0, BASE]);
+            return shifts;
+        }
+
+        var shifts = shiftsFor(pts);
+
+        // одна дуга ленты по готовым точкам
         function strokeArc(run) {
             ctx.beginPath();
             ctx.moveTo(run[0].x, run[0].y);
@@ -407,58 +428,15 @@
             return run.map(function (p) { return { x: p.x + dx, y: p.y + dy }; });
         }
 
-        // у какого края прогон — такие сдвиги-копии с противоположных сторон
-        function edgeShifts(run) {
-            var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-            run.forEach(function (p) {
-                if (p.x < minX) minX = p.x;
-                if (p.x > maxX) maxX = p.x;
-                if (p.y < minY) minY = p.y;
-                if (p.y > maxY) maxY = p.y;
-            });
-            var shifts = [];
-            if (maxX + half > BASE) shifts.push([-BASE, 0]);
-            if (minX - half < 0) shifts.push([BASE, 0]);
-            if (maxY + half > BASE) shifts.push([0, -BASE]);
-            if (minY - half < 0) shifts.push([0, BASE]);
-            return shifts;
-        }
-
-        runs.forEach(function (run) {
-            if (runs.length > 1) {
-                ctx.fillStyle = colors.snake;
-                edgeShifts(run).forEach(function (s) {
-                    if (run.length < 2) {
-                        ctx.beginPath();
-                        ctx.arc(run[0].x + s[0], run[0].y + s[1], half, 0, Math.PI * 2);
-                        ctx.fill();
-                    } else {
-                        strokeArc(shifted(run, s[0], s[1]));
-                    }
-                });
-            }
-            if (run.length < 2) {
-                ctx.fillStyle = colors.snake;
-                ctx.beginPath();
-                ctx.arc(run[0].x, run[0].y, half, 0, Math.PI * 2);
-                ctx.fill();
-            } else {
-                strokeArc(run);
-            }
+        shifts.forEach(function (s) {
+            strokeArc(shifted(pts, s[0], s[1]));
         });
 
-        // голова: у края рисуем с обеих сторон шва
-        var h = segmentPos(0, t);
-        var hx = h.x * CELL + CELL / 2;
-        var hy = h.y * CELL + CELL / 2;
+        // голова: со всеми теми же сдвигами (у шва видна с обеих сторон)
+        var h = pts[0];
         ctx.fillStyle = colors.snakeHead;
-        var copies = [[0, 0]];
-        if (hx < half) copies.push([BASE, 0]);
-        if (hx > BASE - half) copies.push([-BASE, 0]);
-        if (hy < half) copies.push([0, BASE]);
-        if (hy > BASE - half) copies.push([0, -BASE]);
-        copies.forEach(function (c) {
-            var cx = hx + c[0], cy = hy + c[1];
+        shifts.forEach(function (s) {
+            var cx = h.x + s[0], cy = h.y + s[1];
             ctx.beginPath();
             ctx.arc(cx, cy, half, 0, Math.PI * 2);
             ctx.fill();
