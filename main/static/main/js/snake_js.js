@@ -331,14 +331,18 @@
         });
     }
 
-    // скругление угла ленты: квадратичная кривая через угол клетки
-    function bendPoint(ax, ay, corner, b, radiusCells) {
-        // возвращает пару точек (до угла, после угла) для quadraticCurveTo
-        var cut = Math.max(0, Math.min(0.5, radiusCells));
-        return {
-            p1: { x: corner.x + (ax - corner.x) * cut, y: corner.y + (ay - corner.y) * cut },
-            p2: { x: corner.x + (b.x - corner.x) * cut, y: corner.y + (b.y - corner.y) * cut },
-        };
+    // скругление угла ленты: квадратичная кривая через угол клетки.
+    // radius — в пикселях, с каждой стороны обрезается до половины звена:
+    // радиус угла постоянен и не «дышит», когда голова/хвост вдвигаются
+    // в соседнее звено и его длина меняется от нуля до клетки.
+    function bendPoint(ax, ay, corner, b, radius) {
+        function cutTo(px, py) {
+            var dx = px - corner.x, dy = py - corner.y;
+            var len = Math.sqrt(dx * dx + dy * dy);
+            var cut = len ? Math.min(radius, len / 2) / len : 0;
+            return { x: corner.x + dx * cut, y: corner.y + dy * cut };
+        }
+        return { p1: cutTo(ax, ay), p2: cutTo(b.x, b.y) };
     }
 
     // непрерывный корпус змейки: лента по клеточным «рельсам».
@@ -357,14 +361,17 @@
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
 
-        // «рельсы» — целевые клетки всех сегментов, развёрнутые в непрерывные
-        // координаты (сосед по цепочке — ближайший вариант через шов поля).
+        // «рельсы» — центры клеток тела, БЕЗ клетки головы, развёрнутые в
+        // непрерывные координаты (сосед по цепочке — ближайший вариант через
+        // шов поля). Клетку головы в рельсы включать нельзя: тогда лента весь
+        // тик торчит на клетку впереди головы и в момент поворота мгновенно
+        // перещёлкивается в новую сторону — это и есть подёргивание на углах.
         var pts = [];
-        for (var i = 0; i < snake.length; i++) {
+        for (var i = 1; i < snake.length; i++) {
             var px = snake[i].x * CELL + CELL / 2;
             var py = snake[i].y * CELL + CELL / 2;
-            if (i > 0) {
-                var pv = pts[i - 1];
+            if (pts.length) {
+                var pv = pts[pts.length - 1];
                 if (px - pv.x > BASE / 2) px -= BASE;
                 else if (px - pv.x < -BASE / 2) px += BASE;
                 if (py - pv.y > BASE / 2) py -= BASE;
@@ -373,18 +380,26 @@
             pts.push({ x: px, y: py });
         }
 
-        // положение змейки на рельсах в момент между тиками.
-        // Голова движется от prevSnake[0] к snake[0], хвост уходит от
-        // prevSnake[последнего] — тело между ними просто скользит по клеткам,
-        // углы остаются на своих местах и ленту не «колбасит».
-        var headStart = prevSnake[0] || snake[0];
-        var hx = headStart.x * CELL + CELL / 2;
-        var hy = headStart.y * CELL + CELL / 2;
-        if (hx - pts[0].x > BASE / 2) hx -= BASE;
-        else if (hx - pts[0].x < -BASE / 2) hx += BASE;
-        if (hy - pts[0].y > BASE / 2) hy -= BASE;
-        else if (hy - pts[0].y < -BASE / 2) hy += BASE;
-        pts.unshift({ x: hx + (pts[0].x - hx) * t, y: hy + (pts[0].y - hy) * t });
+        // Голова скользит от своей прошлой клетки к текущей (через шов поля —
+        // по кратчайшей дуге). Траектория непрерывна на границах тиков:
+        // в начале тика голова стоит в клетке шеи — там же, где была в конце
+        // прежнего тика, поэтому ни на прямой, ни на угле нет скачков.
+        var headTarget = { x: snake[0].x * CELL + CELL / 2, y: snake[0].y * CELL + CELL / 2 };
+        if (pts.length) {
+            var h0 = pts[0];
+            if (headTarget.x - h0.x > BASE / 2) headTarget.x -= BASE;
+            else if (headTarget.x - h0.x < -BASE / 2) headTarget.x += BASE;
+            if (headTarget.y - h0.y > BASE / 2) headTarget.y -= BASE;
+            else if (headTarget.y - h0.y < -BASE / 2) headTarget.y += BASE;
+        }
+        var hp = prevSnake[0] || snake[0];
+        var sdx = hp.x - snake[0].x, sdy = hp.y - snake[0].y;
+        if (sdx > GRID / 2) sdx -= GRID; else if (sdx < -GRID / 2) sdx += GRID;
+        if (sdy > GRID / 2) sdy -= GRID; else if (sdy < -GRID / 2) sdy += GRID;
+        pts.unshift({
+            x: headTarget.x + sdx * CELL * (1 - t),
+            y: headTarget.y + sdy * CELL * (1 - t),
+        });
 
         if (snake.length > prevSnake.length) {
             // только что съели кость: хвост неподвижен, тело просто растёт
@@ -423,13 +438,16 @@
 
         var shifts = shiftsFor(pts);
 
-        // одна дуга ленты по готовым точкам
+        // одна дуга ленты по готовым точкам.
+        // Радиус скругления постоянный; bendPoint сам режет его до половины
+        // короткого звена, поэтому вдвигающиеся кончики углов не создают.
         function strokeArc(run) {
             ctx.beginPath();
             ctx.moveTo(run[0].x, run[0].y);
+            var r = CELL * 0.45; // как раньше на полных звеньях; короткие режутся в bendPoint
             for (var i = 1; i < run.length - 1; i++) {
                 // скругляем угол: линия до точки среза, дуга через угол, линия после
-                var bend = bendPoint(run[i - 1].x, run[i - 1].y, run[i], run[i + 1], 0.45);
+                var bend = bendPoint(run[i - 1].x, run[i - 1].y, run[i], run[i + 1], r);
                 ctx.lineTo(bend.p1.x, bend.p1.y);
                 ctx.quadraticCurveTo(run[i].x, run[i].y, bend.p2.x, bend.p2.y);
             }
