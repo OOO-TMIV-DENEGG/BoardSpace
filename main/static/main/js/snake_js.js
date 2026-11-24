@@ -331,23 +331,6 @@
         });
     }
 
-    // интерполированная позиция сегмента: позиция до тика -> текущая.
-    // Каждый сегмент честно движется из своей прошлой клетки — хвост не «телепортируется».
-    // Края поля сквозные: дельту берём по кратчайшей дуге тора, чтобы сегмент
-    // уезжал за край, а не тянулся через всё поле.
-    function segmentPos(i, t) {
-        var cur = snake[i];
-        var prev = prevSnake[i] || cur;
-        var dx = cur.x - prev.x;
-        var dy = cur.y - prev.y;
-        if (dx > GRID / 2) dx -= GRID; else if (dx < -GRID / 2) dx += GRID;
-        if (dy > GRID / 2) dy -= GRID; else if (dy < -GRID / 2) dy += GRID;
-        return {
-            x: prev.x + dx * t,
-            y: prev.y + dy * t,
-        };
-    }
-
     // скругление угла ленты: квадратичная кривая через угол клетки
     function bendPoint(ax, ay, corner, b, radiusCells) {
         // возвращает пару точек (до угла, после угла) для quadraticCurveTo
@@ -358,11 +341,15 @@
         };
     }
 
-    // непрерывный корпус змейки: лента через интерполированные центры сегментов.
-    // Края поля сквозные, поэтому цепочку «разворачиваем» в непрерывные координаты:
-    // каждый следующий сегмент — ближайший сосед предыдущего (±BASE при переходе
-    // через шов). Лента рисуется целиком без разрывов, а её копии со сдвигом
-    // показывают части тела с обеих сторон шва.
+    // непрерывный корпус змейки: лента по клеточным «рельсам».
+    // Тело между тиками не движется по прямой «прошлая клетка -> новая»
+    // (на поворотах такие диагонали срезают угол, и ленту «ведёт» из стороны
+    // в сторону). Вместо этого точки ленты — центры текущих клеток: углы
+    // всегда стоят на месте, а скользят только кончики — голова (от своей
+    // прошлой клетки к новой) и хвост (по освобождаемой клетке к хвостовой).
+    // Края поля сквозные: цепочку «разворачиваем» в непрерывные координаты
+    // (±BASE при переходе через шов), а копии ленты со сдвигом показывают
+    // части тела с обеих сторон шва.
     function drawSnake(colors, t) {
         var w = CELL * 0.72;
         var half = w / 2;
@@ -370,21 +357,51 @@
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
 
-        // развернуть цепочку: устраняем скачки через шов
+        // «рельсы» — целевые клетки всех сегментов, развёрнутые в непрерывные
+        // координаты (сосед по цепочке — ближайший вариант через шов поля).
         var pts = [];
         for (var i = 0; i < snake.length; i++) {
-            var p = segmentPos(i, t);
-            var px = p.x * CELL + CELL / 2;
-            var py = p.y * CELL + CELL / 2;
+            var px = snake[i].x * CELL + CELL / 2;
+            var py = snake[i].y * CELL + CELL / 2;
             if (i > 0) {
-                // сосед по цепочке не может быть дальше клетки: выбираем ближайший вариант
-                var prev = pts[i - 1];
-                if (px - prev.x > BASE / 2) px -= BASE;
-                else if (px - prev.x < -BASE / 2) px += BASE;
-                if (py - prev.y > BASE / 2) py -= BASE;
-                else if (py - prev.y < -BASE / 2) py += BASE;
+                var pv = pts[i - 1];
+                if (px - pv.x > BASE / 2) px -= BASE;
+                else if (px - pv.x < -BASE / 2) px += BASE;
+                if (py - pv.y > BASE / 2) py -= BASE;
+                else if (py - pv.y < -BASE / 2) py += BASE;
             }
             pts.push({ x: px, y: py });
+        }
+
+        // положение змейки на рельсах в момент между тиками.
+        // Голова движется от prevSnake[0] к snake[0], хвост уходит от
+        // prevSnake[последнего] — тело между ними просто скользит по клеткам,
+        // углы остаются на своих местах и ленту не «колбасит».
+        var headStart = prevSnake[0] || snake[0];
+        var hx = headStart.x * CELL + CELL / 2;
+        var hy = headStart.y * CELL + CELL / 2;
+        if (hx - pts[0].x > BASE / 2) hx -= BASE;
+        else if (hx - pts[0].x < -BASE / 2) hx += BASE;
+        if (hy - pts[0].y > BASE / 2) hy -= BASE;
+        else if (hy - pts[0].y < -BASE / 2) hy += BASE;
+        pts.unshift({ x: hx + (pts[0].x - hx) * t, y: hy + (pts[0].y - hy) * t });
+
+        if (snake.length > prevSnake.length) {
+            // только что съели кость: хвост неподвижен, тело просто растёт
+        } else {
+            // хвост втягивается: кончик скользит по освобождаемой клетке
+            // (старая хвостовая) к текущей хвостовой клетке
+            var tailCur = snake[snake.length - 1];
+            var tailPrev = prevSnake[prevSnake.length - 1];
+            var ddx = tailPrev.x - tailCur.x;
+            var ddy = tailPrev.y - tailCur.y;
+            if (ddx > GRID / 2) ddx -= GRID; else if (ddx < -GRID / 2) ddx += GRID;
+            if (ddy > GRID / 2) ddy -= GRID; else if (ddy < -GRID / 2) ddy += GRID;
+            var lastPt = pts[pts.length - 1];
+            pts.push({
+                x: lastPt.x + ddx * CELL * (1 - t),
+                y: lastPt.y + ddy * CELL * (1 - t),
+            });
         }
 
         // сдвиги-копии: если тело касается края — рисуем и с противоположной стороны шва
