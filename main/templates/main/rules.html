@@ -1,0 +1,81 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}BoardSpace - Правила{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/style_rules.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="rules_container">
+
+        <div class="name">Правила нашего клуба</div>
+
+        <!-- Фильтры -->
+        <div class="filters">
+            <div class="filters_button" data-filter="all">Все правила</div>
+            <div class="filters_button" data-filter="general">Общие</div>
+            <div class="filters_button" data-filter="behavior">Поведение</div>
+            <div class="filters_button" data-filter="booking">Запись</div>
+            <div class="filters_button" data-filter="games">Игротеки</div>
+        </div>
+
+        <!-- Список правил -->
+        <div class="rules_list">
+
+            {% for rule in rules %}
+            <!-- {{ forloop.counter }}. {{ rule.title }} -->
+            <div class="rule_card" data-category="{{ rule.category }}">
+                <div class="rule_header">
+                    <span class="rule_badge">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <img src="{% static rule.icon %}" class="card_icon" alt="Иконка">
+                </div>
+
+                <div class="rule_title">{{ rule.title }}</div>
+
+                <ul class="rule_points">
+                    {% for point in rule.points_list %}
+                    <li>{{ point }}</li>
+                    {% endfor %}
+                </ul>
+
+                <div class="button_more"
+                    data-badge="{{ forloop.counter|stringformat:'02d' }}"
+                    data-icon="{% static rule.icon %}"
+                    data-title="{{ rule.title }}"
+                    data-text="{{ rule.description }}">
+                    Подробнее
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- МОДАЛКА ПРАВИЛА -->
+    <div class="rule-modal-overlay" id="rule-modal">
+        <div class="rule-modal">
+            <button class="rule-modal-close" id="rule-modal-close">×</button>
+
+            <div class="rule-modal-header">
+                <span class="rule-modal-badge" id="rule-modal-badge">01</span>
+                <img class="rule-modal-icon" id="rule-modal-icon">
+            </div>
+
+            <h2 class="rule-modal-title" id="rule-modal-title"></h2>
+
+            <ul class="rule-modal-points" id="rule-modal-points"></ul>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'main/js/rules_js.js' %}"></script>
+{% endblock %}

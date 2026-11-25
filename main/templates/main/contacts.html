@@ -1,0 +1,92 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}BoardSpace - Контакты{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/style_contacts.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="contacts_container">
+
+        <h1 class="contacts_title">Контакты</h1>
+
+        <!-- Карточки контактов -->
+        <div class="contacts_grid">
+
+            <div class="contact_card">
+                <i class="fa-solid fa-location-dot contact_icon"></i>
+                <h3 class="contact_title">Адрес</h3>
+                <p class="contact_text">г. Гомель, ул. Советская, д. 15</p>
+                <p class="contact_text">5 минут от площади Ленина</p>
+            </div>
+
+            <div class="contact_card">
+                <i class="fa-solid fa-clock contact_icon"></i>
+                <h3 class="contact_title">Часы работы</h3>
+                <p class="contact_text">Пн–Пт: 14:00 – 23:00</p>
+                <p class="contact_text">Сб–Вс: 12:00 – 23:00</p>
+            </div>
+
+            <div class="contact_card">
+                <i class="fa-solid fa-phone contact_icon"></i>
+                <h3 class="contact_title">Телефон</h3>
+                <p class="contact_text">+375 (29) 123-45-67</p>
+                <p class="contact_text">+375 (33) 765-43-21</p>
+            </div>
+
+            <div class="contact_card">
+                <i class="fa-solid fa-envelope contact_icon"></i>
+                <h3 class="contact_title">Email</h3>
+                <p class="contact_text">hello@boardspace.by</p>
+                <p class="contact_text">support@boardspace.by</p>
+            </div>
+
+        </div>
+
+        <!-- Соцсети -->
+        <div class="contacts_social">
+            <h2 class="contacts_section_title">Мы в соцсетях</h2>
+
+            <div class="social_links">
+                <a href="#" class="social_link">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>Telegram</span>
+                </a>
+
+                <a href="#" class="social_link">
+                    <i class="fa-brands fa-vk"></i>
+                    <span>ВКонтакте</span>
+                </a>
+
+                <a href="#" class="social_link">
+                    <i class="fa-brands fa-viber"></i>
+                    <span>Viber</span>
+                </a>
+
+                <a href="#" class="social_link">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Карта -->
+        <div class="contacts_map">
+            <h2 class="contacts_section_title">Как нас найти</h2>
+            <div class="map_wrapper">
+                <iframe 
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=30.95%2C52.40%2C31.05%2C52.48&amp;layer=mapnik&amp;marker=52.4412%2C31.0003" 
+                    frameborder="0">
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+
+{% endblock %}

@@ -1,0 +1,209 @@
+﻿{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}BoardSpace{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'main/css/style_GL.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}">
+{% endblock %}
+
+{% block content %}
+
+        <!-- ОСНОВНАЯ ЧАСТЬ -->
+        <div class="grid_osn">
+            <div class="center">
+                <div class="grid_center">
+
+                    <!-- Hero -->
+                    <div class="hero">
+                        <div class="hero_grid">
+                            <div class="text_hero">
+                                <h1 class="text_hero_1">Игротеки. Люди. Настолки.</h1>
+                                <h1 class="text_hero_2">Твоё место за столом ждёт!</h1>
+                                <p class="text_hero_3">BoardSpace — это клуб настольных игр для тех, кто хочет играть, общаться и открывать новое.</p>
+                            </div>
+
+                            <div class="button_hero">
+                                <button type="button" class="hero_butten_1" id="open-poster">
+                                    <img src="{% static 'main/img/cal_w.png' %}" class="hero_butten_icon">
+                                    Смотреть афишу
+                                </button>
+
+                                <a href="{% url 'library' %}" class="hero_butten_2">
+                                    <img src="{% static 'main/img/dice_a.png' %}" class="hero_butten_icon">
+                                    Посмотреть игры
+                                </a>
+                            </div>
+
+                            <div class="image_hero"></div>
+                        </div>
+                    </div>
+
+                    <!-- Постер игры -->
+                    <div class="game_poster">
+
+                        <div class="poster">
+                            <p class="text_game_poster1">Афиша игротек</p>
+
+                            <div class="game_poster_">
+                                <div class="game_poster_filters" data-filter="all">Все</div>
+                                <div class="game_poster_filters" data-filter="today">Сегодня</div>
+                                <div class="game_poster_filters" data-filter="tomorrow">Завтра</div>
+                                <div class="game_poster_filters" data-filter="weekend">На выходных</div>
+                            </div>
+
+                        </div>
+
+                        <div class="game">
+
+                            {% for event in events %}
+                            <!-- {{ forloop.counter }}. {{ event.game.title }} -->
+                            <div class="game_block_poster" data-date="{{ event.date_time|date:'Y-m-d' }}">
+                                <div class="poster_img">
+                                    <img src="{{ event.game.image_url }}" class="poster_imgg">
+                                </div>
+
+                                <div class="poster_info">
+                                    <p class="poster_text">{{ event.game.title }}</p>
+
+                                    <img src="{% static 'main/img/user_d.png' %}" class="poster_img_info1">
+                                    <p class="poster_text1">Ведущий: {{ event.host.first_name|default:event.host.username }}</p>
+
+                                    <img src="{% static 'main/img/clock_d.png' %}" class="poster_img_info2">
+                                    <p class="poster_text2">{{ event.date_time|date:'D, d E' }} • {{ event.date_time|time:'H:i' }}</p>
+
+                                    {% if event.seats_left > 0 %}
+                                    <img src="{% static 'main/img/users_g.png' %}" class="poster_img_info3">
+                                    <p class="poster_text3">Свободно {{ event.seats_left }} из {{ event.max_seats }} мест</p>
+                                    {% else %}
+                                    <img src="{% static 'main/img/users_g.png' %}" class="poster_img_info3">
+                                    <p class="poster_text3">Мест нет</p>
+                                    {% endif %}
+                                </div>
+
+                                <div class="poster_butten" data-event-id="{{ event.id }}">Записаться</div>
+                            </div>
+                            {% endfor %}
+
+                        </div>
+                    </div>
+
+                    <!-- Боковая панель -->
+                    <div class="grid_side_panel">
+
+                        <!-- Ближайшие игротеки -->
+                        <div class="upcoming_games">
+                            <p class="upcoming_games_text1">Ближайшие игротеки</p>
+                            <a class="upcoming_games_link" id="open-poster-2">→ все</a>
+
+                            {% for event in upcoming %}
+                            <div class="row{% if forloop.first %}1{% else %}2{% endif %}">
+                                <img class="upcoming_games_img" src="{{ event.game.image_url }}">
+
+                                <div class="date_upcomug_games">
+                                    <p class="date_text1">{{ event.date_time|date:'j' }}</p>
+                                    <p class="date_text2">{{ event.date_time|date:'M' }}</p>
+                                </div>
+
+                                <div class="info_upcoming_games">
+                                    <p class="info_text1">{{ event.game.title }}</p>
+                                    <p class="info_text2">Ведущий: {{ event.host.first_name|default:event.host.username }}</p>
+                                    <p class="info_text2">{{ event.date_time|date:'l, j E' }} в {{ event.date_time|time:'H:i' }}</p>
+                                    <p class="info_text_players">{{ event.registrations.count }} / {{ event.max_seats }} мест</p>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Новичок? -->
+                        <div class="beginner">
+                            <p class="beginner_text1">Новичок в клубе?</p>
+                            <p class="beginner_text2">Приветствуем! У нас уже есть атмосферные встречи и правила.</p>
+                            <img src="{% static 'main/img/users_a.png' %}" class="beginner_img">
+                        </div>
+
+                        <!-- Убить время: змейка -->
+                        <div class="beginner snake_teaser">
+                            <p class="beginner_text1">Убить время?</p>
+                            <p class="beginner_text2">Сыграй партию в змейку на игровом столе клуба — кости уже на поле.</p>
+                            <a href="{% url 'snake' %}" class="beginner_btn">Играть в змейку</a>
+                            <img src="{% static 'main/img/dice_a.png' %}" class="beginner_img" alt="">
+                        </div>
+
+                        <!-- Коллекция игр -->
+                        <div class="game_collection">
+                            <p class="text_game_collection">Наша коллекция игр</p>
+                            <a href="{% url 'library' %}" class="link_game_collection">→ все</a>
+
+                            <div class="carousel_game_collection">
+
+                                {% for game in popular_games %}
+                                <div class="game_page">
+                                    <img src="{{ game.image_url }}" class="game_page_img">
+                                    <p class="game_page_text">{{ game.title }}</p>
+                                </div>
+                                {% endfor %}
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Особенности -->
+            <div class="features">
+                <div class="feature-item">
+                    <img src="{% static 'main/img/users_a.png' %}" class="feature-icon" alt="Атмосфера сообщества">
+                    <div class="feature-text">
+                        <div class="feature-title">Атмосфера сообщества</div>
+                        <div class="feature-desc">Знакомьтесь с новыми людьми и играйте в дружеской атмосфере единомышленников.</div>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <img src="{% static 'main/img/dice_a.png' %}" class="feature-icon" alt="Большая коллекция игр">
+                    <div class="feature-text">
+                        <div class="feature-title">Большая коллекция игр</div>
+                        <div class="feature-desc">Более 200 настолок на любой вкус и уровень сложности.</div>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <img src="{% static 'main/img/trophy_a.png' %}" class="feature-icon" alt="Турниры и события">
+                    <div class="feature-text">
+                        <div class="feature-title">Турниры и события</div>
+                        <div class="feature-desc">Регулярные турниры помогают показать своё мастерство и создать уникальные воспоминания.</div>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <img src="{% static 'main/img/cal_a.png' %}" class="feature-icon" alt="Еженедельные игротеки">
+                    <div class="feature-text">
+                        <div class="feature-title">Еженедельные игротеки</div>
+                        <div class="feature-desc">Каждую неделю - новые игры и новые приключения.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- МОДАЛКА «Все афиши» -->
+        <div class="poster-modal-overlay" id="poster-modal">
+            <div class="poster-modal">
+                <button class="poster-modal-close" id="poster-modal-close">×</button>
+                <h2 class="poster-modal-title">Все афиши</h2>
+                <div class="poster-modal-list" id="poster-modal-list">
+                    <!-- карточки добавятся автоматически -->
+                </div>
+            </div>
+        </div>
+
+        {% include 'main/includes/booking_modal.html' %}
+
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'main/js/GL_js.js' %}"></script>
+{% endblock %}

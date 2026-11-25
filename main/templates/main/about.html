@@ -1,0 +1,161 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}BoardSpace - О клубе{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/style_about.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="about_container">
+
+        <!-- Hero -->
+        <section class="about_hero">
+            <h1 class="about_hero_title">BoardSpace — твоё место за столом</h1>
+            <p class="about_hero_text">
+                Мы — клуб настольных игр для тех, кто хочет играть, общаться и открывать новое.
+                Каждую неделю мы собираемся вместе, чтобы провести время за любимыми играми,
+                познакомиться с новыми людьми и просто хорошо отдохнуть.
+            </p>
+        </section>
+
+        <!-- Статистика -->
+        <section class="about_stats">
+            <div class="stat_card">
+                <span class="stat_number">200+</span>
+                <span class="stat_label">настольных игр</span>
+            </div>
+
+            <div class="stat_card">
+                <span class="stat_number">5</span>
+                <span class="stat_label">лет клубу</span>
+            </div>
+
+            <div class="stat_card">
+                <span class="stat_number">1000+</span>
+                <span class="stat_label">довольных игроков</span>
+            </div>
+
+            <div class="stat_card">
+                <span class="stat_number">4</span>
+                <span class="stat_label">игротеки в неделю</span>
+            </div>
+        </section>
+
+        <!-- Что мы предлагаем -->
+        <section class="about_section">
+            <h2 class="about_section_title">Что мы предлагаем</h2>
+
+            <div class="about_features">
+                <div class="about_feature">
+                    <img src="{% static 'main/img/dice_a.png' %}" class="about_feature_icon" alt="Игра">
+                    <div class="about_feature_text">
+                        <h3 class="about_feature_title">Большая коллекция</h3>
+                        <p class="about_feature_desc">Более 200 настолок — от простых семейных до сложных стратегий.</p>
+                    </div>
+                </div>
+
+                <div class="about_feature">
+                    <img src="{% static 'main/img/users_a.png' %}" class="about_feature_icon" alt="Люди">
+                    <div class="about_feature_text">
+                        <h3 class="about_feature_title">Дружное сообщество</h3>
+                        <p class="about_feature_desc">Мы рады новым игрокам — поможем освоиться и научим играть.</p>
+                    </div>
+                </div>
+
+                <div class="about_feature">
+                    <img src="{% static 'main/img/trophy_a.png' %}" class="about_feature_icon" alt="Турниры">
+                    <div class="about_feature_text">
+                        <h3 class="about_feature_title">Опытные ведущие</h3>
+                        <p class="about_feature_desc">Наши ведущие знают правила и помогут разобраться в любой игре.</p>
+                    </div>
+                </div>
+
+                <div class="about_feature">
+                    <img src="{% static 'main/img/cal_a.png' %}" class="about_feature_icon" alt="Календарь">
+                    <div class="about_feature_text">
+                        <h3 class="about_feature_title">Регулярные игротеки</h3>
+                        <p class="about_feature_desc">Каждую неделю — новые игры, новые люди и новые приключения.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Наша команда -->
+        <section class="about_section">
+            <h2 class="about_section_title">Наша команда</h2>
+
+            <div class="about_team">
+                <div class="team_card">
+                    <div class="team_avatar">И</div>
+                    <h3 class="team_name">Игорь</h3>
+                    <p class="team_role">Ведущий D&D</p>
+                </div>
+
+                <div class="team_card">
+                    <div class="team_avatar">А</div>
+                    <h3 class="team_name">Аня</h3>
+                    <p class="team_role">Ведущая Мафии</p>
+                </div>
+
+                <div class="team_card">
+                    <div class="team_avatar">Д</div>
+                    <h3 class="team_name">Дима</h3>
+                    <p class="team_role">Ведущий стратегий</p>
+                </div>
+
+                <div class="team_card">
+                    <div class="team_avatar">К</div>
+                    <h3 class="team_name">Катя</h3>
+                    <p class="team_role">Организатор</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section class="about_section">
+            <h2 class="about_section_title">Как нас найти</h2>
+
+            <div class="about_contacts">
+                <div class="contact_item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <p class="contact_label">Адрес</p>
+                        <p class="contact_value">г. Гомель, ул. Советская, д. 15</p>
+                    </div>
+                </div>
+
+                <div class="contact_item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <p class="contact_label">Часы работы</p>
+                        <p class="contact_value">Пн–Вс: 12:00 – 23:00</p>
+                    </div>
+                </div>
+
+                <div class="contact_item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <p class="contact_label">Телефон</p>
+                        <p class="contact_value">+375 (29) 123-45-67</p>
+                    </div>
+                </div>
+
+                <div class="contact_item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <p class="contact_label">Email</p>
+                        <p class="contact_value">hello@boardspace.by</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+{% endblock %}
