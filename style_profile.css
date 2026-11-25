@@ -1,0 +1,1023 @@
+/* ============================================================
+   ПЕРЕМЕННЫЕ ТЕМ
+   ============================================================ */
+
+:root {
+    --bg: #0d1220;
+    --header-bg: #12182a;
+    --card-bg: #13192b;
+    --card-inner: #1f2240;
+    --card-inner-hover: #232842;
+    --accent: #6243ba;
+    --accent-hover: #7b51d3;
+    --accent-light: #a48fff;
+    --text-main: #f2f1f5;
+    --text-muted: #9992a3;
+    --text-dim: #555a78;
+    --border: rgba(255, 255, 255, 0.05);
+    --border-strong: rgba(255, 255, 255, 0.1);
+    --green: #78c95a;
+    --red: #e05c5c;
+    --overlay: rgba(0, 0, 0, 0.75);
+    --shadow: 0 8px 24px rgba(98, 67, 186, 0.2);
+    --hero-gradient: linear-gradient(135deg, #13192b 0%, #1f2240 100%);
+    --switch-bg: #1f2240;
+    --switch-icon: #a48fff;
+    --switch-knob: #ffffff;
+}
+
+body.light-theme {
+    --bg: #f5f6fa;
+    --header-bg: #ffffff;
+    --card-bg: #ffffff;
+    --card-inner: #f0f1f7;
+    --card-inner-hover: #e8eaf2;
+    --accent: #6243ba;
+    --accent-hover: #7b51d3;
+    --accent-light: #6243ba;
+    --text-main: #1a1d2e;
+    --text-muted: #6b7089;
+    --text-dim: #9ba0b5;
+    --border: rgba(0, 0, 0, 0.06);
+    --border-strong: rgba(0, 0, 0, 0.1);
+    --green: #4e9a2e;
+    --red: #c94040;
+    --overlay: rgba(0, 0, 0, 0.5);
+    --shadow: 0 8px 24px rgba(98, 67, 186, 0.15);
+    --hero-gradient: linear-gradient(135deg, #ffffff 0%, #f0f1f7 100%);
+    --switch-bg: #d8dce8;
+    --switch-icon: #4a3d7a;
+    --switch-knob: #ffffff;
+}
+
+
+/* ============================================================
+   БАЗОВЫЕ СТИЛИ
+   ============================================================ */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('Inter-V.ttf') format('truetype-variations');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ============================================================
+   ШАПКА
+   ============================================================ */
+
+.heading {
+    font-family: 'Inter';
+    width: 100%;
+    height: 10vh;
+    background: var(--header-bg);
+    flex-shrink: 0;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 15px;
+    transition: background 0.3s ease;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.logo-img {
+    height: 50px;
+    width: 50px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-main);
+    margin-top: 10px;
+}
+
+.brand-name {
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.2;
+    transition: color 0.3s ease;
+}
+
+.brand-subtitle {
+    color: var(--text-muted);
+    font-size: 12px;
+    transition: color 0.3s ease;
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-left: 330px;
+}
+
+.links a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    padding-bottom: 4px;
+    border-bottom: 3px solid transparent;
+    border-radius: 3px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.links a:hover {
+    color: var(--text-main);
+}
+
+.links a.active {
+    color: var(--text-main);
+    font-weight: 600;
+    border-bottom-color: var(--accent-hover);
+}
+
+.burger {
+    display: none;
+}
+
+
+/* ============================================================
+   ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ
+   ============================================================ */
+
+.theme-switch-wrapper {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-left: auto;
+    margin-right: 20px;
+    background-color: var(--switch-bg);
+    border-radius: 30px;
+    border: 1px solid var(--border-strong);
+    align-self: center;
+    height: fit-content;
+    width: fit-content;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--switch-bg);
+    transition: background 0.4s ease;
+    border-radius: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    box-sizing: border-box;
+}
+
+.slider i {
+    font-size: 11px;
+    line-height: 1;
+    color: var(--switch-icon);
+    z-index: 1;
+    flex-shrink: 0;
+    transition: color 0.3s ease;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: var(--switch-knob);
+    transition: transform 0.4s ease, background 0.3s ease;
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+input:checked + .slider {
+    background-color: var(--accent);
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+input:checked + .slider i {
+    color: #ffffff;
+}
+
+
+/* ============================================================
+   ПРОФИЛЬ В ШАПКЕ
+   ============================================================ */
+
+.user-profile {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-right: 20px;
+    align-self: center;
+    text-decoration: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.user-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
+    padding: 6px;
+    border: 2px solid var(--accent-hover);
+    border-radius: 50%;
+    background-color: var(--card-inner);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.user-profile span {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.user-profile:hover {
+    color: var(--accent-hover);
+    transform: scale(1.05);
+}
+
+.user-profile:hover .user-icon {
+    border-color: var(--accent-hover);
+    background-color: rgba(123, 81, 211, 0.2);
+}
+
+.register-hint {
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    margin: 0 12px !important;
+    padding: 10px 16px !important;
+    min-height: 44px !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+    transition: all 0.3s ease;
+}
+
+.register-hint:hover {
+    border-color: var(--accent) !important;
+    color: var(--accent-light) !important;
+    background: rgba(98, 67, 186, 0.1) !important;
+    transform: none !important;
+}
+
+
+/* ============================================================
+   КОНТЕЙНЕР
+   ============================================================ */
+
+.profile_container {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px 40px 40px 40px;
+}
+
+.profile_container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.profile_container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.profile_container::-webkit-scrollbar-thumb {
+    background: var(--card-inner);
+    border-radius: 3px;
+}
+
+.profile_container::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+
+/* ============================================================
+   ГОСТЬ (не вошёл)
+   ============================================================ */
+
+.profile_guest {
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+}
+
+.guest_card {
+    background: var(--hero-gradient);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 50px 40px;
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.guest_icon {
+    width: 74px;
+    height: 74px;
+    padding: 16px;
+    border: 2px solid var(--border-strong);
+    border-radius: 50%;
+    background-color: var(--card-inner);
+    box-sizing: border-box;
+}
+
+.guest_title {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 20px 0 12px 0;
+    transition: color 0.3s ease;
+}
+
+.guest_text {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    transition: color 0.3s ease;
+}
+
+.guest_buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.guest_btn,
+.guest_btn-outline {
+    font-family: 'Inter';
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 13px 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.guest_btn {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+}
+
+.guest_btn:hover {
+    background: var(--accent-hover);
+    transform: scale(1.03);
+}
+
+.guest_btn-outline {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-strong);
+}
+
+.guest_btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent-light);
+    background: rgba(98, 67, 186, 0.1);
+}
+
+
+/* ============================================================
+   HERO ПРОФИЛЯ
+   ============================================================ */
+
+.profile_hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: var(--hero-gradient);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 35px 40px;
+    margin-bottom: 25px;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.profile_avatar {
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+}
+
+.profile_hero_info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile_name {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+.profile_email {
+    font-size: 14px;
+    color: var(--accent-light);
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.profile_meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    transition: color 0.3s ease;
+}
+
+.profile_meta i {
+    color: var(--accent-hover);
+    width: 16px;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+.profile_hero_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    background: var(--card-inner);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent-light);
+    white-space: nowrap;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.profile_hero_badge i {
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   СТАТИСТИКА
+   ============================================================ */
+
+.profile_stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat_card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.stat_card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.stat_number {
+    display: block;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent-hover);
+    margin-bottom: 8px;
+    transition: color 0.3s ease;
+}
+
+.stat_label {
+    font-size: 13px;
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+}
+
+
+/* ============================================================
+   СЕКЦИИ
+   ============================================================ */
+
+.profile_section {
+    margin-bottom: 35px;
+}
+
+.profile_section_title {
+    font-size: 22px;
+    color: var(--text-main);
+    font-weight: 600;
+    margin-bottom: 20px;
+    transition: color 0.3s ease;
+}
+
+
+/* ============================================================
+   КАРТОЧКИ ЗАПИСЕЙ
+   ============================================================ */
+
+.bookings_list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.booking_card {
+    display: flex;
+    gap: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.booking_card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.booking_img {
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--card-inner);
+}
+
+.booking_info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.booking_top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.booking_title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.3;
+    transition: color 0.3s ease;
+}
+
+.booking_status {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.booking_status.active {
+    color: var(--green);
+    border: 1px solid var(--green);
+    background: rgba(120, 201, 90, 0.1);
+}
+
+.booking_status.done {
+    color: var(--text-dim);
+    border: 1px solid var(--border-strong);
+    background: var(--card-inner);
+}
+
+.booking_meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+}
+
+.booking_meta i {
+    color: var(--accent-hover);
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+    transition: color 0.3s ease;
+}
+
+.booking_comment {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-style: italic;
+    transition: color 0.3s ease;
+}
+
+.booking_actions {
+    display: flex;
+    align-items: flex-end;
+}
+
+.booking_cancel {
+    font-family: 'Inter';
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.booking_cancel:hover {
+    color: var(--red);
+    border-color: var(--red);
+    background: rgba(224, 92, 92, 0.1);
+}
+
+
+/* ============================================================
+   ПУСТОЕ СОСТОЯНИЕ
+   ============================================================ */
+
+.profile_empty {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-bg);
+    border: 1px dashed var(--border-strong);
+    border-radius: 14px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.profile_empty.visible {
+    display: flex;
+}
+
+.profile_empty i {
+    font-size: 26px;
+    color: var(--text-dim);
+    transition: color 0.3s ease;
+}
+
+.profile_empty p {
+    font-size: 14px;
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+}
+
+.profile_empty_link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent-light);
+    transition: color 0.3s ease;
+}
+
+.profile_empty_link:hover {
+    color: var(--accent-hover);
+}
+
+
+/* ============================================================
+   ЛИЧНЫЕ ДАННЫЕ
+   ============================================================ */
+
+.profile_data {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.profile_form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 25px;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.profile_form_actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.profile_submit {
+    font-family: 'Inter';
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 26px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.profile_submit:hover {
+    transform: scale(1.02);
+    background: var(--accent-hover);
+}
+
+.profile_logout {
+    font-family: 'Inter';
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 14px 22px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.profile_logout:hover {
+    color: var(--red);
+    border-color: var(--red);
+    background: rgba(224, 92, 92, 0.1);
+}
+
+.profile_hint {
+    display: flex;
+    gap: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 25px;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.profile_hint i {
+    font-size: 22px;
+    color: var(--accent-hover);
+    flex-shrink: 0;
+    transition: color 0.3s ease;
+}
+
+.profile_hint p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    transition: color 0.3s ease;
+}
+
+
+/* ============================================================
+   АДАПТИВ — ПЛАНШЕТ
+   ============================================================ */
+
+@media (max-width: 1024px) {
+    .links {
+        margin-left: 150px;
+        gap: 25px;
+    }
+
+    .profile_stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bookings_list {
+        grid-template-columns: 1fr;
+    }
+
+    .profile_data {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ============================================================
+   АДАПТИВ — ТЕЛЕФОН
+   ============================================================ */
+
+@media (max-width: 768px) {
+    .profile_container {
+        padding: 76px 15px 30px 15px;
+    }
+
+    .profile_guest {
+        padding-top: 10px;
+    }
+
+    .guest_card {
+        padding: 30px 18px;
+    }
+
+    .guest_title {
+        font-size: 22px;
+    }
+
+    .guest_text {
+        font-size: 14px;
+    }
+
+    .guest_buttons {
+        flex-direction: column;
+    }
+
+    .guest_btn,
+    .guest_btn-outline {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .profile_hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 25px 18px;
+    }
+
+    .profile_hero_badge {
+        align-self: flex-start;
+    }
+
+    .profile_name {
+        font-size: 21px;
+    }
+
+    .profile_stats {
+        gap: 12px;
+    }
+
+    .stat_card {
+        padding: 18px 10px;
+    }
+
+    .stat_number {
+        font-size: 24px;
+    }
+
+    .stat_label {
+        font-size: 11px;
+    }
+
+    .profile_section_title {
+        font-size: 18px;
+    }
+
+    .booking_card {
+        flex-direction: column;
+    }
+
+    .booking_img {
+        width: 100%;
+        height: 140px;
+    }
+
+    .booking_actions,
+    .booking_cancel {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .profile_form,
+    .profile_hint {
+        padding: 18px 15px;
+    }
+
+    .profile_form_actions {
+        flex-direction: column;
+    }
+
+    .profile_submit,
+    .profile_logout {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        min-height: 48px;
+    }
+}
+
+
+/* ============================================================
+   АДАПТИВ — МАЛЕНЬКИЙ ТЕЛЕФОН
+   ============================================================ */
+
+@media (max-width: 480px) {
+    .profile_stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .guest_title {
+        font-size: 19px;
+    }
+
+    .profile_name {
+        font-size: 19px;
+    }
+}

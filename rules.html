@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="icon2.png">
+    <link rel="stylesheet" href="style_register.css">
+    <title>BoardSpace - Правила</title>
+    <link rel="stylesheet" href="style_rules.css">
+    <link rel="stylesheet" href="Mobal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ШАПКА -->
+        <div class="heading">
+            <div class="logo">
+                <img src="icon2.png" class="logo-img">
+            </div>
+
+            <div class="logo-text">
+                <span class="brand-name">BoardSpace</span>
+                <span class="brand-subtitle">клуб настольных игр</span>
+            </div>
+
+            <nav class="links" id="mobile-menu">
+                <a href="GL.html">Афиша</a>
+                <a href="Library.html">Игры</a>
+                <a href="info.html">О клубе</a>
+                <a href="rules.html" class="active">Правила</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch" for="theme-toggle">
+                    <input type="checkbox" id="theme-toggle" />
+                    <span class="slider round">
+                        <i class="fa-solid fa-sun"></i>
+                        <i class="fa-solid fa-moon"></i>
+                    </span>
+                </label>
+            </div>
+
+            <a href="profile.html" class="user-profile" title="Личный кабинет">
+                <img src="user_w.png" class="user-icon" alt="Профиль">
+                <span>User</span>
+            </a>
+
+            <a href="#" class="register-hint" id="open-register">Регистрация</a>
+
+            <button class="burger" id="burger">☰</button>
+        </div>
+
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="rules_container">
+
+        <div class="name">Правила нашего клуба</div>
+
+        <!-- Фильтры -->
+        <div class="filters">
+            <div class="filters_button" data-filter="all">Все правила</div>
+            <div class="filters_button" data-filter="general">Общие</div>
+            <div class="filters_button" data-filter="behavior">Поведение</div>
+            <div class="filters_button" data-filter="booking">Запись</div>
+            <div class="filters_button" data-filter="games">Игротеки</div>
+        </div>
+
+        <!-- Список правил -->
+        <div class="rules_list">
+
+            <!-- 01. Общие положения -->
+            <div class="rule_card" data-category="general">
+                <div class="rule_header">
+                    <span class="rule_badge">01</span>
+                    <img src="users_a.png" class="card_icon" alt="Иконка">
+                </div>
+
+                <div class="rule_title">Общие положения</div>
+
+                <ul class="rule_points">
+                    <li>Атмосфера дружелюбия и комфорта для каждого игрока.</li>
+                    <li>Все участники обязаны соблюдать правила клуба.</li>
+                    <li>Администрация всегда готова помочь с правилами.</li>
+                </ul>
+
+                <div class="button_more"
+                    data-badge="01"
+                    data-icon="users_a.png"
+                    data-title="Общие положения"
+                    data-text="В нашем клубе мы создаём атмосферу дружелюбия и комфорта для каждого игрока. Все участники обязаны соблюдать правила клуба — это основа уважения друг к другу. Администрация всегда готова помочь разобраться в правилах и подсказать, как лучше провести время.">
+                    Подробнее
+                </div>
+            </div>
+
+            <!-- 02. Поведение за столом -->
+            <div class="rule_card" data-category="behavior">
+                <div class="rule_header">
+                    <span class="rule_badge">02</span>
+                    <img src="user_d.png" class="card_icon" alt="Иконка">
+                </div>
+
+                <div class="rule_title">Поведение за столом</div>
+
+                <ul class="rule_points">
+                    <li>Уважайте ход мысли соперников и не торопите их.</li>
+                    <li>Полный запрет на токсичность и оскорбления.</li>
+                    <li>Старайтесь не отвлекаться на телефон во время партии.</li>
+                </ul>
+
+                <div class="button_more"
+                    data-badge="02"
+                    data-icon="user_d.png"
+                    data-title="Поведение за столом"
+                    data-text="За столом важно уважать ход мысли соперников и не торопить их — каждый имеет право подумать. Токсичность и оскорбления строго запрещены. Старайтесь не отвлекаться на телефон во время партии, чтобы не мешать другим игрокам и не терять нить игры.">
+                    Подробнее
+                </div>
+            </div>
+
+            <!-- 03. Бережное отношение -->
+            <div class="rule_card" data-category="general">
+                <div class="rule_header">
+                    <span class="rule_badge">03</span>
+                    <img src="dice_a.png" class="card_icon" alt="Иконка">
+                </div>
+
+                <div class="rule_title">Бережное отношение</div>
+
+                <ul class="rule_points">
+                    <li>Еда и напитки — строго отдельно от компонентов.</li>
+                    <li>Аккуратно перемешивайте карты и берегите протекторы.</li>
+                    <li>Сообщайте игроведу, если деталь или карта повреждена.</li>
+                </ul>
+
+                <div class="button_more"
+                    data-badge="03"
+                    data-icon="dice_a.png"
+                    data-title="Бережное отношение"
+                    data-text="Еда и напитки должны находиться строго отдельно от игровых компонентов — это поможет сохранить игры в хорошем состоянии. Аккуратно перемешивайте карты и берегите протекторы. Если вы заметили, что деталь или карта повреждена, обязательно сообщите игроведу.">
+                    Подробнее
+                </div>
+            </div>
+
+            <!-- 04. Запись и отмена -->
+            <div class="rule_card" data-category="booking">
+                <div class="rule_header">
+                    <span class="rule_badge">04</span>
+                    <img src="clock_d.png" class="card_icon" alt="Иконка">
+                </div>
+
+                <div class="rule_title">Запись и отмена</div>
+
+                <ul class="rule_points">
+                    <li>Записывайтесь на игротеки заранее через сайт.</li>
+                    <li>Отмена записи минимум за 2 часа до начала партии.</li>
+                    <li>Предупреждайте в чате, если опаздываете.</li>
+                </ul>
+
+                <div class="button_more"
+                    data-badge="04"
+                    data-icon="clock_d.png"
+                    data-title="Запись и отмена"
+                    data-text="Записывайтесь на игротеки заранее через сайт — так мы сможем подготовить нужное количество мест и ведущих. Если планы изменились, отмените запись минимум за 2 часа до начала партии. Если опаздываете — предупредите в чате, чтобы вас дождались.">
+                    Подробнее
+                </div>
+            </div>
+
+            <!-- 05. Опоздания -->
+            <div class="rule_card" data-category="booking">
+                <div class="rule_header">
+                    <span class="rule_badge">05</span>
+                    <img src="clock_d.png" class="card_icon" alt="Иконка">
+                </div>
+
+                <div class="rule_title">Опоздания</div>
+
+                <ul class="rule_points">
+                    <li>Приходите за 10 минут до начала игротеки.</li>
+                    <li>Если опаздываете — предупредите ведущего.</li>
+                    <li>Опоздание более 20 минут — место может быть отдано другому.</li>
+                </ul>
+
+                <div class="button_more"
+                    data-badge="05"
+                    data-icon="clock_d.png"
+                    data-title="Опоздания"
+                    data-text="Лучше приходить за 10 минут до начала игротеки — так вы успеете освоиться и познакомиться с другими игроками. Если опаздываете — предупредите ведущего. При опоздании более 20 минут ваше место может быть отдано другому игроку, ожидающему в резерве.">
+                    Подробнее
+                </div>
+            </div>
+
+            <!-- 06. Игротеки для новичков -->
+            <div class="rule_card" data-category="games">
+                <div class="rule_header">
+                    <span class="rule_badge">06</span>
+                    <img src="dice_a.png" class="card_icon" alt="Иконка">
+                </div>
+
+                <div class="rule_title">Игротеки для новичков</div>
+
+                <ul class="rule_points">
+                    <li>Каждую неделю — специальные встречи для новых игроков.</li>
+                    <li>Ведущий поможет разобраться в правилах.</li>
+                    <li>Не нужно знать игры заранее — всему научим.</li>
+                </ul>
+
+                <div class="button_more"
+                    data-badge="06"
+                    data-icon="dice_a.png"
+                    data-title="Игротеки для новичков"
+                    data-text="Каждую неделю мы проводим специальные встречи для тех, кто только начинает знакомиться с настольными играми. Ведущий поможет разобраться в правилах и подскажет, с какой игры лучше начать. Вам не нужно знать игры заранее — всему научим на месте.">
+                    Подробнее
+                </div>
+            </div>
+
+            <!-- 07. Тематические игротеки -->
+            <div class="rule_card" data-category="games">
+                <div class="rule_header">
+                    <span class="rule_badge">07</span>
+                    <img src="trophy_a.png" class="card_icon" alt="Иконка">
+                </div>
+
+                <div class="rule_title">Тематические игротеки</div>
+
+                <ul class="rule_points">
+                    <li>Раз в месяц — игротеки по определённой игре.</li>
+                    <li>Анонсы в разделе «Афиша».</li>
+                    <li>Запись обязательна — количество мест ограничено.</li>
+                </ul>
+
+                <div class="button_more"
+                    data-badge="07"
+                    data-icon="trophy_a.png"
+                    data-title="Тематические игротеки"
+                    data-text="Раз в месяц мы проводим тематические игротеки, посвящённые определённой игре или жанру. Анонсы публикуются в разделе «Афиша». Запись на такие встречи обязательна — количество мест ограничено, и они быстро заполняются.">
+                    Подробнее
+                </div>
+            </div>
+
+            <!-- 08. Уважение к ведущим -->
+            <div class="rule_card" data-category="behavior">
+                <div class="rule_header">
+                    <span class="rule_badge">08</span>
+                    <img src="user_d.png" class="card_icon" alt="Иконка">
+                </div>
+
+                <div class="rule_title">Уважение к ведущим</div>
+
+                <ul class="rule_points">
+                    <li>Ведущий — главный за столом во время партии.</li>
+                    <li>Спорные моменты решает ведущий.</li>
+                    <li>Не спорьте с ведущим во время игры — обсудите после.</li>
+                </ul>
+
+                <div class="button_more"
+                    data-badge="08"
+                    data-icon="user_d.png"
+                    data-title="Уважение к ведущим"
+                    data-text="Ведущий — главный за столом во время партии. Все спорные моменты решает именно он, опираясь на правила. Не спорьте с ведущим во время игры — это мешает процессу. Если остались вопросы, обсудите их после партии в спокойной обстановке.">
+                    Подробнее
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- МОДАЛКА ПРАВИЛА -->
+    <div class="rule-modal-overlay" id="rule-modal">
+        <div class="rule-modal">
+            <button class="rule-modal-close" id="rule-modal-close">×</button>
+
+            <div class="rule-modal-header">
+                <span class="rule-modal-badge" id="rule-modal-badge">01</span>
+                <img class="rule-modal-icon" id="rule-modal-icon">
+            </div>
+
+            <h2 class="rule-modal-title" id="rule-modal-title"></h2>
+
+            <ul class="rule-modal-points" id="rule-modal-points"></ul>
+        </div>
+    </div>
+
+
+    <!-- МОДАЛКА «Регистрация» -->
+        <div class="register-modal-overlay" id="register-modal">
+            <div class="register-modal">
+                <button class="register-modal-close" id="register-modal-close">×</button>
+
+                <h2 class="register-modal-title">Регистрация</h2>
+                <p class="register-modal-subtitle">Создайте аккаунт BoardSpace</p>
+
+                <form class="register-form" id="register-form">
+                    <div class="register-field">
+                        <label class="register-label">Имя</label>
+                        <input type="text" class="register-input" id="register-name" placeholder="Иван" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Email</label>
+                        <input type="email" class="register-input" id="register-email" placeholder="ivan@example.com" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Телефон</label>
+                        <input type="tel" class="register-input" id="register-phone" placeholder="+375 (29) 123-45-67" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Пароль</label>
+                        <input type="password" class="register-input" id="register-password" placeholder="Минимум 6 символов" required>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Повторите пароль</label>
+                        <input type="password" class="register-input" id="register-password2" placeholder="Ещё раз" required>
+                    </div>
+
+                    <button type="submit" class="register-submit">Зарегистрироваться</button>
+
+                    <p class="register-login-link">
+                        Уже есть аккаунт? <a href="#" id="open-login">Войти</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+
+        <!-- МОДАЛКА «Вход» -->
+        <div class="login-modal-overlay" id="login-modal">
+            <div class="login-modal">
+                <button class="login-modal-close" id="login-modal-close">×</button>
+
+                <h2 class="login-modal-title">Вход</h2>
+                <p class="login-modal-subtitle">Войдите в свой аккаунт</p>
+
+                <form class="login-form" id="login-form">
+                    <div class="login-field">
+                        <label class="login-label">Email</label>
+                        <input type="email" class="login-input" id="login-email" placeholder="ivan@example.com" required>
+                    </div>
+
+                    <div class="login-field">
+                        <label class="login-label">Пароль</label>
+                        <input type="password" class="login-input" id="login-password" placeholder="Ваш пароль" required>
+                    </div>
+
+                    <button type="submit" class="login-submit">Войти</button>
+
+                    <p class="login-register-link">
+                        Нет аккаунта? <a href="#" id="open-register">Зарегистрироваться</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+    <script src="rules_js.js"></script>
+    <script src="register_js.js"></script>
+    <script src="theme.js"></script>
+    <script src="burger_js.js"></script> 
+</body>
+</html>
