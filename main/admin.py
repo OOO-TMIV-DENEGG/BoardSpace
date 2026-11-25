@@ -116,3 +116,5 @@ class SnakeScoreAdmin(admin.ModelAdmin):
 admin.site.site_header = 'BoardSpace — админ-панель'
 admin.site.site_title = 'BoardSpace'
 admin.site.index_title = 'Управление клубом настольных игр'
+
+
