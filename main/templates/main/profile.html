@@ -1,80 +1,191 @@
 ﻿{% extends "main/base.html" %}
 {% load static %}
 
-{% block title %}BoardSpace - Профиль{% endblock %}
+{% block title %}BoardSpace - Личный кабинет{% endblock %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}">
-    <link rel="stylesheet" href="{% static 'main/css/style_Library.css' %}">
-    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/style_profile.css' %}?v=2">
 {% endblock %}
 
 {% block content %}
 
-    <div class="library_game">
-        <p class="name">Личный кабинет</p>
+    <div class="profile_container">
 
-        <!-- Будущие записи -->
-        <div class="profile_section">
-            <h2 class="profile_section_title">Мои записи</h2>
+        <!-- ПРОФИЛЬ -->
+        <section class="profile_hero">
+            <div class="profile_avatar">{{ user.first_name|default:user.username|first|upper }}</div>
+
+            <div class="profile_hero_info">
+                <h1 class="profile_name">{{ user.first_name|default:user.username }}</h1>
+                <p class="profile_email">{{ user.email|default:user.username }}</p>
+                {% if user.profile.phone %}
+                <p class="profile_meta">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>{{ user.profile.phone }}</span>
+                </p>
+                {% endif %}
+                <p class="profile_meta">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    В клубе с <span>{{ user.date_joined|date:'j E Y' }}</span>
+                </p>
+            </div>
+
+            <div class="profile_hero_badge">
+                <i class="fa-solid fa-dice"></i>
+                <span>Игрок BoardSpace</span>
+            </div>
+        </section>
+
+        <!-- СТАТИСТИКА -->
+        <section class="profile_stats">
+            <div class="stat_card">
+                <span class="stat_number">{{ active_count }}</span>
+                <span class="stat_label">активных записей</span>
+            </div>
+
+            <div class="stat_card">
+                <span class="stat_number">{{ total_count }}</span>
+                <span class="stat_label">всего записей</span>
+            </div>
+
+            <div class="stat_card">
+                <span class="stat_number">{{ visited_count }}</span>
+                <span class="stat_label">игротек посещено</span>
+            </div>
+
+            <div class="stat_card">
+                <span class="stat_number">{{ days_in_club }}</span>
+                <span class="stat_label">дней в клубе</span>
+            </div>
+        </section>
+
+        <!-- МОИ ЗАПИСИ -->
+        <section class="profile_section">
+            <h2 class="profile_section_title">Мои записи на игротеки</h2>
 
             {% if upcoming_regs %}
-            <div class="library">
+            <div class="bookings_list">
                 {% for reg in upcoming_regs %}
-                <div class="game">
-                    <div class="img_wrapper">
-                        <img src="{{ reg.event.game.image_url }}" class="img">
-                        <span class="game_tag tag_strategy">{{ reg.event.get_event_type_display }}</span>
+                <div class="booking_card">
+                    <img src="{{ reg.event.game.image_url }}" class="booking_img" alt="{{ reg.event.game.title }}">
+                    <div class="booking_info">
+                        <div class="booking_top">
+                            <p class="booking_title">{{ reg.event.game.title }}</p>
+                            <span class="booking_status active">{{ reg.get_status_display }}</span>
+                        </div>
+
+                        <p class="booking_meta">
+                            <i class="fa-solid fa-calendar"></i>
+                            {{ reg.event.date_time|date:'j E, H:i' }}
+                        </p>
+                        <p class="booking_meta">
+                            <i class="fa-solid fa-location-dot"></i>
+                            {{ reg.event.location|default:'в клубе' }}
+                        </p>
+                        <p class="booking_meta">
+                            <i class="fa-solid fa-user-group"></i>
+                            Ведущий: {{ reg.event.host.first_name|default:reg.event.host.username }}
+                        </p>
+
+                        <div class="booking_actions">
+                            <form method="post" action="{% url 'cancel_booking' reg.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="booking_cancel">Отменить запись</button>
+                            </form>
+                        </div>
                     </div>
-
-                    <p class="name">{{ reg.event.game.title }}</p>
-                    <p class="info">{{ reg.event.date_time|date:'j E, H:i' }}</p>
-                    <p class="info">Место: {{ reg.event.location|default:'в клубе' }}</p>
-                    <p class="info">Статус: {{ reg.get_status_display }}</p>
-
-                    <form method="post" action="{% url 'cancel_booking' reg.id %}">
-                        {% csrf_token %}
-                        <button type="submit" class="button_more profile_cancel_btn">Отменить запись</button>
-                    </form>
                 </div>
                 {% endfor %}
             </div>
             {% else %}
-            <p class="profile_empty">Пока нет активных записей. Выберите игру в <a href="{% url 'index' %}">афише</a>!</p>
+            <div class="profile_empty">
+                <i class="fa-solid fa-ticket"></i>
+                <p>Активных записей пока нет.</p>
+                <a href="{% url 'index' %}" class="profile_empty_link">→ посмотреть афишу</a>
+            </div>
             {% endif %}
-        </div>
+        </section>
 
-        <!-- История игр -->
-        <div class="profile_section">
-            <h2 class="profile_section_title">История игр</h2>
+        <!-- ИСТОРИЯ ПОСЕЩЕНИЙ -->
+        <section class="profile_section">
+            <h2 class="profile_section_title">История посещений</h2>
 
             {% if history_regs %}
-            <div class="library">
+            <div class="bookings_list">
                 {% for reg in history_regs %}
-                <div class="game">
-                    <div class="img_wrapper">
-                        <img src="{{ reg.event.game.image_url }}" class="img">
-                        <span class="game_tag {% if reg.status == 'attended' %}tag_family{% else %}tag_party{% endif %}">{{ reg.get_status_display }}</span>
-                    </div>
+                <div class="booking_card">
+                    <img src="{{ reg.event.game.image_url }}" class="booking_img" alt="{{ reg.event.game.title }}">
+                    <div class="booking_info">
+                        <div class="booking_top">
+                            <p class="booking_title">{{ reg.event.game.title }}</p>
+                            <span class="booking_status done">{{ reg.get_status_display }}</span>
+                        </div>
 
-                    <p class="name">{{ reg.event.game.title }}</p>
-                    <p class="info">{{ reg.event.date_time|date:'j E Y, H:i' }}</p>
-                    <p class="info">Ведущий: {{ reg.event.host.first_name|default:reg.event.host.username }}</p>
+                        <p class="booking_meta">
+                            <i class="fa-solid fa-calendar"></i>
+                            {{ reg.event.date_time|date:'j E Y, H:i' }}
+                        </p>
+                        <p class="booking_meta">
+                            <i class="fa-solid fa-user-group"></i>
+                            Ведущий: {{ reg.event.host.first_name|default:reg.event.host.username }}
+                        </p>
+                        {% if reg.comment %}
+                        <p class="booking_comment">{{ reg.comment }}</p>
+                        {% endif %}
+                    </div>
                 </div>
                 {% endfor %}
             </div>
             {% else %}
-            <p class="profile_empty">Здесь появится история ваших игр после первых игротек.</p>
+            <div class="profile_empty">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <p>Здесь появятся завершённые игротеки.</p>
+            </div>
             {% endif %}
-        </div>
+        </section>
 
-        <!-- Выход -->
-        <div class="profile_section">
-            <form method="post" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button type="submit" class="button_more">Выйти из аккаунта</button>
-            </form>
-        </div>
+        <!-- ЛИЧНЫЕ ДАННЫЕ -->
+        <section class="profile_section">
+            <h2 class="profile_section_title">Личные данные</h2>
+
+            <div class="profile_data">
+                <div class="profile_form">
+                    <div class="register-field">
+                        <label class="register-label">Имя</label>
+                        <input type="text" class="register-input" value="{{ user.first_name }}" readonly>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Email</label>
+                        <input type="email" class="register-input" value="{{ user.email }}" readonly>
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Телефон</label>
+                        <input type="tel" class="register-input" value="{{ user.profile.phone }}" readonly>
+                    </div>
+
+                    <div class="profile_form_actions">
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="profile_logout">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                Выйти из аккаунта
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="profile_hint">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <p>
+                        Данные берутся из вашего аккаунта BoardSpace
+                        и используются для записей на игротеки клуба.
+                    </p>
+                </div>
+            </div>
+        </section>
+
     </div>
 
 {% endblock %}

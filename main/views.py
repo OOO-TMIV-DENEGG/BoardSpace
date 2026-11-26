@@ -97,9 +97,15 @@ def profile(request):
     history_regs = my_regs.filter(
         event__date_time__lt=now
     ).exclude(status='cancelled').order_by('-event__date_time')
+    visited_regs = history_regs.filter(status='attended')
+    days_in_club = max((timezone.now() - request.user.date_joined).days, 0)
     context = {
         'upcoming_regs': upcoming_regs,
         'history_regs': history_regs,
+        'active_count': upcoming_regs.count(),
+        'total_count': my_regs.exclude(status='cancelled').count(),
+        'visited_count': visited_regs.count(),
+        'days_in_club': days_in_club,
     }
     return render(request, 'main/profile.html', context)
 
