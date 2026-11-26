@@ -808,10 +808,9 @@ input:checked + .slider i {
     display: grid;
     grid-template-areas:
         "upcoming_games_text1 upcoming_games_link"
-        "row1 row1"
-        "row2 row2";
+        "row1 row1";
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 10fr 45fr 45fr;
+    grid-template-rows: auto 1fr;
     gap: 15px;
     padding: 15px;
     background: var(--card-bg);
@@ -857,11 +856,14 @@ input:checked + .slider i {
     background: var(--card-inner);
     border-radius: 10px;
     padding: 5px;
+    min-height: 0;
+    overflow: hidden;
     transition: transform 0.3s ease, background 0.3s ease;
 }
 
 .row1 { grid-area: row1; }
-.row2 { grid-area: row2; }
+
+.row2 { grid-area: row2; min-height: 0; }
 
 .row1:hover,
 .row2:hover {

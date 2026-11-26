@@ -26,7 +26,7 @@ def index(request):
         .filter(status='planned', date_time__gte=now)
         .select_related('game', 'host')
     )
-    upcoming = events[:2]
+    upcoming = events[:1]
     popular_games = Game.objects.all()[:8]
     context = {
         'events': events,
