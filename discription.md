@@ -1,85 +1,84 @@
-## Проектирование базы данных и документация
+## Database Design and Documentation
 
-### Идентификация сущностей и атрибутов:
-1. **Games** — Каталог настольных игр
-2. **Users** — Системные аккаунты для организаторов, ведущих и зарегистрированных игроков (опционально)
-3. **Events** — Расписание игротек (событий)
-4. **Registrations** — Записи участников на конкретные игротеки (бронирования)
+### Entity and Attribute Identification:
+1. **Games** — Board game catalog
+2. **Users** — System accounts for organizers, game hosts, and registered players (optional)
+3. **Events** — Game night (event) schedule
+4. **Registrations** — Participant registrations for specific game nights (bookings)
 
 ---
 
-### Проектирование таблиц:
+### Table Design:
 
 #### Table name: Games
-* **Description:** Хранит каталог настольных игр клуба
-* **Attributes:**
-  * `GameID`: INTEGER, PK, NOT NULL — Уникальный идентификатор игры.
-  * `Title`: VARCHAR(200), NOT NULL, UNIQUE — Название игры (отображается в каталоге и афише).
-  * `Description`: TEXT, NOT NULL — Подробное описание, правила или атмосфера игры для новичков.
-  * `MinPlayers`: INTEGER, NOT NULL, CHECK (MinPlayers > 0) — Минимальное число участников.
-  * `MaxPlayers`: INTEGER, NOT NULL, CHECK (MaxPlayers >= MinPlayers) — Максимальное число участников.
-  * `Image`: VARCHAR(255) — Ссылка или путь к фотографии коробки/процесса игры.
-* **Constraints:**
-  * `PK_Games`: PRIMARY KEY (GameID)
-  * `UQ_GameTitle`: UNIQUE (Title)
-  * `CHK_Players`: CHECK (MaxPlayers >= MinPlayers)
+- **Description:** Stores the club's board game catalog
+- **Attributes:**
+  - `GameID`: INTEGER, PK, NOT NULL — Unique game identifier.
+  - `Title`: VARCHAR(200), NOT NULL, UNIQUE — Game title (displayed in the catalog and event schedule).
+  - `Description`: TEXT, NOT NULL — Detailed description, rules, or atmosphere of the game for beginners.
+  - `MinPlayers`: INTEGER, NOT NULL, CHECK (MinPlayers > 0) — Minimum number of players.
+  - `MaxPlayers`: INTEGER, NOT NULL, CHECK (MaxPlayers >= MinPlayers) — Maximum number of players.
+  - `Image`: VARCHAR(255) — URL or path to the game box/gameplay photo.
+- **Constraints:**
+  - `PK_Games`: PRIMARY KEY (GameID)
+  - `UQ_GameTitle`: UNIQUE (Title)
+  - `CHK_Players`: CHECK (MaxPlayers >= MinPlayers)
 
 #### Table name: Users (Django Auth / `auth_user`)
-* **Description:** Хранит учетные записи пользователей (организатора Игоря, ведущих и игроков, по желанию создавших аккаунт)
-* **Attributes:**
-  * `id`: INTEGER, PK, NOT NULL — Уникальный идентификатор пользователя.
-  * `username`: VARCHAR(150), NOT NULL, UNIQUE — Имя пользователя / логин.
-  * `email`: VARCHAR(254), UNIQUE — Электронная почта.
-  * `is_staff`: BOOLEAN, NOT NULL — Флаг доступа к панели администратора (для Игоря и ведущих).
-* **Constraints:**
-  * `PK_Users`: PRIMARY KEY (id)
-  * `UQ_Username`: UNIQUE (username)
+- **Description:** Stores user accounts (organizer Igor, game hosts, and players who chose to create an account)
+- **Attributes:**
+  - `id`: INTEGER, PK, NOT NULL — Unique user identifier.
+  - `username`: VARCHAR(150), NOT NULL, UNIQUE — Username / login.
+  - `email`: VARCHAR(254), UNIQUE — Email address.
+  - `is_staff`: BOOLEAN, NOT NULL — Admin panel access flag (for Igor and game hosts).
+- **Constraints:**
+  - `PK_Users`: PRIMARY KEY (id)
+  - `UQ_Username`: UNIQUE (username)
 
 #### Table name: Events
-* **Description:** Хранит информацию о запланированных игротеках (сессиях)
-* **Attributes:**
-  * `EventID`: INTEGER, PK, NOT NULL — Уникальный идентификатор конкретной игротеки.
-  * `GameID`: INTEGER, FK (REFERENCES Games), NOT NULL — Внешний ключ, связывающий событие с игрой из каталога.
-  * `HostID`: INTEGER, FK (REFERENCES Users), NOT NULL — Внешний ключ на пользователя (ведущего или организатора Игоря), который проводит игротеку.
-  * `DateTime`: TIMESTAMP, NOT NULL — Дата и точное время начала встречи.
-  * `MaxSeats`: INTEGER, NOT NULL, CHECK (MaxSeats > 0) — Лимит мест за столом для этой игротеки.
-  * `TableInfo`: VARCHAR(50) — Уточнение места (например, «Стол №1, у окна»).
-* **Constraints:**
-  * `PK_Events`: PRIMARY KEY (EventID)
-  * `FK_Events_Games`: FOREIGN KEY (GameID) REFERENCES Games (GameID) ON DELETE CASCADE
-  * `FK_Events_Users`: FOREIGN KEY (HostID) REFERENCES Users (id)
+- **Description:** Stores information about scheduled game nights (sessions)
+- **Attributes:**
+  - `EventID`: INTEGER, PK, NOT NULL — Unique identifier for a specific game night.
+  - `GameID`: INTEGER, FK (REFERENCES Games), NOT NULL — Foreign key linking the event to a game from the catalog.
+  - `HostID`: INTEGER, FK (REFERENCES Users), NOT NULL — Foreign key referencing the user (game host or organizer Igor) running the session.
+  - `DateTime`: TIMESTAMP, NOT NULL — Exact start date and time of the session.
+  - `MaxSeats`: INTEGER, NOT NULL, CHECK (MaxSeats > 0) — Seat limit at the table for this game night.
+  - `TableInfo`: VARCHAR(50) — Location details (e.g., "Table #1, by the window").
+- **Constraints:**
+  - `PK_Events`: PRIMARY KEY (EventID)
+  - `FK_Events_Games`: FOREIGN KEY (GameID) REFERENCES Games (GameID) ON DELETE CASCADE
+  - `FK_Events_Users`: FOREIGN KEY (HostID) REFERENCES Users (id)
 
 #### Table name: Registrations
-* **Description:** Хранит информацию о записях участников на игротеки (как от гостей, так и от зарегистрированных пользователей)
-* **Attributes:**
-  * `RegistrationID`: INTEGER, PK, NOT NULL — Уникальный идентификатор конкретной брони.
-  * `EventID`: INTEGER, FK (REFERENCES Events), NOT NULL — Внешний ключ, указывающий на игротеку.
-  * `UserID`: INTEGER, FK (REFERENCES Users), NULL — Внешний ключ на аккаунт игрока (заполняется, если пользователь авторизован; для гостей остается `NULL`).
-  * `FullName`: VARCHAR(150), NOT NULL — Фамилия и имя участника (для встречи в клубе).
-  * `Age`: INTEGER, NOT NULL, CHECK (Age > 0) — Возраст участника.
-  * `Phone`: VARCHAR(20), NOT NULL — Номер телефона для связи и подтверждения брони.
-  * `CreatedAt`: TIMESTAMP, NOT NULL, DEFAULT CURRENT_TIMESTAMP — Дата и время создания записи (автоматически).
-* **Constraints:**
-  * `PK_Registrations`: PRIMARY KEY (RegistrationID)
-  * `FK_Registrations_Events`: FOREIGN KEY (EventID) REFERENCES Events (EventID) ON DELETE CASCADE
-  * `FK_Registrations_Users`: FOREIGN KEY (UserID) REFERENCES Users (id) ON DELETE SET NULL
+- **Description:** Stores participant bookings for game nights (both from guests and registered users)
+- **Attributes:**
+  - `RegistrationID`: INTEGER, PK, NOT NULL — Unique identifier for a specific booking.
+  - `EventID`: INTEGER, FK (REFERENCES Events), NOT NULL — Foreign key pointing to the game night.
+  - `UserID`: INTEGER, FK (REFERENCES Users), NULL — Foreign key referencing the player's account (populated if the user is authenticated; remains `NULL` for guests).
+  - `FullName`: VARCHAR(150), NOT NULL — Participant's full name (for check-in at the club).
+  - `Age`: INTEGER, NOT NULL, CHECK (Age > 0) — Participant's age.
+  - `Phone`: VARCHAR(20), NOT NULL — Phone number for contact and booking confirmation.
+  - `CreatedAt`: TIMESTAMP, NOT NULL, DEFAULT CURRENT_TIMESTAMP — Date and time the booking was created (automatic).
+- **Constraints:**
+  - `PK_Registrations`: PRIMARY KEY (RegistrationID)
+  - `FK_Registrations_Events`: FOREIGN KEY (EventID) REFERENCES Events (EventID) ON DELETE CASCADE
+  - `FK_Registrations_Users`: FOREIGN KEY (UserID) REFERENCES Users (id) ON DELETE SET NULL
 
 ---
 
-### Архитектурные особенности:
-* **Гибридная система регистрации:** Создание постоянного аккаунта для обычных игроков не является обязательным, что обеспечивает быстрое бронирование «в 2 клика» для новичков. Однако те игроки, которые решили зарегистрироваться, могут привязывать свои брони к аккаунту через необязательное поле `UserID` (со значением `NULL` для гостей).
-* **Права организатора и ведущих:** Используется модель пользователей (`Users`), где у администратора и ведущих активирован флаг `is_staff = True`. Поле `HostID` в таблице `Events` ссылается на эту таблицу, позволяя назначать ведущих из панели управления.
+### Architectural Features:
+- **Hybrid Registration System:** Creating a permanent account is not mandatory for regular players, ensuring fast "2-click" booking for newcomers. However, players who choose to register can link their bookings to their account via the optional `UserID` field (set to `NULL` for guests).
+- **Organizer and Host Permissions:** Uses the `Users` model, where the administrator and game hosts have the `is_staff = True` flag enabled. The `HostID` field in the `Events` table references this table, allowing hosts to be assigned directly from the admin panel.
 
 ---
 
-### Взаимосвязи:
-* **Games – Events (Один-ко-многим):** одна настольная игра может проводиться на множестве игротек в разное время, но каждая игротека привязана ровно к одной игре.
-  * `Events.GameID` является внешним ключом, ссылающимся на `Games.GameID`.
-* **Users – Events (Один-ко-многим):** один ведущий может проводить множество игротек, но каждая игротека закреплена за конкретным ведущим.
-  * `Events.HostID` является внешним ключом, ссылающимся на `Users.id`.
-* **Events – Registrations (Один-ко-многим):** на одну игротеку может быть создано множество записей от участников, но каждая запись относится только к одной конкретной игротеке.
-  * `Registrations.EventID` является внешним ключом, ссылающимся на `Events.EventID`.
-* **Users – Registrations (Один-ко-многим, опционально):** один зарегистрированный пользователь может иметь множество бронирований, при этом для незарегистрированных гостей связь отсутствует (`NULL`).
-  * `Registrations.UserID` является внешним ключом, ссылающимся на `Users.id`.
+### Relationships:
+- **Games – Events (One-to-Many):** One board game can be played across multiple game nights at different times, but each game night is tied to exactly one game.
+  - `Events.GameID` is a foreign key referencing `Games.GameID`.
+- **Users – Events (One-to-Many):** One game host can run multiple game nights, but each game night is assigned to one specific host.
+  - `Events.HostID` is a foreign key referencing `Users.id`.
+- **Events – Registrations (One-to-Many):** Multiple participant registrations can be created for a single game night, but each registration belongs to only one specific game night.
+  - `Registrations.EventID` is a foreign key referencing `Events.EventID`.
+- **Users – Registrations (One-to-Many, optional):** One registered user can have multiple bookings, while unregistered guests have no associated user record.
 
 ---
