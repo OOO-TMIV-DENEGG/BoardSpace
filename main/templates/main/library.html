@@ -4,9 +4,7 @@
 {% block title %}BoardSpace - Игры{% endblock %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'main/css/style_Library.css' %}">
-    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}">
-    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/style_Library.css' %}?v=3">
 {% endblock %}
 
 {% block content %}
@@ -35,7 +33,7 @@
                     </div>
 
                     <p class="name">{{ game.title }}</p>
-                    <p class="info">{{ game.min_players }}–{{ game.max_players }} игроков{% if game.duration_min %} · {{ game.duration_min }} мин{% endif %}</p>
+                    <p class="info">{{ game.min_players }}–{{ game.max_players }} игроков · {{ game.duration_label }} · {{ game.price_label }}</p>
 
                     <div class="button_more"
                         data-title="{{ game.title }}"
@@ -45,13 +43,15 @@
                         data-text="{{ game.description }}"
                         data-feature1="От {{ game.min_players }} до {{ game.max_players }} игроков"
                         data-feature2="{{ game.get_difficulty_display }} сложность"
-                        data-feature3="{% if game.duration_min %}Партия ~{{ game.duration_min }} минут{% else %}Длительность уточняйте{% endif %}"
-                        data-feature4="Есть в нашей игротеке"
+                        data-feature3="Партия: {{ game.duration_label }}"
+                        data-feature4="Стоимость участия: {{ game.price_label }}"
                         data-players="{{ game.min_players }}–{{ game.max_players }}"
-                        data-time="{% if game.duration_min %}{{ game.duration_min }} мин{% else %}—{% endif %}"
+                        data-time="{{ game.duration_label }}"
                         data-age="{{ game.age_limit|default:'10+' }}"
                         data-difficulty="{{ game.get_difficulty_display }}"
-                        data-seats="Есть в коллекции клуба">
+                        data-price="{{ game.price_label }}"
+                        data-event-id="{{ game.next_event.id|default:'' }}"
+                        data-seats="{% if game.next_event %}Ближайшая игротека: {{ game.next_event.date_time|date:'j E, H:i' }}{% else %}Ближайшей игротеки пока нет{% endif %}">
                         Подробнее
                     </div>
                 </div>
@@ -61,68 +61,7 @@
         </div>
 
         <!-- МОДАЛКА ИГРЫ -->
-        <div class="modal-overlay" id="modal">
-            <div class="modal">
-                <button class="modal-close" id="modal-close">×</button>
-
-                <div class="modal-grid">
-
-                    <!-- Левая часть: картинка -->
-                    <div class="modal-left">
-                        <div class="modal-bg" id="modal-bg"></div>
-                        <img class="modal-img" id="modal-img">
-                    </div>
-
-                    <!-- Правая часть: инфо -->
-                    <div class="modal-right">
-                        <h2 class="modal-title" id="modal-title"></h2>
-
-                        <div class="modal-tags">
-                            <span class="modal-tag" id="modal-tag1"></span>
-                            <span class="modal-tag" id="modal-tag2"></span>
-                        </div>
-
-                        <p class="modal-text" id="modal-text"></p>
-
-                        <h3 class="modal-subtitle">Особенности</h3>
-                        <ul class="modal-features">
-                            <li id="modal-feature1"></li>
-                            <li id="modal-feature2"></li>
-                            <li id="modal-feature3"></li>
-                            <li id="modal-feature4"></li>
-                        </ul>
-
-                        <div class="modal-info-grid">
-                            <div class="modal-info-card">
-                                <span class="modal-info-label">Игроки</span>
-                                <span class="modal-info-value" id="modal-players"></span>
-                            </div>
-
-                            <div class="modal-info-card">
-                                <span class="modal-info-label">Время</span>
-                                <span class="modal-info-value" id="modal-time"></span>
-                            </div>
-
-                            <div class="modal-info-card">
-                                <span class="modal-info-label">Возраст</span>
-                                <span class="modal-info-value" id="modal-age"></span>
-                            </div>
-
-                            <div class="modal-info-card">
-                                <span class="modal-info-label">Сложность</span>
-                                <span class="modal-info-value" id="modal-difficulty"></span>
-                            </div>
-                        </div>
-
-                        <div class="modal-footer">
-                            <button class="modal-btn">Записаться</button>
-                            <span class="modal-seats" id="modal-seats"></span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
+        {% include 'main/includes/game_modal.html' %}
 
         {% include 'main/includes/booking_modal.html' %}
 

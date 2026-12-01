@@ -104,6 +104,17 @@ class Game(models.Model):
         return "Бесплатно" if not self.price else f"{self.price:.0f} BYN"
 
     @property
+    def next_event(self):
+        """Ближайшая открытая игротека по этой игре."""
+        from django.utils import timezone
+        return (
+            self.events
+            .filter(status='planned', is_public=True, date_time__gte=timezone.now())
+            .order_by('date_time')
+            .first()
+        )
+
+    @property
     def image_url(self):
         """URL картинки или заглушка, если обложка не загружена"""
         if self.image:
@@ -239,6 +250,10 @@ class Event(models.Model):
         """Сколько мест осталось"""
         registered = self.registrations.filter(status__in=['registered', 'attended']).count()
         return self.max_seats - registered
+
+    @property
+    def registered_count(self):
+        return self.registrations.filter(status__in=['registered', 'attended']).count()
 
 
 # ============ ТАБЛИЦА REGISTRATIONS (Регистрации) ============

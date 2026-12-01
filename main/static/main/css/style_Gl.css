@@ -593,6 +593,100 @@ input:checked + .slider i {
     display: block;
 }
 
+.poster_price_badge,
+.poster_badge {
+    position: absolute;
+    z-index: 2;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 6px 9px;
+    border-radius: 7px;
+    white-space: nowrap;
+}
+
+.poster_price_badge {
+    top: 8px;
+    right: 8px;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.poster_badge {
+    top: 8px;
+    left: 8px;
+    background: rgba(13, 18, 32, 0.78);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(4px);
+}
+
+.poster_badge_club {
+    color: #a48fff;
+}
+
+.poster_badge_player {
+    color: #78c95a;
+}
+
+.game_block_poster {
+    cursor: pointer;
+}
+
+.game_block_poster:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 2px;
+}
+
+.poster_empty {
+    flex: 1 0 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 180px;
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+}
+
+.poster_empty i {
+    font-size: 28px;
+    color: var(--accent-light);
+}
+
+.poster_empty p {
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.poster_empty span {
+    font-size: 13px;
+}
+
+.poster_empty_link {
+    margin-top: 6px;
+    color: #fff;
+    background: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 16px;
+    border-radius: 8px;
+    transition: background 0.25s ease;
+}
+
+.poster_empty_link:hover {
+    background: var(--accent-hover);
+}
+
 .poster_info {
     grid-area: poster_info;
     display: grid;

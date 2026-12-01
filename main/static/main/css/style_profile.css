@@ -260,6 +260,12 @@ body.light-theme {
     background: rgba(120, 201, 90, 0.1);
 }
 
+.booking_status.planned {
+    color: var(--accent-light);
+    border: 1px solid var(--accent-light);
+    background: rgba(164, 143, 255, 0.12);
+}
+
 .booking_status.done {
     color: var(--text-dim);
     border: 1px solid var(--border-strong);

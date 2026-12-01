@@ -122,6 +122,56 @@
             {% endif %}
         </section>
 
+        <!-- МОИ ИГРЫ -->
+        <section class="profile_section">
+            <div class="profile_section_head">
+                <h2 class="profile_section_title">Мои игры</h2>
+                <a href="{% url 'player_game_create' %}" class="profile_edit_link">
+                    <i class="fa-solid fa-plus"></i>
+                    Создать игру
+                </a>
+            </div>
+
+            {% if created_events %}
+            <div class="bookings_list">
+                {% for event in created_events %}
+                <div class="booking_card">
+                    <img src="{{ event.game.image_url }}" class="booking_img" alt="{{ event.game.title }}">
+                    <div class="booking_info">
+                        <div class="booking_top">
+                            <p class="booking_title">{{ event.game.title }}</p>
+                            <span class="booking_status {{ event.status }}">{{ event.get_status_display }}</span>
+                        </div>
+
+                        <p class="booking_meta">
+                            <i class="fa-regular fa-calendar"></i>
+                            {{ event.date_time|date:'j E Y' }} · {{ event.time_label }}
+                        </p>
+                        <p class="booking_meta">
+                            <i class="fa-solid fa-chair"></i>
+                            {{ event.table.name|default:'Стол не назначен' }} · {{ event.host_label }}
+                        </p>
+                        <p class="booking_meta">
+                            <i class="fa-solid fa-users"></i>
+                            Записано {{ event.registered_count }} из {{ event.max_seats }} · {{ event.price_label }}
+                        </p>
+                        <p class="booking_meta">
+                            <i class="fa-solid fa-lock"></i>
+                            {% if event.is_public %}Открыта для всех{% else %}Только по приглашению{% endif %}
+                        </p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="profile_empty">
+                <i class="fa-solid fa-dice"></i>
+                <p>Вы ещё не создавали свои игры.</p>
+                <a href="{% url 'player_game_create' %}" class="profile_empty_link">→ создать игру</a>
+            </div>
+            {% endif %}
+        </section>
+
         <!-- ИСТОРИЯ ПОСЕЩЕНИЙ -->
         <section class="profile_section">
             <h2 class="profile_section_title">История посещений</h2>

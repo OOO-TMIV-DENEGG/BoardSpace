@@ -12,6 +12,7 @@ PHONE_RE = re.compile(r'^(\+375|80)\s?\(?(17|25|29|33|44)\)?\s?\d{3}[\s-]?\d{2}[
 CLUB_OPEN_HOUR = 12
 CLUB_CLOSE_HOUR = 23
 MIN_PLAYER_GAME_LEAD_DAYS = 3
+CLUB_LOCATION = 'Клуб BoardSpace, ул. Советская, 15'
 ACTIVE_EVENT_STATUSES = ('pending', 'planned', 'ongoing')
 
 

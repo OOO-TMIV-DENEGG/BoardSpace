@@ -105,33 +105,85 @@ function getTagClass(tagText) {
     return map[tagText] || "tag_strategy";
 }
 
+function fillGameModal(data) {
+    const imgSrc = data.img;
+    gameModalImg.src = imgSrc;
+    gameModalBg.style.backgroundImage = `url(${imgSrc})`;
+
+    document.getElementById("modal-title").textContent = data.title;
+
+    const tag1 = document.getElementById("modal-tag1");
+    tag1.textContent = data.tag1;
+    tag1.className = "modal-tag " + getTagClass(data.tag1);
+
+    const tag2 = document.getElementById("modal-tag2");
+    tag2.textContent = data.tag2;
+    tag2.className = "modal-tag " + getTagClass(data.tag2);
+
+    document.getElementById("modal-text").textContent = data.text;
+    document.getElementById("modal-feature1").textContent = data.feature1;
+    document.getElementById("modal-feature2").textContent = data.feature2;
+    document.getElementById("modal-feature3").textContent = data.feature3;
+    document.getElementById("modal-feature4").textContent = data.feature4;
+    document.getElementById("modal-players").textContent = data.players;
+    document.getElementById("modal-time").textContent = data.time;
+    document.getElementById("modal-age").textContent = data.age;
+    document.getElementById("modal-difficulty").textContent = data.difficulty;
+    document.getElementById("modal-price").textContent = data.price;
+    document.getElementById("modal-seats").textContent = data.seats;
+
+    const modalBooking = gameModal ? gameModal.querySelector(".modal-btn") : null;
+    if (modalBooking) {
+        if (data.eventId) modalBooking.dataset.eventId = data.eventId;
+        else delete modalBooking.dataset.eventId;
+    }
+}
+
+function dataFromCard(card) {
+    return {
+        img: card.dataset.gameImg,
+        title: card.dataset.gameTitle,
+        tag1: card.dataset.gameTag1,
+        tag2: card.dataset.gameTag2,
+        text: card.dataset.gameText,
+        feature1: card.dataset.gameFeature1,
+        feature2: card.dataset.gameFeature2,
+        feature3: card.dataset.gameFeature3,
+        feature4: card.dataset.gameFeature4,
+        players: card.dataset.gamePlayers,
+        time: card.dataset.gameTime,
+        age: card.dataset.gameAge,
+        difficulty: card.dataset.gameDifficulty,
+        price: card.dataset.gamePrice,
+        seats: card.dataset.gameSeats,
+        eventId: card.dataset.eventId,
+    };
+}
+
+// Клик по карточке афиши открывает описание игры
+document.querySelectorAll(".game_block_poster").forEach(card => {
+    const open = () => {
+        fillGameModal(dataFromCard(card));
+        gameModal.classList.add("active");
+    };
+
+    card.addEventListener("click", (e) => {
+        if (e.target.closest(".poster_butten")) return;
+        open();
+    });
+
+    card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            if (e.target.closest(".poster_butten")) return;
+            e.preventDefault();
+            open();
+        }
+    });
+});
+
 gameModalBtns.forEach(btn => {
     btn.addEventListener("click", () => {
-        const imgSrc = btn.dataset.img;
-        gameModalImg.src = imgSrc;
-        gameModalBg.style.backgroundImage = `url(${imgSrc})`;
-
-        document.getElementById("modal-title").textContent = btn.dataset.title;
-
-        const tag1 = document.getElementById("modal-tag1");
-        tag1.textContent = btn.dataset.tag1;
-        tag1.className = "modal-tag " + getTagClass(btn.dataset.tag1);
-
-        const tag2 = document.getElementById("modal-tag2");
-        tag2.textContent = btn.dataset.tag2;
-        tag2.className = "modal-tag " + getTagClass(btn.dataset.tag2);
-
-        document.getElementById("modal-text").textContent      = btn.dataset.text;
-        document.getElementById("modal-feature1").textContent  = btn.dataset.feature1;
-        document.getElementById("modal-feature2").textContent  = btn.dataset.feature2;
-        document.getElementById("modal-feature3").textContent  = btn.dataset.feature3;
-        document.getElementById("modal-feature4").textContent  = btn.dataset.feature4;
-        document.getElementById("modal-players").textContent   = btn.dataset.players;
-        document.getElementById("modal-time").textContent      = btn.dataset.time;
-        document.getElementById("modal-age").textContent       = btn.dataset.age;
-        document.getElementById("modal-difficulty").textContent = btn.dataset.difficulty;
-        document.getElementById("modal-seats").textContent     = btn.dataset.seats;
-
+        fillGameModal(btn.dataset);
         gameModal.classList.add("active");
     });
 });

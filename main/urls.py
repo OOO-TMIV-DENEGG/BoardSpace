@@ -12,6 +12,8 @@ urlpatterns = [
 
     path('profile/', views.profile, name='profile'),
     path('profile/edit/', views.profile_edit, name='profile_edit'),
+    path('my-games/new/', views.player_game_create, name='player_game_create'),
+    path('my-games/availability/', views.game_availability, name='game_availability'),
     path('accounts/send-code/', views.send_code, name='send_code'),
     path('accounts/register/', views.register, name='register'),
     path('accounts/login/', views.login_view, name='login'),

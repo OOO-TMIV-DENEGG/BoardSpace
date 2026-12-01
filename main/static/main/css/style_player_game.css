@@ -1,0 +1,166 @@
+/* ============================================================
+   СОЗДАНИЕ СВОЕЙ ИГРЫ
+   ============================================================ */
+
+.player_game_container {
+    padding-bottom: 40px;
+}
+
+.player_game_hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.player_game_hero .profile_email {
+    max-width: 720px;
+    line-height: 1.5;
+}
+
+.player_game_form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.player_game_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.player_game_form .form-control {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text-main);
+    background: var(--card-inner);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 11px 13px;
+    outline: none;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.player_game_form .form-control:focus {
+    border-color: var(--accent);
+    background: var(--card-inner-hover);
+}
+
+.player_game_form select.form-control {
+    appearance: none;
+    cursor: pointer;
+}
+
+.player_game_form .form-textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.player_game_block {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+}
+
+.player_game_block legend {
+    padding: 0 6px;
+}
+
+.player_game_radios {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.player_game_radio,
+.player_game_check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text-main);
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.player_game_radio input,
+.player_game_check input {
+    margin-top: 3px;
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.player_game_hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.player_game_hint_error {
+    color: var(--error);
+}
+
+.player_game_host_disabled {
+    opacity: 0.55;
+}
+
+.player_game_notice {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(98, 67, 186, 0.12);
+    border: 1px solid rgba(164, 143, 255, 0.28);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.player_game_notice i {
+    color: var(--accent-light);
+    font-size: 18px;
+    margin-top: 1px;
+}
+
+.player_game_notice p + p {
+    margin-top: 4px;
+}
+
+.player_game_form .profile_form_actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .player_game_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .player_game_hero {
+        align-items: flex-start;
+    }
+
+    .player_game_form .profile_form_actions {
+        flex-direction: column;
+    }
+
+    .player_game_form .profile_save,
+    .player_game_form .profile_cancel_link {
+        width: 100%;
+    }
+}

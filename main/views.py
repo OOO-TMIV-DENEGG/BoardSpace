@@ -12,9 +12,19 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .forms import RegistrationForm, ProfileEditForm
+from .forms import RegistrationForm, ProfileEditForm, PlayerGameForm
 from .models import Game, Event, Registration, Rule, Profile, SnakeScore, normalize_phone
-from .services import PHONE_RE, find_user_by_phone, link_guest_registrations
+from .services import (
+    CLUB_LOCATION,
+    PHONE_RE,
+    available_hosts,
+    available_tables,
+    create_invited_registrations,
+    find_user_by_phone,
+    link_guest_registrations,
+    parse_friends,
+    validate_slot,
+)
 
 
 def index(request):
@@ -22,8 +32,8 @@ def index(request):
     now = timezone.now()
     events = (
         Event.objects
-        .filter(status='planned', date_time__gte=now)
-        .select_related('game', 'host')
+        .filter(status='planned', is_public=True, date_time__gte=now)
+        .select_related('game', 'host', 'table')
     )
     upcoming = events[:1]
     popular_games = Game.objects.all()[:8]
@@ -131,6 +141,88 @@ def profile_edit(request):
     else:
         form = ProfileEditForm(instance=profile, user=request.user)
     return render(request, 'main/profile_edit.html', {'form': form})
+
+
+# ============ ИГРЫ ИГРОКОВ ============
+
+@login_required
+def player_game_create(request):
+    """Заявка на создание своей игры (уходит на модерацию)."""
+    if request.method == 'POST':
+        form = PlayerGameForm(request.POST, user=request.user)
+        if form.is_valid():
+            data = form.cleaned_data
+            game = data['game']
+            event = Event.objects.create(
+                game=game,
+                host=form.selected_host,
+                created_by=request.user,
+                date_time=form.start,
+                duration_min=form.duration,
+                max_seats=data['max_seats'],
+                table=data['table'],
+                event_type='game_night',
+                origin='player',
+                is_public=data['is_public'],
+                needs_host=form.needs_host,
+                location=CLUB_LOCATION,
+                status='pending',
+            )
+            Registration.objects.create(
+                event=event,
+                user=request.user,
+                full_name=request.user.get_full_name() or request.user.username,
+                phone=getattr(request.user.profile, 'phone', ''),
+                email=request.user.email,
+                paid_by='self',
+            )
+            friends = parse_friends(data.get('friends', ''))
+            created, errors = create_invited_registrations(event, request.user, friends)
+            messages.success(
+                request,
+                f'Заявка на «{game.title}» отправлена на модерацию. '
+                f'Друзей записано: {created}.',
+            )
+            if errors:
+                messages.warning(request, 'Не удалось записать: ' + '; '.join(errors))
+            return redirect('profile')
+    else:
+        form = PlayerGameForm(
+            user=request.user,
+            initial={'is_public': True, 'host_mode': 'any'},
+        )
+    return render(request, 'main/player_game_create.html', {'form': form})
+
+
+@login_required
+def game_availability(request):
+    """Свободные столики и ведущие для выбранной даты/времени."""
+    date_str = request.GET.get('date', '')
+    time_str = request.GET.get('time', '')
+    game_id = request.GET.get('game', '')
+    game = Game.objects.filter(pk=game_id).first() if game_id else None
+    if not (date_str and time_str and game):
+        return JsonResponse({'ok': False, 'error': 'Выберите игру, дату и время'}, status=400)
+    try:
+        start = timezone.make_aware(
+            timezone.datetime.strptime(f'{date_str} {time_str}', '%Y-%m-%d %H:%M')
+        )
+    except ValueError:
+        return JsonResponse({'ok': False, 'error': 'Некорректная дата или время'}, status=400)
+
+    duration = game.duration_for_slot
+    slot_error = validate_slot(start, duration)
+    tables = available_tables(start, duration) if not slot_error else []
+    hosts = available_hosts(start, duration) if not slot_error else []
+    return JsonResponse({
+        'ok': True,
+        'duration': duration,
+        'slot_error': slot_error,
+        'tables': [{'id': t.id, 'name': t.name, 'seats': t.seats} for t in tables],
+        'hosts': [
+            {'id': u.id, 'name': u.get_full_name() or u.username} for u in hosts
+        ],
+    })
 
 
 # ============ АУТЕНТИФИКАЦИЯ ============
