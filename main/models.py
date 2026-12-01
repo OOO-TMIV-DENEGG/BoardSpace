@@ -38,6 +38,9 @@ class Profile(models.Model):
 
     def save(self, *args, **kwargs):
         self.phone_key = normalize_phone(self.phone) or None
+        update_fields = kwargs.get('update_fields')
+        if update_fields is not None:
+            kwargs['update_fields'] = set(update_fields) | {'phone_key'}
         super().save(*args, **kwargs)
 
     def __str__(self):
@@ -290,6 +293,9 @@ class Registration(models.Model):
 
     def save(self, *args, **kwargs):
         self.phone_key = normalize_phone(self.phone)
+        update_fields = kwargs.get('update_fields')
+        if update_fields is not None:
+            kwargs['update_fields'] = set(update_fields) | {'phone_key'}
         super().save(*args, **kwargs)
 
     def __str__(self):

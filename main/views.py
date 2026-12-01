@@ -12,10 +12,9 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .forms import RegistrationForm
-from .models import Game, Event, Registration, Rule, Profile, SnakeScore
-
-PHONE_RE = re.compile(r'^(\+375|80)\s?\(?(17|25|29|33|44)\)?\s?\d{3}[\s-]?\d{2}[\s-]?\d{2}$')
+from .forms import RegistrationForm, ProfileEditForm
+from .models import Game, Event, Registration, Rule, Profile, SnakeScore, normalize_phone
+from .services import PHONE_RE, find_user_by_phone, link_guest_registrations
 
 
 def index(request):
@@ -110,6 +109,21 @@ def profile(request):
     return render(request, 'main/profile.html', context)
 
 
+@login_required
+def profile_edit(request):
+    """Редактирование профиля: имя, email (по желанию), дата рождения."""
+    profile = request.user.profile
+    if request.method == 'POST':
+        form = ProfileEditForm(request.POST, instance=profile, user=request.user)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Профиль обновлён.')
+            return redirect('profile')
+    else:
+        form = ProfileEditForm(instance=profile, user=request.user)
+    return render(request, 'main/profile_edit.html', {'form': form})
+
+
 # ============ АУТЕНТИФИКАЦИЯ ============
 
 @require_POST
@@ -118,7 +132,7 @@ def send_code(request):
     phone = (request.POST.get('phone') or '').strip()
     if not PHONE_RE.match(phone):
         return JsonResponse({'ok': False, 'error': 'Неверный формат телефона'}, status=400)
-    if User.objects.filter(profile__phone=phone).exists():
+    if Profile.objects.filter(phone_key=normalize_phone(phone)).exists():
         return JsonResponse({'ok': False, 'error': 'Пользователь с таким телефоном уже зарегистрирован'}, status=400)
 
     code = f"{secrets.randbelow(9000) + 1000}"
@@ -131,9 +145,8 @@ def send_code(request):
 
 @require_POST
 def register(request):
-    """Регистрация аккаунта (email + телефон + пароль)"""
+    """Регистрация аккаунта: имя, телефон, пароль. Email — по желанию в профиле."""
     name = (request.POST.get('name') or '').strip()
-    email = (request.POST.get('email') or '').strip().lower()
     phone = (request.POST.get('phone') or '').strip()
     code = (request.POST.get('code') or '').strip()
     password = request.POST.get('password') or ''
@@ -141,8 +154,6 @@ def register(request):
 
     if len(name) < 2:
         return JsonResponse({'ok': False, 'error': 'Введите имя (минимум 2 символа)'}, status=400)
-    if '@' not in email or '.' not in email.split('@')[-1]:
-        return JsonResponse({'ok': False, 'error': 'Некорректный email'}, status=400)
     if not PHONE_RE.match(phone):
         return JsonResponse({'ok': False, 'error': 'Некорректный телефон. Формат +375 (XX) XXX-XX-XX'}, status=400)
     if len(password) < 6:
@@ -155,7 +166,7 @@ def register(request):
     sent_at = request.session.get('sms_sent_at')
     if not sent_code or not sent_at:
         return JsonResponse({'ok': False, 'error': 'Сначала получите код'}, status=400)
-    if sent_phone != phone:
+    if normalize_phone(sent_phone) != normalize_phone(phone):
         return JsonResponse({'ok': False, 'error': 'Телефон не совпадает с тем, куда отправлен код'}, status=400)
     sent_time = timezone.datetime.fromisoformat(sent_at)
     if timezone.now() - sent_time > timezone.timedelta(minutes=10):
@@ -163,20 +174,21 @@ def register(request):
     if code != sent_code:
         return JsonResponse({'ok': False, 'error': 'Неверный код. Проверьте и попробуйте снова'}, status=400)
 
-    if User.objects.filter(username=email).exists():
-        return JsonResponse({'ok': False, 'error': 'Пользователь с таким email уже зарегистрирован'}, status=400)
-    if Profile.objects.filter(phone=phone).exists():
+    phone_key = normalize_phone(phone)
+    if User.objects.filter(username=phone_key).exists():
+        return JsonResponse({'ok': False, 'error': 'Пользователь с таким телефоном уже зарегистрирован'}, status=400)
+    if Profile.objects.filter(phone_key=phone_key).exists():
         return JsonResponse({'ok': False, 'error': 'Пользователь с таким телефоном уже зарегистрирован'}, status=400)
 
     first_name = name.split(' ')[0]
     user = User.objects.create_user(
-        username=email,
-        email=email,
+        username=phone_key,
         password=password,
         first_name=first_name,
         last_name=' '.join(name.split(' ')[1:]),
     )
     Profile.objects.update_or_create(user=user, defaults={'phone': phone})
+    link_guest_registrations(user)
     request.session.pop('sms_code', None)
     request.session.pop('sms_phone', None)
     request.session.pop('sms_sent_at', None)
@@ -186,14 +198,19 @@ def register(request):
 
 @require_POST
 def login_view(request):
-    """Вход по email и паролю"""
+    """Вход по телефону или email и паролю"""
+    phone = (request.POST.get('phone') or '').strip()
     email = (request.POST.get('email') or '').strip().lower()
     password = request.POST.get('password') or ''
-    if not email or not password:
-        return JsonResponse({'ok': False, 'error': 'Заполните email и пароль'}, status=400)
-    user = authenticate(request, username=email, password=password)
+    identifier = normalize_phone(phone) if phone else email
+    if not identifier or not password:
+        return JsonResponse({'ok': False, 'error': 'Укажите телефон или email и пароль'}, status=400)
+    user = authenticate(request, username=identifier, password=password)
+    if user is None and phone and email:
+        user = authenticate(request, username=email, password=password)
     if user is None:
-        return JsonResponse({'ok': False, 'error': 'Неверный email или пароль'}, status=400)
+        return JsonResponse({'ok': False, 'error': 'Неверный телефон/email или пароль'}, status=400)
+    link_guest_registrations(user)
     auth_login(request, user)
     return JsonResponse({'ok': True, 'name': user.first_name or user.username})
 

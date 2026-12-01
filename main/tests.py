@@ -90,17 +90,24 @@ class AuthTests(TestCase):
         code = data['demo_code']
 
         resp = self.client.post(reverse('register'), {
-            'name': 'Новый Игрок', 'email': 'new@example.com', 'phone': phone,
+            'name': 'Новый Игрок', 'phone': phone,
             'code': code, 'password': 'secret123', 'password2': 'secret123',
         })
         self.assertTrue(resp.json()['ok'])
-        user = User.objects.get(username='new@example.com')
+        user = User.objects.get(username='+375295556677')
         self.assertEqual(user.profile.phone, phone)
 
         # повторная регистрация на тот же телефон отклоняется
         resp = self.client.post(reverse('send_code'), {'phone': phone})
         self.assertFalse(resp.json()['ok'])
 
+        self.client.post(reverse('logout'))
+        resp = self.client.post(reverse('login'), {'phone': phone, 'password': 'secret123'})
+        self.assertTrue(resp.json()['ok'])
+
+        # вход по email тоже работает, если email указан в профиле
+        user.email = 'new@example.com'
+        user.save()
         self.client.post(reverse('logout'))
         resp = self.client.post(reverse('login'), {'email': 'new@example.com', 'password': 'secret123'})
         self.assertTrue(resp.json()['ok'])
@@ -109,7 +116,7 @@ class AuthTests(TestCase):
         phone = '+375 (29) 888-99-00'
         self.client.post(reverse('send_code'), {'phone': phone})
         resp = self.client.post(reverse('register'), {
-            'name': 'Ктото', 'email': 'x@example.com', 'phone': phone,
+            'name': 'Ктото', 'phone': phone,
             'code': '0000', 'password': 'secret123', 'password2': 'secret123',
         })
         self.assertFalse(resp.json()['ok'])
@@ -118,7 +125,7 @@ class AuthTests(TestCase):
         phone = '+375 (29) 121-31-41'
         code = self.client.post(reverse('send_code'), {'phone': phone}).json()['demo_code']
         resp = self.client.post(reverse('register'), {
-            'name': 'Ктото', 'email': 'y@example.com', 'phone': phone,
+            'name': 'Ктото', 'phone': phone,
             'code': code, 'password': 'secret123', 'password2': 'другойпароль',
         })
         self.assertFalse(resp.json()['ok'])

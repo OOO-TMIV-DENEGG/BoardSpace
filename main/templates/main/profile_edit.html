@@ -1,0 +1,79 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}BoardSpace - Редактирование профиля{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'main/css/style_profile.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <div class="profile_container">
+
+        <section class="profile_hero profile_hero_edit">
+            <div class="profile_avatar">{{ user.first_name|default:user.username|first|upper }}</div>
+            <div class="profile_hero_info">
+                <h1 class="profile_name">Редактирование профиля</h1>
+                <p class="profile_email">Телефон — ваш логин. Email можно указать по желанию.</p>
+            </div>
+        </section>
+
+        <section class="profile_section">
+            <div class="profile_data">
+                <form method="post" class="profile_form profile_edit_form">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="form_errors">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <div class="register-field">
+                        <label class="register-label" for="{{ form.first_name.id_for_label }}">Имя</label>
+                        {{ form.first_name }}
+                        {% if form.first_name.errors %}<span class="field_error">{{ form.first_name.errors.0 }}</span>{% endif %}
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label" for="{{ form.last_name.id_for_label }}">Фамилия</label>
+                        {{ form.last_name }}
+                        {% if form.last_name.errors %}<span class="field_error">{{ form.last_name.errors.0 }}</span>{% endif %}
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label" for="{{ form.email.id_for_label }}">Email (необязательно)</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}<span class="field_error">{{ form.email.errors.0 }}</span>{% endif %}
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label" for="{{ form.birth_date.id_for_label }}">Дата рождения</label>
+                        {{ form.birth_date }}
+                        {% if form.birth_date.errors %}<span class="field_error">{{ form.birth_date.errors.0 }}</span>{% endif %}
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label">Телефон</label>
+                        <input type="tel" class="register-input" value="{{ user.profile.phone }}" readonly>
+                        <span class="register-phone-hint">Телефон изменить нельзя — это логин аккаунта.</span>
+                    </div>
+
+                    <div class="profile_form_actions">
+                        <button type="submit" class="profile_save">Сохранить</button>
+                        <a href="{% url 'profile' %}" class="profile_cancel_link">Отмена</a>
+                    </div>
+                </form>
+
+                <div class="profile_hint">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <p>
+                        Email нужен только для связи. Если не укажете — модератор свяжется с вами по телефону.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+{% endblock %}

@@ -76,19 +76,13 @@
             <button class="register-modal-close" id="register-modal-close">×</button>
 
             <h2 class="register-modal-title">Регистрация</h2>
-            <p class="register-modal-subtitle">Создайте аккаунт BoardSpace</p>
+            <p class="register-modal-subtitle">Создайте аккаунт BoardSpace по номеру телефона</p>
 
             <form class="register-form" id="register-form" method="post" action="{% url 'register' %}">
                 {% csrf_token %}
                 <div class="register-field">
                     <label class="register-label">Имя</label>
                     <input type="text" class="register-input" id="register-name" name="name" placeholder="Иван" required>
-                </div>
-
-                <div class="register-field">
-                    <label class="register-label">Email</label>
-                    <input type="email" class="register-input" id="register-email" name="email" placeholder="ivan@example.com" required>
-                    <span class="register-email-hint" id="email-hint"></span>
                 </div>
 
                 <div class="register-field">
@@ -131,20 +125,25 @@
             <button class="login-modal-close" id="login-modal-close">×</button>
 
             <h2 class="login-modal-title">Вход</h2>
-            <p class="login-modal-subtitle">Войдите в свой аккаунт</p>
+            <p class="login-modal-subtitle">Войдите по телефону или email</p>
 
             <form class="login-form" id="login-form" method="post" action="{% url 'login' %}">
                 {% csrf_token %}
-                <div class="login-field">
-                    <label class="login-label">Email</label>
-                    <input type="email" class="login-input" id="login-email" name="email" placeholder="ivan@example.com" required>
-                    <span class="login-email-hint" id="login-email-hint"></span>
+                <div class="login-tabs">
+                    <button type="button" class="login-tab active" data-login-mode="phone">По телефону</button>
+                    <button type="button" class="login-tab" data-login-mode="email">По email</button>
                 </div>
 
-                <div class="login-field">
+                <div class="login-field" id="login-phone-field">
                     <label class="login-label">Телефон</label>
-                    <input type="tel" class="login-input" id="login-phone" name="phone" placeholder="+375 (29) 123-45-67" required>
+                    <input type="tel" class="login-input" id="login-phone" name="phone" placeholder="+375 (29) 123-45-67">
                     <span class="login-phone-hint" id="login-phone-hint"></span>
+                </div>
+
+                <div class="login-field" id="login-email-field" hidden>
+                    <label class="login-label">Email</label>
+                    <input type="email" class="login-input" id="login-email" name="email" placeholder="ivan@example.com">
+                    <span class="login-email-hint" id="login-email-hint"></span>
                 </div>
 
                 <div class="login-field">

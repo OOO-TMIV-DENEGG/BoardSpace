@@ -188,6 +188,41 @@ body.light-theme {
     gap: 15px;
 }
 
+[hidden] {
+    display: none !important;
+}
+
+.login-tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card-inner);
+    padding: 4px;
+    border-radius: 10px;
+}
+
+.login-tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.login-tab:hover {
+    color: var(--text-main);
+}
+
+.login-tab.active {
+    background: var(--accent);
+    color: #fff;
+}
+
 .register-field,
 .login-field {
     display: flex;

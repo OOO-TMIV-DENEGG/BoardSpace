@@ -84,7 +84,7 @@
                         </p>
                         <p class="booking_meta">
                             <i class="fa-solid fa-user-group"></i>
-                            Ведущий: {{ reg.event.host.first_name|default:reg.event.host.username }}
+                            Ведущий: {{ reg.event.host_label }}
                         </p>
 
                         <div class="booking_actions">
@@ -127,7 +127,7 @@
                         </p>
                         <p class="booking_meta">
                             <i class="fa-solid fa-user-group"></i>
-                            Ведущий: {{ reg.event.host.first_name|default:reg.event.host.username }}
+                            Ведущий: {{ reg.event.host_label }}
                         </p>
                         {% if reg.comment %}
                         <p class="booking_comment">{{ reg.comment }}</p>
@@ -146,7 +146,13 @@
 
         <!-- ЛИЧНЫЕ ДАННЫЕ -->
         <section class="profile_section">
-            <h2 class="profile_section_title">Личные данные</h2>
+            <div class="profile_section_head">
+                <h2 class="profile_section_title">Личные данные</h2>
+                <a href="{% url 'profile_edit' %}" class="profile_edit_link">
+                    <i class="fa-solid fa-pen"></i>
+                    Редактировать
+                </a>
+            </div>
 
             <div class="profile_data">
                 <div class="profile_form">

@@ -576,3 +576,96 @@ body.light-theme {
         font-size: 19px;
     }
 }
+
+
+/* ============================================================
+   РЕДАКТИРОВАНИЕ ПРОФИЛЯ
+   ============================================================ */
+
+.profile_section_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.profile_section_head .profile_section_title {
+    margin-bottom: 0;
+}
+
+.profile_edit_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--accent-light);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+.profile_edit_link:hover {
+    color: var(--accent-hover);
+}
+
+.profile_hero_edit {
+    align-items: center;
+}
+
+.profile_edit_form {
+    gap: 14px;
+}
+
+.profile_edit_form .register-input {
+    width: 100%;
+}
+
+.profile_save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 22px;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.profile_save:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+.profile_cancel_link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.profile_cancel_link:hover {
+    color: var(--text-main);
+    border-color: var(--accent);
+}
+
+.field_error,
+.form_errors {
+    color: var(--error);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+}

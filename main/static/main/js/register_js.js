@@ -166,6 +166,10 @@ const loginEmailInput = document.getElementById("login-email");
 const loginPhoneInput = document.getElementById("login-phone");
 const loginEmailHint  = document.getElementById("login-email-hint");
 const loginPhoneHint  = document.getElementById("login-phone-hint");
+const loginTabs       = document.querySelectorAll(".login-tab");
+const loginPhoneField = document.getElementById("login-phone-field");
+const loginEmailField = document.getElementById("login-email-field");
+let loginMode = "phone";
 
 // Ссылки переключения
 const openLoginLink    = document.getElementById("open-login");
@@ -243,6 +247,22 @@ if (loginClose) {
 
 
 /* ============================================================
+   4.1. ВХОД: ПЕРЕКЛЮЧЕНИЕ «ТЕЛЕФОН / EMAIL»
+   ============================================================ */
+
+loginTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+        loginMode = tab.dataset.loginMode;
+        loginTabs.forEach(t => t.classList.toggle("active", t === tab));
+        if (loginPhoneField) loginPhoneField.hidden = loginMode !== "phone";
+        if (loginEmailField) loginEmailField.hidden = loginMode !== "email";
+        if (loginMode === "phone" && loginEmailInput) loginEmailInput.value = "";
+        if (loginMode === "email" && loginPhoneInput) loginPhoneInput.value = "";
+    });
+});
+
+
+/* ============================================================
    5. ЖИВАЯ ВАЛИДАЦИЯ ПОЛЕЙ
    ============================================================ */
 
@@ -314,7 +334,6 @@ registerForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const name      = nameInput.value.trim();
-    const email     = emailInput.value.trim();
     const phone     = phoneInput.value.trim();
     const password  = passwordInput.value;
     const password2 = password2Input.value;
@@ -322,11 +341,6 @@ registerForm.addEventListener("submit", async (e) => {
 
     if (name.length < 2) {
         alert("Введите имя (минимум 2 символа)");
-        return;
-    }
-
-    if (!await validateEmail(emailInput, emailHint)) {
-        alert("Проверьте email — он введён неверно.");
         return;
     }
 
@@ -374,7 +388,12 @@ if (loginForm) {
     loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        if (!await validateEmail(loginEmailInput, loginEmailHint)) {
+        if (loginMode === "phone") {
+            if (!validatePhone(loginPhoneInput, loginPhoneHint)) {
+                alert("Проверьте номер телефона — формат +375 (XX) XXX-XX-XX");
+                return;
+            }
+        } else if (!await validateEmail(loginEmailInput, loginEmailHint)) {
             alert("Проверьте email — он введён неверно.");
             return;
         }
