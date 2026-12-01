@@ -1,7 +1,21 @@
+import re
+
 from django.db import models
 from django.contrib.auth.models import User  # встроенная модель пользователей Django
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+
+
+def normalize_phone(raw):
+    """Приводит телефон к виду +375XXXXXXXXX (или '' если цифр нет)."""
+    digits = re.sub(r'\D', '', raw or '')
+    if digits.startswith('80') and len(digits) == 11:
+        digits = '375' + digits[2:]
+    elif len(digits) == 9:
+        digits = '375' + digits
+    if not digits:
+        return ''
+    return '+' + digits
 
 
 # ============ ТАБЛИЦА PROFILES (Профили) ============
@@ -13,12 +27,18 @@ class Profile(models.Model):
         related_name='profile'
     )
     phone = models.CharField(max_length=20, blank=True)   # телефон для связи
+    phone_key = models.CharField(max_length=20, blank=True, unique=True, null=True)  # нормализованный телефон
     birth_date = models.DateField(null=True, blank=True)  # дата рождения
+    is_host = models.BooleanField(default=False)          # ведущий клуба
 
     class Meta:
         db_table = 'profiles'
         verbose_name = 'Профиль'
         verbose_name_plural = 'Профили'
+
+    def save(self, *args, **kwargs):
+        self.phone_key = normalize_phone(self.phone) or None
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"Профиль: {self.user.username}"
@@ -48,6 +68,8 @@ class Game(models.Model):
     genre = models.CharField(max_length=20, choices=GENRE_CHOICES, default='strategy')     # жанр
     difficulty = models.CharField(max_length=10, choices=DIFFICULTY_CHOICES, default='easy')  # сложность
     duration_min = models.IntegerField(null=True, blank=True)  # длительность партии, мин
+    duration_max = models.IntegerField(null=True, blank=True)  # максимальная длительность, мин
+    price = models.DecimalField(max_digits=7, decimal_places=2, default=0)  # стоимость участия, BYN
     age_limit = models.CharField(max_length=10, blank=True)  # возраст (12+ и т.п.)
 
     class Meta:
@@ -59,12 +81,49 @@ class Game(models.Model):
         return self.title
 
     @property
+    def duration_label(self):
+        """'60–120 мин' / '60 мин' / '—'"""
+        if self.duration_min and self.duration_max and self.duration_max != self.duration_min:
+            return f"{self.duration_min}–{self.duration_max} мин"
+        if self.duration_min:
+            return f"{self.duration_min} мин"
+        if self.duration_max:
+            return f"{self.duration_max} мин"
+        return "—"
+
+    @property
+    def duration_for_slot(self):
+        """Длительность для расчёта занятости столика, мин."""
+        return self.duration_max or self.duration_min or 120
+
+    @property
+    def price_label(self):
+        return "Бесплатно" if not self.price else f"{self.price:.0f} BYN"
+
+    @property
     def image_url(self):
         """URL картинки или заглушка, если обложка не загружена"""
         if self.image:
             return self.image.url
         from django.conf import settings
         return f"{settings.STATIC_URL}main/img/game_placeholder.jpg"
+
+
+# ============ ТАБЛИЦА TABLES (Столики клуба) ============
+class Table(models.Model):
+    """Игровой столик клуба (фиксированный список)"""
+    name = models.CharField(max_length=50, unique=True)
+    seats = models.IntegerField(default=8)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        db_table = 'tables'
+        verbose_name = 'Столик'
+        verbose_name_plural = 'Столики'
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
 
 
 # ============ ТАБЛИЦА EVENTS (Мероприятия) ============
@@ -76,10 +135,15 @@ class Event(models.Model):
         ('meetup', 'Офлайн-встреча'),
     ]
     STATUS_CHOICES = [
+        ('pending', 'На модерации'),
         ('planned', 'Запланирована'),
         ('ongoing', 'Идёт'),
         ('done', 'Прошла'),
         ('cancelled', 'Отменена'),
+    ]
+    ORIGIN_CHOICES = [
+        ('club', 'Игра клуба'),
+        ('player', 'Игра игрока'),
     ]
 
     game = models.ForeignKey(
@@ -89,13 +153,34 @@ class Event(models.Model):
     )
     host = models.ForeignKey(
         User,                                 # используем встроенную модель User
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name='hosted_events'          # user.hosted_events.all() — мероприятия, где он хост
     )
+    created_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='created_events',        # мероприятия, созданные игроком
+    )
     date_time = models.DateTimeField()        # дата и время
+    duration_min = models.IntegerField(null=True, blank=True)  # длительность сессии, мин
     max_seats = models.IntegerField()         # макс. мест
-    table_info = models.CharField(max_length=50, blank=True)  # информация о столе
+    table = models.ForeignKey(
+        Table,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='events',
+    )
+    table_info = models.CharField(max_length=50, blank=True)  # устаревшее текстовое поле
     event_type = models.CharField(max_length=20, choices=TYPE_CHOICES, default='game_night')  # тип
+    origin = models.CharField(max_length=10, choices=ORIGIN_CHOICES, default='club')  # кто создал игру
+    is_public = models.BooleanField(default=True)  # открыта ли запись для всех
+    needs_host = models.BooleanField(default=False)  # игрок просит назначить ведущего
+    price = models.DecimalField(max_digits=7, decimal_places=2, null=True, blank=True)  # переопределение цены
     location = models.CharField(max_length=150, blank=True)   # место проведения
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='planned')  # статус
 
@@ -107,6 +192,45 @@ class Event(models.Model):
 
     def __str__(self):
         return f"{self.game.title} — {self.date_time}"
+
+    @property
+    def duration(self):
+        return self.duration_min or self.game.duration_for_slot
+
+    @property
+    def end_time(self):
+        from datetime import timedelta
+        return self.date_time + timedelta(minutes=self.duration)
+
+    @property
+    def time_label(self):
+        return f"{self.date_time:%H:%M}–{self.end_time:%H:%M}"
+
+    @property
+    def is_player_game(self):
+        return self.origin == 'player'
+
+    @property
+    def effective_price(self):
+        """Цена: переопределение события, иначе цена игры (для игр игроков — 0)."""
+        if self.price is not None:
+            return self.price
+        if self.origin == 'player':
+            return 0
+        return self.game.price
+
+    @property
+    def price_label(self):
+        price = self.effective_price
+        return "Бесплатно" if not price else f"{price:.0f} BYN"
+
+    @property
+    def host_label(self):
+        if self.host:
+            return self.host.get_full_name() or self.host.username
+        if self.needs_host:
+            return "Нужен ведущий"
+        return "Без ведущего"
 
     def seats_left(self):
         """Сколько мест осталось"""
@@ -139,9 +263,24 @@ class Registration(models.Model):
     full_name = models.CharField(max_length=150)
     age = models.IntegerField(null=True, blank=True)
     phone = models.CharField(max_length=20)
+    phone_key = models.CharField(max_length=20, blank=True, db_index=True)
     email = models.CharField(max_length=150, blank=True)
     comment = models.TextField(blank=True)                    # комментарий гостя
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='registered')
+    is_confirmed = models.BooleanField(default=False)         # подтвердил запись в профиле
+    confirmed_at = models.DateTimeField(null=True, blank=True)
+    invited_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='invited_registrations',
+    )
+    PAID_BY_CHOICES = [
+        ('self', 'Участник'),
+        ('host', 'Организатор'),
+    ]
+    paid_by = models.CharField(max_length=10, choices=PAID_BY_CHOICES, default='self')
     created_at = models.DateTimeField(auto_now_add=True)  # автоматически при создании
 
     class Meta:
@@ -149,6 +288,9 @@ class Registration(models.Model):
         verbose_name = 'Регистрация'
         verbose_name_plural = 'Регистрации'
 
+    def save(self, *args, **kwargs):
+        self.phone_key = normalize_phone(self.phone)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.full_name} → {self.event}"
