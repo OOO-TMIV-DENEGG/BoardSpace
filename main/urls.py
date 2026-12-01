@@ -18,5 +18,6 @@ urlpatterns = [
     path('accounts/logout/', views.logout_view, name='logout'),
 
     path('booking/', views.booking, name='booking'),
+    path('booking/<int:reg_id>/confirm/', views.confirm_booking, name='confirm_booking'),
     path('booking/<int:reg_id>/cancel/', views.cancel_booking, name='cancel_booking'),
 ]

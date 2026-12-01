@@ -87,7 +87,23 @@
                             Ведущий: {{ reg.event.host_label }}
                         </p>
 
+                        <p class="booking_meta">
+                            <i class="fa-solid fa-wallet"></i>
+                            Оплачивает: {{ reg.get_paid_by_display|lower }}
+                        </p>
+
                         <div class="booking_actions">
+                            {% if reg.is_confirmed %}
+                            <span class="booking_confirmed">
+                                <i class="fa-solid fa-circle-check"></i>
+                                Запись подтверждена
+                            </span>
+                            {% else %}
+                            <form method="post" action="{% url 'confirm_booking' reg.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="booking_confirm">Подтвердить запись</button>
+                            </form>
+                            {% endif %}
                             <form method="post" action="{% url 'cancel_booking' reg.id %}">
                                 {% csrf_token %}
                                 <button type="submit" class="booking_cancel">Отменить запись</button>

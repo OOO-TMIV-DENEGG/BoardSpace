@@ -182,7 +182,7 @@ if (bookingForm) {
             return;
         }
 
-        if (!await validateEmail(bookingEmailInput, bookingEmailHint)) {
+        if (email && !await validateEmail(bookingEmailInput, bookingEmailHint)) {
             alert("Проверьте email — он введён неверно.");
             return;
         }

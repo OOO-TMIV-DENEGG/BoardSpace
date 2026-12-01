@@ -8,7 +8,10 @@ from django.utils import timezone
 from .models import Game, Event, Registration, Rule, SnakeScore
 
 
-def make_user(username='player', phone='+375 (29) 000-11-22'):
+def make_user(username='player', phone=None):
+    if phone is None:
+        tail = f"{abs(hash(username)) % 10**9:09d}"
+        phone = f'+375 (29) {tail[:3]}-{tail[3:5]}-{tail[5:7]}'
     user = User.objects.create_user(username=username, email=f'{username}@example.com',
                                     password='secret123', first_name='Игрок')
     user.profile.phone = phone

@@ -85,26 +85,35 @@ def snake_score(request):
 def profile(request):
     """Личный кабинет: будущие записи + история игр"""
     now = timezone.now()
+    link_guest_registrations(request.user)
     my_regs = (
         Registration.objects
         .filter(user=request.user)
-        .select_related('event', 'event__game')
+        .select_related('event', 'event__game', 'event__host', 'event__table')
     )
     upcoming_regs = my_regs.filter(
-        event__date_time__gte=now, status='registered'
+        event__date_time__gte=now, event__status='planned', status='registered'
     ).order_by('event__date_time')
     history_regs = my_regs.filter(
         event__date_time__lt=now
     ).exclude(status='cancelled').order_by('-event__date_time')
     visited_regs = history_regs.filter(status='attended')
     days_in_club = max((timezone.now() - request.user.date_joined).days, 0)
+    created_events = (
+        Event.objects
+        .filter(created_by=request.user)
+        .select_related('game', 'table', 'host')
+        .order_by('-date_time')
+    )
     context = {
         'upcoming_regs': upcoming_regs,
         'history_regs': history_regs,
         'active_count': upcoming_regs.count(),
+        'pending_count': upcoming_regs.filter(is_confirmed=False).count(),
         'total_count': my_regs.exclude(status='cancelled').count(),
         'visited_count': visited_regs.count(),
         'days_in_club': days_in_club,
+        'created_events': created_events,
     }
     return render(request, 'main/profile.html', context)
 
@@ -236,6 +245,8 @@ def booking(request):
     now = timezone.now()
     if event.status != 'planned' or event.date_time < now:
         return JsonResponse({'ok': False, 'error': 'Запись на это мероприятие закрыта'}, status=400)
+    if not event.is_public:
+        return JsonResponse({'ok': False, 'error': 'Это приватная игра — запись только по приглашению организатора'}, status=400)
     if event.seats_left() <= 0:
         return JsonResponse({'ok': False, 'error': 'Свободных мест не осталось'}, status=400)
 
@@ -249,8 +260,9 @@ def booking(request):
         Registration.objects.create(
             event=event, user=user,
             full_name=full_name, phone=phone, email=user.email,
+            paid_by='self',
         )
-        return JsonResponse({'ok': True, 'message': f'Вы записаны на «{event.game.title}»!'})
+        return JsonResponse({'ok': True, 'message': f'Вы записаны на «{event.game.title}»! Подтвердите запись в профиле.'})
 
     # Гостевая запись через форму
     form = RegistrationForm(request.POST)
@@ -260,14 +272,28 @@ def booking(request):
     data = form.cleaned_data
     phone = data['phone']
     email = data.get('email', '')
-    if Registration.objects.filter(event=event, phone=phone).exclude(status='cancelled').exists():
+    if Registration.objects.filter(event=event, phone_key=normalize_phone(phone)).exclude(status='cancelled').exists():
         return JsonResponse({'ok': False, 'error': 'С этим телефоном уже есть запись на эту игротеку'}, status=400)
     Registration.objects.create(
-        event=event, user=None,
+        event=event, user=find_user_by_phone(phone),
         full_name=data['full_name'], phone=phone, email=email,
         age=data.get('age'), comment=data.get('comment', ''),
+        paid_by='self',
     )
     return JsonResponse({'ok': True, 'message': f'Спасибо, {data["full_name"]}! Вы записаны на «{event.game.title}».'})
+
+
+@require_POST
+@login_required
+def confirm_booking(request, reg_id):
+    """Подтверждение записи в профиле."""
+    reg = get_object_or_404(Registration, pk=reg_id, user=request.user)
+    if reg.status == 'registered' and not reg.is_confirmed:
+        reg.is_confirmed = True
+        reg.confirmed_at = timezone.now()
+        reg.save(update_fields=['is_confirmed', 'confirmed_at'])
+        messages.success(request, 'Запись подтверждена. Ждём вас в клубе!')
+    return redirect('profile')
 
 
 @require_POST
