@@ -1,0 +1,82 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Записи — BoardSpace{% endblock %}
+{% block page_title %}Записи{% endblock %}
+{% block page_subtitle %}Кто записан, подтверждение и оплата{% endblock %}
+
+{% block content %}
+
+<div class="panel-toolbar">
+    <form method="get" class="panel-filters">
+        <input type="search" name="q" value="{{ q }}" placeholder="Имя, телефон, email" class="panel-input">
+        <select name="event" class="panel-input">
+            <option value="">Все мероприятия</option>
+            {% for event in events %}
+            <option value="{{ event.id }}" {% if event_id == event.id|stringformat:'s' %}selected{% endif %}>
+                {{ event.date_time|date:'j.m' }} — {{ event.game.title }}
+            </option>
+            {% endfor %}
+        </select>
+        <select name="status" class="panel-input">
+            <option value="">Все статусы</option>
+            {% for value, label in statuses %}
+            <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="panel-btn">Фильтр</button>
+    </form>
+</div>
+
+<section class="panel-card">
+    {% if page.object_list %}
+    <table class="panel-table panel-table-wide">
+        <thead>
+            <tr>
+                <th>Участник</th>
+                <th>Мероприятие</th>
+                <th>Телефон</th>
+                <th>Платит</th>
+                <th>Подтверждён</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reg in page.object_list %}
+            <tr>
+                <td>
+                    <strong>{{ reg.full_name }}</strong>
+                    {% if reg.user %}<small>аккаунт</small>{% else %}<small>гость</small>{% endif %}
+                    {% if reg.invited_by %}<small>приглашён: {{ reg.invited_by.get_full_name|default:reg.invited_by.username }}</small>{% endif %}
+                </td>
+                <td>
+                    {{ reg.event.game.title }}
+                    <small>{{ reg.event.date_time|date:'j E, H:i' }}</small>
+                </td>
+                <td>{{ reg.phone }}</td>
+                <td>{{ reg.get_paid_by_display }}</td>
+                <td>{% if reg.is_confirmed %}<span class="panel-badge panel-badge-planned">Да</span>{% else %}<span class="panel-badge panel-badge-pending">Нет</span>{% endif %}</td>
+                <td><span class="panel-badge panel-badge-{{ reg.status }}">{{ reg.get_status_display }}</span></td>
+                <td class="panel-actions">
+                    <form method="post" action="{% url 'panel_registration_action' reg.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        {% if not reg.is_confirmed %}
+                        <button type="submit" name="action" value="confirm" class="panel-link">Подтвердить</button>
+                        {% endif %}
+                        <button type="submit" name="action" value="attended" class="panel-link">Пришёл</button>
+                        <button type="submit" name="action" value="no_show" class="panel-link">Не пришёл</button>
+                        <button type="submit" name="action" value="cancel" class="panel-link panel-link-danger">Отменить</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% include 'panel/includes/pagination.html' %}
+    {% else %}
+    <div class="panel-empty">Записей не найдено.</div>
+    {% endif %}
+</section>
+
+{% endblock %}

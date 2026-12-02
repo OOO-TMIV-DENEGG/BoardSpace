@@ -1,0 +1,35 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}{% if game %}Изменить игру{% else %}Новая игра{% endif %} — BoardSpace{% endblock %}
+{% block page_title %}{% if game %}Изменить игру{% else %}Новая игра{% endif %}{% endblock %}
+{% block page_subtitle %}Название, параметры партии, цена и обложка{% endblock %}
+
+{% block content %}
+
+<section class="panel-card">
+    <form method="post" enctype="multipart/form-data" class="panel-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="panel-error">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="panel-form-grid">
+            {% for field in form %}
+            <div class="panel-field {% if field.name == 'description' %}panel-field-full{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                {% if field.errors %}<span class="panel-error">{{ field.errors.0 }}</span>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="panel-form-actions">
+            <button type="submit" class="panel-btn panel-btn-primary">Сохранить</button>
+            <a href="{% url 'panel_games' %}" class="panel-btn">Отмена</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

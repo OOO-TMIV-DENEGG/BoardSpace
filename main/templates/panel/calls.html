@@ -1,0 +1,56 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Обзвон — BoardSpace{% endblock %}
+{% block page_title %}Обзвон{% endblock %}
+{% block page_subtitle %}Игры в ближайшие 36 часов: неподтверждённые и гости без аккаунта{% endblock %}
+
+{% block content %}
+
+{% if rows %}
+<div class="panel-call-list">
+    {% for row in rows %}
+    <section class="panel-card">
+        <div class="panel-card-head">
+            <div>
+                <h2>{{ row.event.game.title }}</h2>
+                <p class="panel-muted">
+                    {{ row.event.date_time|date:'j E, H:i' }} · {{ row.event.table.name|default:'стол не указан' }}
+                    · {{ row.event.host_label }}
+                </p>
+            </div>
+            <span class="panel-badge panel-badge-pending">{{ row.registrations|length }} звонк{{ row.registrations|length|pluralize:"а,ов" }}</span>
+        </div>
+
+        <table class="panel-table">
+            <thead><tr><th>Участник</th><th>Телефон</th><th>Платит</th><th>Действия</th></tr></thead>
+            <tbody>
+                {% for reg in row.registrations %}
+                <tr>
+                    <td>
+                        <strong>{{ reg.full_name }}</strong>
+                        {% if reg.user %}<small>не подтвердил в профиле</small>{% else %}<small>гость без аккаунта</small>{% endif %}
+                    </td>
+                    <td><a href="tel:{{ reg.phone }}" class="panel-link">{{ reg.phone }}</a></td>
+                    <td>{{ reg.get_paid_by_display }}</td>
+                    <td class="panel-actions">
+                        <form method="post" action="{% url 'panel_registration_action' reg.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button type="submit" name="action" value="confirm" class="panel-link">Подтвердил</button>
+                            <button type="submit" name="action" value="cancel" class="panel-link panel-link-danger">Отказался</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+    {% endfor %}
+</div>
+{% else %}
+<section class="panel-card">
+    <div class="panel-empty">На ближайшие 36 часов обзванивать некого.</div>
+</section>
+{% endif %}
+
+{% endblock %}

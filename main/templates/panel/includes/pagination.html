@@ -1,0 +1,11 @@
+{% if page.paginator.num_pages > 1 %}
+<div class="panel-pagination">
+    {% if page.has_previous %}
+    <a href="?page={{ page.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">← Назад</a>
+    {% endif %}
+    <span>Страница {{ page.number }} из {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}
+    <a href="?page={{ page.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">Вперёд →</a>
+    {% endif %}
+</div>
+{% endif %}

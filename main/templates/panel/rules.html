@@ -1,0 +1,38 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Правила — BoardSpace{% endblock %}
+{% block page_title %}Правила клуба{% endblock %}
+{% block page_subtitle %}Тексты, которые видит игрок на странице «Правила»{% endblock %}
+
+{% block content %}
+
+<section class="panel-card">
+    {% if rules %}
+    <table class="panel-table panel-table-wide">
+        <thead><tr><th>Название</th><th>Категория</th><th>Пунктов</th><th></th></tr></thead>
+        <tbody>
+            {% for rule in rules %}
+            <tr>
+                <td>
+                    <strong>{{ rule.title }}</strong>
+                    <small>{{ rule.description|truncatechars:80 }}</small>
+                </td>
+                <td>{{ rule.get_category_display }}</td>
+                <td>{{ rule.points_list|length }}</td>
+                <td class="panel-actions">
+                    <a href="/admin/main/rule/{{ rule.id }}/change/" class="panel-link">Изменить</a>
+                    <form method="post" action="{% url 'panel_rule_delete' rule.id %}" onsubmit="return confirm('Удалить правило?');">
+                        {% csrf_token %}
+                        <button type="submit" class="panel-link panel-link-danger">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="panel-empty">Правил пока нет.</div>
+    {% endif %}
+</section>
+
+{% endblock %}

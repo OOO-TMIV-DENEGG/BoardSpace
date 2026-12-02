@@ -1,0 +1,79 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Мероприятия — BoardSpace{% endblock %}
+{% block page_title %}Мероприятия{% endblock %}
+{% block page_subtitle %}Клубные игры, заявки игроков и занятость столов{% endblock %}
+
+{% block content %}
+
+<div class="panel-toolbar">
+    <form method="get" class="panel-filters">
+        <input type="search" name="q" value="{{ q }}" placeholder="Игра или место" class="panel-input">
+        <select name="status" class="panel-input">
+            <option value="">Все статусы</option>
+            {% for value, label in statuses %}
+            <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <select name="origin" class="panel-input">
+            <option value="">Все игры</option>
+            {% for value, label in origins %}
+            <option value="{{ value }}" {% if origin == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="panel-btn">Фильтр</button>
+    </form>
+    <a href="{% url 'panel_event_create' %}" class="panel-btn panel-btn-primary">
+        <i class="fa-solid fa-plus"></i> Создать мероприятие
+    </a>
+</div>
+
+<section class="panel-card">
+    {% if page.object_list %}
+    <table class="panel-table panel-table-wide">
+        <thead>
+            <tr>
+                <th>Когда</th>
+                <th>Игра</th>
+                <th>Тип</th>
+                <th>Ведущий</th>
+                <th>Стол</th>
+                <th>Места</th>
+                <th>Статус</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for event in page.object_list %}
+            <tr>
+                <td>
+                    <strong>{{ event.date_time|date:'j E, H:i' }}</strong>
+                    <small>{{ event.time_label }}</small>
+                </td>
+                <td>
+                    {{ event.game.title }}
+                    <small>{{ event.get_origin_display }}</small>
+                </td>
+                <td>{{ event.get_event_type_display }}</td>
+                <td>{{ event.host_label }}</td>
+                <td>{{ event.table.name|default:'—' }}</td>
+                <td>{{ event.registered_count }} / {{ event.max_seats }}</td>
+                <td><span class="panel-badge panel-badge-{{ event.status }}">{{ event.get_status_display }}</span></td>
+                <td class="panel-actions">
+                    <a href="{% url 'panel_event_edit' event.id %}" class="panel-link">Изменить</a>
+                    <form method="post" action="{% url 'panel_event_delete' event.id %}" onsubmit="return confirm('Удалить мероприятие и все записи?');">
+                        {% csrf_token %}
+                        <button type="submit" class="panel-link panel-link-danger">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% include 'panel/includes/pagination.html' %}
+    {% else %}
+    <div class="panel-empty">Мероприятий нет. <a href="{% url 'panel_event_create' %}">Создать</a></div>
+    {% endif %}
+</section>
+
+{% endblock %}
