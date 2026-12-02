@@ -1,0 +1,54 @@
+{% load static %}
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-brand">
+            <a href="{% url 'index' %}" class="site-footer-logo">
+                <img src="{% static 'main/img/icon2.png' %}" alt="BoardSpace">
+                <span>
+                    <strong>BoardSpace</strong>
+                    <small>клуб настольных игр</small>
+                </span>
+            </a>
+            <p>
+                Игротеки, турниры и большая библиотека настолок.
+                Твоё место за столом ждёт.
+            </p>
+            <div class="site-footer-social">
+                <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" aria-label="ВКонтакте"><i class="fa-brands fa-vk"></i></a>
+                <a href="#" aria-label="Viber"><i class="fa-brands fa-viber"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <div class="site-footer-column">
+            <h3>Навигация</h3>
+            <a href="{% url 'index' %}">Афиша</a>
+            <a href="{% url 'library' %}">Игры</a>
+            <a href="{% url 'about' %}">О клубе</a>
+            <a href="{% url 'rules' %}">Правила</a>
+            <a href="{% url 'contacts' %}">Контакты</a>
+        </div>
+
+        <div class="site-footer-column">
+            <h3>Клуб</h3>
+            <p><i class="fa-solid fa-location-dot"></i> г. Гомель, ул. Советская, 15</p>
+            <p><i class="fa-solid fa-clock"></i> Пн–Вс: 12:00 – 23:00</p>
+            <p><i class="fa-solid fa-phone"></i> +375 (29) 123-45-67</p>
+            <p><i class="fa-solid fa-envelope"></i> hello@boardspace.by</p>
+        </div>
+
+        <div class="site-footer-column">
+            <h3>Игрокам</h3>
+            <a href="{% url 'rules' %}">Правила клуба</a>
+            <a href="{% url 'player_game_create' %}">Создать свою игру</a>
+            <a href="{% url 'profile' %}">Личный кабинет</a>
+            <a href="{% url 'contacts' %}">Как нас найти</a>
+        </div>
+    </div>
+
+    <div class="site-footer-bottom">
+        <span>© 2026 BoardSpace. Все права защищены.</span>
+        <span>Материалы сайта принадлежат клубу BoardSpace.</span>
+    </div>
+</footer>

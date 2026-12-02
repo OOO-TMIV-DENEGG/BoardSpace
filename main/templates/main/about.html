@@ -4,9 +4,8 @@
 {% block title %}BoardSpace - О клубе{% endblock %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}">
-    <link rel="stylesheet" href="{% static 'main/css/style_about.css' %}">
-    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/style_about.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'main/css/style_footer.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -157,5 +156,7 @@
         </section>
 
     </div>
+
+    {% include 'main/includes/footer.html' %}
 
 {% endblock %}
