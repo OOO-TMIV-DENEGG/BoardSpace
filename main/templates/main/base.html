@@ -8,9 +8,10 @@
     <link rel="icon" type="image/png" href="{% static 'main/img/icon2.png' %}">
     <meta name="theme-color" content="#0d1220">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css?v=2">
-    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}?v=3">
-    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}?v=4">
     {% block css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'main/css/style_modal.css' %}?v=1">
+    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}?v=5">
 </head>
 <body data-user="{% if user.is_authenticated %}1{% endif %}">
 
@@ -165,9 +166,9 @@
         </div>
     </div>
 
-    <script src="{% static 'main/js/register_js.js' %}"></script>
-    <script src="{% static 'main/js/theme.js' %}"></script>
-    <script src="{% static 'main/js/burger_js.js' %}"></script>
+    <script src="{% static 'main/js/register_js.js' %}?v=4"></script>
+    <script src="{% static 'main/js/theme.js' %}?v=4"></script>
+    <script src="{% static 'main/js/burger_js.js' %}?v=4"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

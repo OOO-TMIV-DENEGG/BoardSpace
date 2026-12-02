@@ -181,6 +181,16 @@ document.querySelectorAll(".game_block_poster").forEach(card => {
     });
 });
 
+// Клоны карточек в модалке «Все афиши» тоже открывают описание
+if (posterModalList) {
+    posterModalList.addEventListener("click", (e) => {
+        const card = e.target.closest(".game_block_poster");
+        if (!card || e.target.closest(".poster_butten")) return;
+        fillGameModal(dataFromCard(card));
+        gameModal.classList.add("active");
+    });
+}
+
 gameModalBtns.forEach(btn => {
     btn.addEventListener("click", () => {
         fillGameModal(btn.dataset);

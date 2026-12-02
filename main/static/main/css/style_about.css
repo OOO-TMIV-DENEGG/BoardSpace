@@ -26,13 +26,6 @@ body {
     transition: background 0.3s ease, color 0.3s ease;
 }
 
-@font-face {
-    font-family: 'Inter';
-    src: url('Inter-V.ttf') format('truetype-variations');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
 
 
 /* ============================================================
@@ -318,6 +311,25 @@ input:checked + .slider i {
     min-height: 0;
     overflow-y: auto;
     padding: 20px 40px 40px 40px;
+}
+
+/* Страница «О клубе» прокручивается целиком, чтобы футер был в потоке */
+html,
+body {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+}
+
+body {
+    min-height: 100vh;
+    height: auto;
+}
+
+.about_container {
+    flex: none;
+    min-height: auto;
+    overflow: visible;
 }
 
 .about_container::-webkit-scrollbar {

@@ -1,10 +1,11 @@
 ﻿{% extends "main/base.html" %}
 {% load static %}
+{% load tz %}
 
 {% block title %}BoardSpace{% endblock %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'main/css/style_GL.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'main/css/style_GL.css' %}?v=4">
 {% endblock %}
 
 {% block content %}
@@ -59,7 +60,7 @@
                             {% for event in events %}
                             <!-- {{ forloop.counter }}. {{ event.game.title }} -->
                             <div class="game_block_poster"
-                                 data-date="{{ event.date_time|date:'Y-m-d' }}"
+                                 data-date="{{ event.date_time|localtime|date:'Y-m-d' }}"
                                  data-event-id="{{ event.id }}"
                                  data-game-title="{{ event.game.title }}"
                                  data-game-img="{{ event.game.image_url }}"
@@ -94,7 +95,7 @@
                                     <p class="poster_text1">Ведущий: {{ event.host_label }}</p>
 
                                     <img src="{% static 'main/img/clock_d.png' %}" class="poster_img_info2" alt="">
-                                    <p class="poster_text2">{{ event.date_time|date:'D, d E' }} • {{ event.time_label }}</p>
+                                    <p class="poster_text2">{{ event.date_time|localtime|date:'D, d E' }} • {{ event.time_label }}</p>
 
                                     <img src="{% static 'main/img/users_g.png' %}" class="poster_img_info3" alt="">
                                     {% if event.seats_left > 0 %}
@@ -131,14 +132,14 @@
                                 <img class="upcoming_games_img" src="{{ event.game.image_url }}">
 
                                 <div class="date_upcomug_games">
-                                    <p class="date_text1">{{ event.date_time|date:'j' }}</p>
-                                    <p class="date_text2">{{ event.date_time|date:'M' }}</p>
+                                    <p class="date_text1">{{ event.date_time|localtime|date:'j' }}</p>
+                                    <p class="date_text2">{{ event.date_time|localtime|date:'M' }}</p>
                                 </div>
 
                                 <div class="info_upcoming_games">
                                     <p class="info_text1">{{ event.game.title }}</p>
                                     <p class="info_text2">Ведущий: {{ event.host_label }}</p>
-                                    <p class="info_text2">{{ event.date_time|date:'l, j E' }} · {{ event.time_label }}</p>
+                                    <p class="info_text2">{{ event.date_time|localtime|date:'l, j E' }} · {{ event.time_label }}</p>
                                     <p class="info_text_players">{{ event.seats_left }} из {{ event.max_seats }} мест свободно</p>
                                 </div>
                             </div>
@@ -235,5 +236,5 @@
 {% endblock %}
 
 {% block scripts %}
-    <script src="{% static 'main/js/GL_js.js' %}"></script>
+    <script src="{% static 'main/js/GL_js.js' %}?v=5"></script>
 {% endblock %}

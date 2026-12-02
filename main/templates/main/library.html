@@ -1,10 +1,11 @@
 ﻿{% extends "main/base.html" %}
 {% load static %}
+{% load tz %}
 
 {% block title %}BoardSpace - Игры{% endblock %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'main/css/style_Library.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'main/css/style_Library.css' %}?v=4">
 {% endblock %}
 
 {% block content %}
@@ -51,7 +52,7 @@
                         data-difficulty="{{ game.get_difficulty_display }}"
                         data-price="{{ game.price_label }}"
                         data-event-id="{{ game.next_event.id|default:'' }}"
-                        data-seats="{% if game.next_event %}Ближайшая игротека: {{ game.next_event.date_time|date:'j E, H:i' }}{% else %}Ближайшей игротеки пока нет{% endif %}">
+                        data-seats="{% if game.next_event %}Ближайшая игротека: {{ game.next_event.date_time|localtime|date:'j E, H:i' }}{% else %}Ближайшей игротеки пока нет{% endif %}">
                         Подробнее
                     </div>
                 </div>
@@ -68,5 +69,5 @@
 {% endblock %}
 
 {% block scripts %}
-    <script src="{% static 'main/js/Library_js.js' %}"></script>
+    <script src="{% static 'main/js/Library_js.js' %}?v=4"></script>
 {% endblock %}

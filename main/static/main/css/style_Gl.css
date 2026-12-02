@@ -79,13 +79,6 @@ body {
     transition: background 0.3s ease, color 0.3s ease;
 }
 
-@font-face {
-    font-family: 'Inter';
-    src: url('Inter-V.ttf') format('truetype-variations');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
 
 a {
     text-decoration: none;
@@ -697,8 +690,8 @@ input:checked + .slider i {
         "poster_img_info3 poster_text_info3";
     grid-template-columns: 20fr 80fr;
     grid-template-rows: auto auto auto auto;
-    gap: 3px;
-    padding: 10px;
+    gap: 5px;
+    padding: 12px 10px;
     min-height: 0;
 }
 
@@ -714,8 +707,8 @@ input:checked + .slider i {
 .poster_img_info1,
 .poster_img_info2,
 .poster_img_info3 {
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     object-fit: contain;
     display: block;
     align-self: center;
@@ -729,9 +722,10 @@ input:checked + .slider i {
 .poster_text1 {
     grid-area: poster_text_info1;
     color: var(--text-muted);
-    font-family: 'Inter';
-    font-size: 11px;
-    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.35;
     align-self: center;
     transition: color 0.3s ease;
 }
@@ -739,9 +733,10 @@ input:checked + .slider i {
 .poster_text2 {
     grid-area: poster_text_info2;
     color: var(--text-muted);
-    font-family: 'Inter';
-    font-size: 11px;
-    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.35;
     align-self: center;
     transition: color 0.3s ease;
 }
@@ -749,9 +744,10 @@ input:checked + .slider i {
 .poster_text3 {
     grid-area: poster_text_info3;
     color: var(--green);
-    font-family: 'Inter';
-    font-size: 11px;
-    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.35;
     align-self: center;
     transition: color 0.3s ease;
 }
@@ -1012,10 +1008,11 @@ input:checked + .slider i {
 }
 
 .info_text2 {
-    font-family: 'Inter';
+    font-family: 'Inter', sans-serif;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 12.5px;
     font-weight: 400;
+    line-height: 1.35;
     transition: color 0.3s ease;
 }
 
@@ -1174,6 +1171,9 @@ input:checked + .slider i {
     min-height: 0;
     scroll-behavior: smooth;
     position: relative;
+    padding: 0 34px;
+    scroll-padding: 0 34px;
+    box-sizing: border-box;
 }
 
 .carousel_game_collection::-webkit-scrollbar {
@@ -1257,10 +1257,11 @@ input:checked + .slider i {
 }
 
 .game_page_text {
-    font-family: 'Inter';
+    font-family: 'Inter', sans-serif;
     color: var(--text-main);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 400;
+    line-height: 1.2;
     margin: 4px 5px;
     text-align: center;
     flex-grow: 1;

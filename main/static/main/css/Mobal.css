@@ -113,21 +113,29 @@
         flex: 1 1 auto;
         min-width: 0;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
     }
 
     .brand-name {
-        font-size: 13px;
+        font-size: 14px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        line-height: 1.2;
+        line-height: 1.15;
     }
 
     .brand-subtitle {
-        font-size: 8px;
+        font-size: 9px;
+        line-height: 1.1;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+    }
+
+    .staff-link {
+        display: none;
     }
 
     /* ---------- THEME SWITCH ---------- */
@@ -226,8 +234,8 @@
         grid-template-columns: 1fr;
         grid-template-areas:
             "hero"
-            "side"
-            "poster";
+            "poster"
+            "side";
         grid-template-rows: auto auto auto;
         gap: 15px;
         height: auto;
@@ -354,7 +362,8 @@
     }
 
     .game {
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 1fr;
         gap: 15px;
         overflow: visible;
         padding-right: 0;
@@ -366,13 +375,25 @@
     .game_block_poster {
         flex: 0 0 auto;
         width: 100%;
-        max-height: 400px;
+        max-height: none;
         height: auto;
-        grid-template-rows: 160px auto auto;
+        grid-template-rows: auto auto auto;
     }
 
     .poster_img {
-        height: 160px;
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    .poster_text {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .poster_text1,
+    .poster_text2,
+    .poster_text3 {
+        font-size: 13px;
     }
 
     /* ---------- БЛИЖАЙШИЕ ИГРОТЕКИ ---------- */
@@ -463,12 +484,16 @@
         min-height: 120px;
         height: auto;
         max-height: 120px;
+        padding: 0 32px;
+        scroll-padding: 0 32px;
+        scroll-snap-type: x mandatory;
     }
 
     .game_page {
-        width: 70px;
-        height: 100px;
+        width: 74px;
+        height: 102px;
         flex-shrink: 0;
+        scroll-snap-align: start;
     }
 
     .game_page_img {
@@ -859,6 +884,11 @@
         flex-direction: column;
         gap: 10px;
         margin-top: 10px;
+        position: sticky;
+        bottom: -20px;
+        background: var(--card-bg);
+        padding: 10px 0 4px;
+        z-index: 2;
     }
 
     .modal-btn {
@@ -961,6 +991,17 @@
         padding-left: 16px;
     }
 
+}
+
+
+/* ============================================================
+   ПЛАНШЕТ / КРУПНЫЙ ТЕЛЕФОН: АФИША В ДВЕ КОЛОНКИ
+   ============================================================ */
+
+@media (min-width: 560px) and (max-width: 768px) {
+    .game {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 
