@@ -1,5 +1,6 @@
 ﻿{% extends "main/base.html" %}
 {% load static %}
+{% load tz %}
 
 {% block title %}BoardSpace - Личный кабинет{% endblock %}
 
@@ -76,7 +77,7 @@
 
                         <p class="booking_meta">
                             <i class="fa-solid fa-calendar"></i>
-                            {{ reg.event.date_time|date:'j E, H:i' }}
+                            {{ reg.event.date_time|localtime|date:'j E, H:i' }}
                         </p>
                         <p class="booking_meta">
                             <i class="fa-solid fa-location-dot"></i>
@@ -145,7 +146,7 @@
 
                         <p class="booking_meta">
                             <i class="fa-regular fa-calendar"></i>
-                            {{ event.date_time|date:'j E Y' }} · {{ event.time_label }}
+                            {{ event.date_time|localtime|date:'j E Y' }} · {{ event.time_label }}
                         </p>
                         <p class="booking_meta">
                             <i class="fa-solid fa-chair"></i>
@@ -189,7 +190,7 @@
 
                         <p class="booking_meta">
                             <i class="fa-solid fa-calendar"></i>
-                            {{ reg.event.date_time|date:'j E Y, H:i' }}
+                            {{ reg.event.date_time|localtime|date:'j E Y, H:i' }}
                         </p>
                         <p class="booking_meta">
                             <i class="fa-solid fa-user-group"></i>

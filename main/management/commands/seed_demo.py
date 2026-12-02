@@ -194,7 +194,6 @@ class Command(BaseCommand):
                     duration_min=game.duration_for_slot,
                     max_seats=seats,
                     table=Table.objects.filter(name=table).first(),
-                    table_info=table,
                     event_type=etype,
                     origin='club',
                     is_public=True,

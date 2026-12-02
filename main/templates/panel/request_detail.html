@@ -1,4 +1,5 @@
 {% extends "panel/base_panel.html" %}
+{% load tz %}
 
 {% block title %}Заявка: {{ event.game.title }} — BoardSpace{% endblock %}
 {% block page_title %}Заявка: {{ event.game.title }}{% endblock %}
@@ -15,7 +16,7 @@
 
         <dl class="panel-details">
             <div><dt>Игра</dt><dd>{{ event.game.title }}</dd></div>
-            <div><dt>Когда</dt><dd>{{ event.date_time|date:'j E Y' }} · {{ event.time_label }}</dd></div>
+            <div><dt>Когда</dt><dd>{{ event.date_time|localtime|date:'j E Y' }} · {{ event.time_label }}</dd></div>
             <div><dt>Стол</dt><dd>{{ event.table.name|default:'не выбран' }}</dd></div>
             <div><dt>Мест</dt><dd>{{ event.max_seats }}</dd></div>
             <div><dt>Организатор</dt><dd>{{ event.created_by.get_full_name|default:event.created_by.username }}</dd></div>

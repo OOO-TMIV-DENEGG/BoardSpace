@@ -1,5 +1,6 @@
 {% extends "panel/base_panel.html" %}
 {% load static %}
+{% load tz %}
 
 {% block title %}Дашборд — BoardSpace{% endblock %}
 {% block page_title %}Дашборд{% endblock %}
@@ -62,7 +63,7 @@
                 {% for event in upcoming %}
                 <tr>
                     <td>
-                        <strong>{{ event.date_time|date:'j E, H:i' }}</strong>
+                        <strong>{{ event.date_time|localtime|date:'j E, H:i' }}</strong>
                         <small>{{ event.time_label }}</small>
                     </td>
                     <td>
@@ -93,7 +94,7 @@
             <a href="{% url 'panel_request_detail' event.id %}" class="panel-request">
                 <div>
                     <strong>{{ event.game.title }}</strong>
-                    <span>{{ event.date_time|date:'j E, H:i' }} · {{ event.table.name|default:'стол не выбран' }}</span>
+                    <span>{{ event.date_time|localtime|date:'j E, H:i' }} · {{ event.table.name|default:'стол не выбран' }}</span>
                     <span>{{ event.created_by.get_full_name|default:event.created_by.username }} · {{ event.max_seats }} мест</span>
                 </div>
                 <i class="fa-solid fa-chevron-right"></i>

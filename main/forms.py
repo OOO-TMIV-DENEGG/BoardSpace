@@ -114,6 +114,10 @@ class PlayerGameForm(forms.Form):
         self.user = kwargs.pop('user')
         super().__init__(*args, **kwargs)
         self.fields['table'].queryset = Table.objects.filter(is_active=True)
+        self.fields['game'].empty_label = 'Выберите игру'
+        self.fields['table'].empty_label = 'Выберите столик'
+        self.fields['host'].empty_label = 'Выберите ведущего'
+        self.fields['max_seats'].initial = 8
         self.fields['host'].queryset = (
             User.objects.filter(profile__is_host=True, is_active=True)
             .select_related('profile')

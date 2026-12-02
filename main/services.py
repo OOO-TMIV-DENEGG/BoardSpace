@@ -2,7 +2,6 @@
 import re
 from datetime import timedelta
 
-from django.db.models import Q
 from django.utils import timezone
 
 from .models import Event, Profile, Registration, Table, User, normalize_phone
@@ -27,7 +26,8 @@ def find_user_by_phone(phone):
 
 def link_guest_registrations(user):
     """Привязывает гостевые записи с тем же телефоном к аккаунту."""
-    phone = getattr(getattr(user, 'profile', None), 'phone', '')
+    profile = Profile.objects.filter(user=user).only('phone').first()
+    phone = profile.phone if profile else ''
     key = normalize_phone(phone)
     if not key:
         return 0

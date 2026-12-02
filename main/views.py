@@ -1,12 +1,9 @@
-import json
-import re
 import secrets
 
 from django.contrib import messages
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from django.db import IntegrityError
 from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
@@ -95,6 +92,7 @@ def snake_score(request):
 def profile(request):
     """Личный кабинет: будущие записи + история игр"""
     now = timezone.now()
+    Profile.objects.get_or_create(user=request.user)
     link_guest_registrations(request.user)
     my_regs = (
         Registration.objects
@@ -131,7 +129,7 @@ def profile(request):
 @login_required
 def profile_edit(request):
     """Редактирование профиля: имя, email (по желанию), дата рождения."""
-    profile = request.user.profile
+    profile, _ = Profile.objects.get_or_create(user=request.user)
     if request.method == 'POST':
         form = ProfileEditForm(request.POST, instance=profile, user=request.user)
         if form.is_valid():
@@ -148,6 +146,7 @@ def profile_edit(request):
 @login_required
 def player_game_create(request):
     """Заявка на создание своей игры (уходит на модерацию)."""
+    profile, _ = Profile.objects.get_or_create(user=request.user)
     if request.method == 'POST':
         form = PlayerGameForm(request.POST, user=request.user)
         if form.is_valid():
@@ -172,7 +171,7 @@ def player_game_create(request):
                 event=event,
                 user=request.user,
                 full_name=request.user.get_full_name() or request.user.username,
-                phone=getattr(request.user.profile, 'phone', ''),
+                phone=getattr(profile, 'phone', ''),
                 email=request.user.email,
                 paid_by='self',
             )

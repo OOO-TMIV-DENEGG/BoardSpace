@@ -189,7 +189,6 @@ class Event(models.Model):
         blank=True,
         related_name='events',
     )
-    table_info = models.CharField(max_length=50, blank=True)  # устаревшее текстовое поле
     event_type = models.CharField(max_length=20, choices=TYPE_CHOICES, default='game_night')  # тип
     origin = models.CharField(max_length=10, choices=ORIGIN_CHOICES, default='club')  # кто создал игру
     is_public = models.BooleanField(default=True)  # открыта ли запись для всех
@@ -218,7 +217,10 @@ class Event(models.Model):
 
     @property
     def time_label(self):
-        return f"{self.date_time:%H:%M}–{self.end_time:%H:%M}"
+        from django.utils import timezone
+        start = timezone.localtime(self.date_time)
+        end = timezone.localtime(self.end_time)
+        return f"{start:%H:%M}–{end:%H:%M}"
 
     @property
     def is_player_game(self):

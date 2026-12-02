@@ -2,7 +2,7 @@
 from django import forms
 from django.utils import timezone
 
-from .models import Game, Event, Registration, Rule, Profile, SnakeScore
+from .models import Game, Event, Registration, Rule, Profile, SnakeScore, Table
 
 LOCATION_DEFAULT = 'Клуб BoardSpace, ул. Советская, 15'
 
@@ -11,7 +11,10 @@ LOCATION_DEFAULT = 'Клуб BoardSpace, ул. Советская, 15'
 
 @admin.register(Game)
 class GameAdmin(admin.ModelAdmin):
-    list_display = ('title', 'genre', 'difficulty', 'min_players', 'max_players', 'duration_min', 'age_limit')
+    list_display = (
+        'title', 'genre', 'difficulty', 'min_players', 'max_players',
+        'duration_min', 'duration_max', 'price', 'age_limit',
+    )
     list_filter = ('genre', 'difficulty')
     search_fields = ('title', 'description')
     list_per_page = 20
@@ -22,7 +25,7 @@ class GameAdmin(admin.ModelAdmin):
 class RegistrationInline(admin.TabularInline):
     model = Registration
     extra = 0
-    fields = ('full_name', 'phone', 'email', 'user', 'status', 'created_at')
+    fields = ('full_name', 'phone', 'email', 'user', 'status', 'is_confirmed', 'paid_by', 'created_at')
     readonly_fields = ('created_at',)
     autocomplete_fields = ('user',)
 
@@ -48,10 +51,10 @@ class EventAdminForm(forms.ModelForm):
 class EventAdmin(admin.ModelAdmin):
     form = EventAdminForm
     list_display = (
-        'game', 'event_type', 'status', 'date_time', 'host',
-        'location', 'seats_short',
+        'game', 'event_type', 'origin', 'status', 'date_time', 'host',
+        'table', 'location', 'seats_short',
     )
-    list_filter = ('event_type', 'status', 'game')
+    list_filter = ('event_type', 'origin', 'status', 'game')
     search_fields = ('game__title', 'host__username', 'location')
     date_hierarchy = 'date_time'
     inlines = [RegistrationInline]
@@ -66,8 +69,11 @@ class EventAdmin(admin.ModelAdmin):
 
 @admin.register(Registration)
 class RegistrationAdmin(admin.ModelAdmin):
-    list_display = ('full_name', 'event', 'user', 'phone', 'email', 'status', 'created_at')
-    list_filter = ('status', 'event')
+    list_display = (
+        'full_name', 'event', 'user', 'phone', 'status',
+        'is_confirmed', 'paid_by', 'created_at',
+    )
+    list_filter = ('status', 'paid_by', 'is_confirmed', 'event')
     search_fields = ('full_name', 'phone', 'email')
     date_hierarchy = 'created_at'
     actions = ['mark_attended', 'mark_no_show']
@@ -84,6 +90,15 @@ class RegistrationAdmin(admin.ModelAdmin):
         self.message_user(request, f"Обновлено записей: {updated}")
 
 
+# ============ СТОЛИКИ ============
+
+@admin.register(Table)
+class TableAdmin(admin.ModelAdmin):
+    list_display = ('name', 'seats', 'is_active')
+    list_filter = ('is_active',)
+    search_fields = ('name',)
+
+
 # ============ ПРАВИЛА ============
 
 @admin.register(Rule)
@@ -97,7 +112,8 @@ class RuleAdmin(admin.ModelAdmin):
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
-    list_display = ('user', 'phone', 'birth_date')
+    list_display = ('user', 'phone', 'birth_date', 'is_host')
+    list_filter = ('is_host',)
     search_fields = ('user__username', 'user__first_name', 'phone')
 
 

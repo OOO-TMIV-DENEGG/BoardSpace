@@ -1,4 +1,5 @@
 {% extends "panel/base_panel.html" %}
+{% load tz %}
 
 {% block title %}Заявки — BoardSpace{% endblock %}
 {% block page_title %}Заявки игроков{% endblock %}
@@ -12,7 +13,7 @@
     <a href="{% url 'panel_request_detail' event.id %}" class="panel-request-card">
         <div class="panel-request-card-top">
             <span class="panel-badge panel-badge-pending">На модерации</span>
-            <span class="panel-muted">{{ event.date_time|date:'j E, H:i' }}</span>
+            <span class="panel-muted">{{ event.date_time|localtime|date:'j E, H:i' }}</span>
         </div>
         <h3>{{ event.game.title }}</h3>
         <p>

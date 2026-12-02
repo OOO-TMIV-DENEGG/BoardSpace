@@ -70,7 +70,7 @@ class EventForm(StyledModelForm):
             .select_related('profile')
             .order_by('first_name', 'username')
         )
-        self.fields['host'].required = True
+        self.fields['host'].required = not (self.instance.pk and self.instance.origin == 'player')
         self.fields['table'].queryset = Table.objects.filter(is_active=True)
         self.fields['status'].choices = [
             c for c in Event.STATUS_CHOICES if c[0] != 'pending'
@@ -100,9 +100,10 @@ class EventForm(StyledModelForm):
 
     def save(self, commit=True):
         event = super().save(commit=False)
-        event.origin = 'club'
-        event.needs_host = False
-        event.created_by = None
+        if not event.pk:
+            event.origin = 'club'
+            event.needs_host = False
+            event.created_by = None
         if commit:
             event.save()
         return event

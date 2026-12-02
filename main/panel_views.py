@@ -357,8 +357,9 @@ def settings_view(request):
         user_id = request.POST.get('user')
         user = User.objects.filter(pk=user_id).first()
         if user:
-            user.profile.is_host = True
-            user.profile.save(update_fields=['is_host'])
+            profile, _ = Profile.objects.get_or_create(user=user)
+            profile.is_host = True
+            profile.save(update_fields=['is_host'])
             messages.success(request, f'{user.get_full_name() or user.username} — ведущий.')
         return redirect('panel_settings')
 
@@ -366,8 +367,9 @@ def settings_view(request):
         user_id = request.POST.get('user')
         user = User.objects.filter(pk=user_id).first()
         if user:
-            user.profile.is_host = False
-            user.profile.save(update_fields=['is_host'])
+            profile, _ = Profile.objects.get_or_create(user=user)
+            profile.is_host = False
+            profile.save(update_fields=['is_host'])
             messages.success(request, 'Ведущий снят.')
         return redirect('panel_settings')
 

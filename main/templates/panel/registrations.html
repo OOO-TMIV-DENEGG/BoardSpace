@@ -1,4 +1,5 @@
 {% extends "panel/base_panel.html" %}
+{% load tz %}
 
 {% block title %}Записи — BoardSpace{% endblock %}
 {% block page_title %}Записи{% endblock %}
@@ -13,7 +14,7 @@
             <option value="">Все мероприятия</option>
             {% for event in events %}
             <option value="{{ event.id }}" {% if event_id == event.id|stringformat:'s' %}selected{% endif %}>
-                {{ event.date_time|date:'j.m' }} — {{ event.game.title }}
+                {{ event.date_time|localtime|date:'j.m' }} — {{ event.game.title }}
             </option>
             {% endfor %}
         </select>
@@ -51,7 +52,7 @@
                 </td>
                 <td>
                     {{ reg.event.game.title }}
-                    <small>{{ reg.event.date_time|date:'j E, H:i' }}</small>
+                    <small>{{ reg.event.date_time|localtime|date:'j E, H:i' }}</small>
                 </td>
                 <td>{{ reg.phone }}</td>
                 <td>{{ reg.get_paid_by_display }}</td>
