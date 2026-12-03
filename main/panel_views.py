@@ -12,7 +12,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .models import Event, Game, Registration, Rule, Table
+from .models import Event, Game, Profile, Registration, Rule, Table
 from .panel_forms import EventForm, GameForm, RequestReviewForm, TableForm
 from .services import available_hosts
 
