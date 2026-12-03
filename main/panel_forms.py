@@ -33,6 +33,19 @@ class GameForm(StyledModelForm):
         widgets = {
             'description': forms.Textarea(attrs={'rows': 4}),
         }
+        labels = {
+            'title': 'Название',
+            'description': 'Описание',
+            'min_players': 'Мин. игроков',
+            'max_players': 'Макс. игроков',
+            'duration_min': 'Длительность от, мин',
+            'duration_max': 'Длительность до, мин',
+            'price': 'Цена, BYN',
+            'genre': 'Жанр',
+            'difficulty': 'Сложность',
+            'age_limit': 'Возраст',
+            'image': 'Обложка',
+        }
 
     def clean(self):
         cleaned = super().clean()
@@ -60,6 +73,19 @@ class EventForm(StyledModelForm):
             'date_time': forms.DateTimeInput(
                 attrs={'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'
             ),
+        }
+        labels = {
+            'game': 'Игра',
+            'host': 'Ведущий',
+            'date_time': 'Дата и время',
+            'duration_min': 'Длительность, мин',
+            'max_seats': 'Сколько мест',
+            'table': 'Столик',
+            'event_type': 'Тип мероприятия',
+            'location': 'Место проведения',
+            'price': 'Цена, BYN (пусто — из игры)',
+            'status': 'Статус',
+            'is_public': 'Открыта для всех',
         }
 
     def __init__(self, *args, **kwargs):
@@ -135,6 +161,7 @@ class TableForm(forms.ModelForm):
         model = Table
         fields = ['name', 'seats', 'is_active']
         widgets = {'seats': forms.NumberInput(attrs={'min': 1, 'max': 40})}
+        labels = {'name': 'Название', 'seats': 'Мест', 'is_active': 'Активен'}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
