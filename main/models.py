@@ -157,7 +157,7 @@ class Event(models.Model):
     ]
     ORIGIN_CHOICES = [
         ('club', 'Игра клуба'),
-        ('player', 'Игра игрока'),
+        ('player', 'Кастомная игра'),
     ]
 
     game = models.ForeignKey(
