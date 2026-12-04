@@ -5,7 +5,7 @@
 {% block title %}BoardSpace{% endblock %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'main/css/style_GL.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'main/css/style_GL.css' %}?v=8">
 {% endblock %}
 
 {% block content %}
@@ -124,12 +124,31 @@
 
                         <!-- Ближайшие игротеки -->
                         <div class="upcoming_games">
-                            <p class="upcoming_games_text1">Ближайшие игротеки</p>
+                            <a href="#" class="upcoming_games_text1" id="open-poster-3">Ближайшие игротеки</a>
                             <a class="upcoming_games_link" id="open-poster-2">→ все</a>
 
                             {% for event in upcoming %}
-                            <div class="row{% if forloop.first %}1{% else %}2{% endif %}">
-                                <img class="upcoming_games_img" src="{{ event.game.image_url }}">
+                            <div class="row{% if forloop.first %}1{% else %}2{% endif %} js-game-open"
+                                 tabindex="0"
+                                 role="button"
+                                 aria-label="Открыть описание игры {{ event.game.title }}"
+                                 data-event-id="{{ event.id }}"
+                                 data-game-title="{{ event.game.title }}"
+                                 data-game-img="{{ event.game.image_url }}"
+                                 data-game-tag1="{{ event.game.get_genre_display }}"
+                                 data-game-tag2="{{ event.game.get_difficulty_display }}"
+                                 data-game-text="{{ event.game.description }}"
+                                 data-game-feature1="От {{ event.game.min_players }} до {{ event.game.max_players }} игроков"
+                                 data-game-feature2="{{ event.game.get_difficulty_display }} сложность"
+                                 data-game-feature3="Партия: {{ event.game.duration_label }}"
+                                 data-game-feature4="Стоимость: {{ event.price_label }}"
+                                 data-game-players="{{ event.game.min_players }}–{{ event.game.max_players }}"
+                                 data-game-time="{{ event.game.duration_label }}"
+                                 data-game-age="{{ event.game.age_limit|default:'10+' }}"
+                                 data-game-difficulty="{{ event.game.get_difficulty_display }}"
+                                 data-game-price="{{ event.price_label }}"
+                                 data-game-seats="Свободно {{ event.seats_left }} из {{ event.max_seats }}">
+                                <img class="upcoming_games_img" src="{{ event.game.image_url }}" alt="Обложка игры «{{ event.game.title }}»">
 
                                 <div class="date_upcomug_games">
                                     <p class="date_text1">{{ event.date_time|localtime|date:'j' }}</p>
@@ -163,16 +182,34 @@
 
                         <!-- Коллекция игр -->
                         <div class="game_collection">
-                            <p class="text_game_collection">Наша коллекция игр</p>
+                            <a href="{% url 'library' %}" class="text_game_collection">Наша коллекция игр</a>
                             <a href="{% url 'library' %}" class="link_game_collection">→ все</a>
 
                             <div class="carousel_game_collection">
 
                                 {% for game in popular_games %}
-                                <div class="game_page">
-                                    <img src="{{ game.image_url }}" class="game_page_img">
-                                    <p class="game_page_text">{{ game.title }}</p>
-                                </div>
+                                <button type="button"
+                                        class="game_page js-game-open"
+                                        aria-label="Открыть описание игры {{ game.title }}"
+                                        data-event-id="{{ game.next_event.id|default:'' }}"
+                                        data-game-title="{{ game.title }}"
+                                        data-game-img="{{ game.image_url }}"
+                                        data-game-tag1="{{ game.get_genre_display }}"
+                                        data-game-tag2="{{ game.get_difficulty_display }}"
+                                        data-game-text="{{ game.description }}"
+                                        data-game-feature1="От {{ game.min_players }} до {{ game.max_players }} игроков"
+                                        data-game-feature2="{{ game.get_difficulty_display }} сложность"
+                                        data-game-feature3="Партия: {{ game.duration_label }}"
+                                        data-game-feature4="Стоимость участия: {{ game.price_label }}"
+                                        data-game-players="{{ game.min_players }}–{{ game.max_players }}"
+                                        data-game-time="{{ game.duration_label }}"
+                                        data-game-age="{{ game.age_limit|default:'10+' }}"
+                                        data-game-difficulty="{{ game.get_difficulty_display }}"
+                                        data-game-price="{{ game.price_label }}"
+                                        data-game-seats="{% if game.next_event %}Ближайшая игротека: {{ game.next_event.date_time|localtime|date:'j E, H:i' }}{% else %}Есть в коллекции клуба{% endif %}">
+                                    <img src="{{ game.image_url }}" class="game_page_img" alt="Обложка игры «{{ game.title }}»">
+                                    <span class="game_page_text">{{ game.title }}</span>
+                                </button>
                                 {% endfor %}
 
                             </div>
@@ -236,5 +273,5 @@
 {% endblock %}
 
 {% block scripts %}
-    <script src="{% static 'main/js/GL_js.js' %}?v=5"></script>
+    <script src="{% static 'main/js/GL_js.js' %}?v=7"></script>
 {% endblock %}

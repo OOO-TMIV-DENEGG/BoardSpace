@@ -57,6 +57,7 @@ const posterModalClose = document.getElementById("poster-modal-close");
 const posterModalList  = document.getElementById("poster-modal-list");
 const openPosterBtn    = document.getElementById("open-poster");
 const openPosterBtn2   = document.getElementById("open-poster-2");
+const openPosterBtn3   = document.getElementById("open-poster-3");
 
 if (posterModalList && posters.length > 0) {
     posters.forEach(p => posterModalList.appendChild(p.cloneNode(true)));
@@ -68,6 +69,10 @@ function openPosterModal() {
 
 if (openPosterBtn)  openPosterBtn.addEventListener("click", openPosterModal);
 if (openPosterBtn2) openPosterBtn2.addEventListener("click", openPosterModal);
+if (openPosterBtn3) openPosterBtn3.addEventListener("click", (e) => {
+    e.preventDefault();
+    openPosterModal();
+});
 
 if (posterModalClose) {
     posterModalClose.addEventListener("click", () => {
@@ -190,6 +195,22 @@ if (posterModalList) {
         gameModal.classList.add("active");
     });
 }
+
+// Кликабельные карточки в «Ближайших игротеках» и «Нашей коллекции»
+document.querySelectorAll(".js-game-open").forEach(el => {
+    const open = () => {
+        fillGameModal(dataFromCard(el));
+        gameModal.classList.add("active");
+    };
+
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+        }
+    });
+});
 
 gameModalBtns.forEach(btn => {
     btn.addEventListener("click", () => {
