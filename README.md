@@ -10,6 +10,11 @@ Board game club website: event schedule, game library, player-created games,
 
 ## Quick Start
 
+On Windows the easiest way is to double-click `start.bat` — it installs the
+dependencies, applies migrations and opens the site in the browser.
+
+Manual start:
+
 ```powershell
 pip install django pillow
 python manage.py migrate
