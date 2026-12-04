@@ -5,7 +5,7 @@
 {% block title %}BoardSpace{% endblock %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'main/css/style_GL.css' %}?v=8">
+    <link rel="stylesheet" href="{% static 'main/css/style_GL.css' %}?v=9">
 {% endblock %}
 
 {% block content %}
@@ -208,7 +208,6 @@
                                         data-game-price="{{ game.price_label }}"
                                         data-game-seats="{% if game.next_event %}Ближайшая игротека: {{ game.next_event.date_time|localtime|date:'j E, H:i' }}{% else %}Есть в коллекции клуба{% endif %}">
                                     <img src="{{ game.image_url }}" class="game_page_img" alt="Обложка игры «{{ game.title }}»">
-                                    <span class="game_page_text">{{ game.title }}</span>
                                 </button>
                                 {% endfor %}
 

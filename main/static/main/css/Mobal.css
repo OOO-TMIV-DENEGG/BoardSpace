@@ -477,7 +477,7 @@
 
     .game_collection {
         height: auto;
-        min-height: 200px;
+        min-height: 168px;
     }
 
     .carousel_game_collection {
@@ -491,13 +491,13 @@
 
     .game_page {
         width: 88px;
-        height: 126px;
+        height: 122px;
         flex-shrink: 0;
         scroll-snap-align: start;
     }
 
     .game_page_img {
-        height: 90px;
+        height: 100%;
         width: 100%;
         flex-shrink: 0;
     }
