@@ -473,7 +473,7 @@
 .snake_leaders_list li:nth-child(3) .pos { color: #c78a52; font-weight: 700; }
 
 .snake_legend {
-    color: var(--text-dim);
+    color: var(--text-muted);
     font-size: 10px;
     font-weight: 400;
 }
