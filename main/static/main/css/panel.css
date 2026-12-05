@@ -363,6 +363,13 @@ a {
     min-width: 760px;
 }
 
+/* Горизонтальная прокрутка таблиц внутри карточки, а не всей страницы */
+.panel-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
 .panel-card:has(.panel-table-wide) {
     overflow-x: auto;
 }

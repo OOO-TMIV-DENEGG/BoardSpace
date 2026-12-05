@@ -10,7 +10,7 @@
     <section class="panel-card">
         <div class="panel-card-head"><h2>Столики</h2></div>
 
-        <table class="panel-table">
+        <div class="panel-table-wrap"><table class="panel-table">
             <thead><tr><th>Название</th><th>Мест</th><th>Активен</th><th></th></tr></thead>
             <tbody>
                 {% for table in tables %}
@@ -30,6 +30,7 @@
                 {% endfor %}
             </tbody>
         </table>
+                </div>
 
         <h3 class="panel-subtitle">Добавить столик</h3>
         <form method="post" class="panel-form panel-form-inline">
@@ -50,7 +51,7 @@
         <div class="panel-card-head"><h2>Ведущие</h2></div>
 
         {% if hosts %}
-        <table class="panel-table">
+        <div class="panel-table-wrap"><table class="panel-table">
             <thead><tr><th>Ведущий</th><th>Телефон</th><th></th></tr></thead>
             <tbody>
                 {% for host in hosts %}
@@ -69,6 +70,7 @@
                 {% endfor %}
             </tbody>
         </table>
+                </div>
         {% else %}
         <div class="panel-empty">Ведущих пока нет.</div>
         {% endif %}

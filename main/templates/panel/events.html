@@ -31,7 +31,7 @@
 
 <section class="panel-card">
     {% if page.object_list %}
-    <table class="panel-table panel-table-wide">
+    <div class="panel-table-wrap"><table class="panel-table panel-table-wide">
         <thead>
             <tr>
                 <th>Когда</th>
@@ -71,6 +71,7 @@
             {% endfor %}
         </tbody>
     </table>
+                </div>
     {% include 'panel/includes/pagination.html' %}
     {% else %}
     <div class="panel-empty">Мероприятий нет. <a href="{% url 'panel_event_create' %}">Создать</a></div>

@@ -27,7 +27,7 @@
 
         <h3 class="panel-subtitle">Кто записан</h3>
         {% if registrations %}
-        <table class="panel-table">
+        <div class="panel-table-wrap"><table class="panel-table">
             <thead><tr><th>Имя</th><th>Телефон</th><th>Кто платит</th><th>Подтверждён</th></tr></thead>
             <tbody>
                 {% for reg in registrations %}
@@ -43,6 +43,7 @@
                 {% endfor %}
             </tbody>
         </table>
+                </div>
         {% else %}
         <div class="panel-empty">Записей пока нет.</div>
         {% endif %}

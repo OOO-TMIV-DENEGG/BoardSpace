@@ -22,7 +22,7 @@
             <span class="panel-badge panel-badge-pending">{{ row.registrations|length }} звонк{{ row.registrations|length|pluralize:"а,ов" }}</span>
         </div>
 
-        <table class="panel-table">
+        <div class="panel-table-wrap"><table class="panel-table">
             <thead><tr><th>Участник</th><th>Телефон</th><th>Платит</th><th>Действия</th></tr></thead>
             <tbody>
                 {% for reg in row.registrations %}
@@ -45,6 +45,7 @@
                 {% endfor %}
             </tbody>
         </table>
+                </div>
     </section>
     {% endfor %}
 </div>

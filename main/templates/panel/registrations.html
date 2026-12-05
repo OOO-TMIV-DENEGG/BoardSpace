@@ -30,7 +30,7 @@
 
 <section class="panel-card">
     {% if page.object_list %}
-    <table class="panel-table panel-table-wide">
+    <div class="panel-table-wrap"><table class="panel-table panel-table-wide">
         <thead>
             <tr>
                 <th>Участник</th>
@@ -74,6 +74,7 @@
             {% endfor %}
         </tbody>
     </table>
+                </div>
     {% include 'panel/includes/pagination.html' %}
     {% else %}
     <div class="panel-empty">Записей не найдено.</div>

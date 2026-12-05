@@ -25,7 +25,7 @@
 
 <section class="panel-card">
     {% if page.object_list %}
-    <table class="panel-table panel-table-wide">
+    <div class="panel-table-wrap"><table class="panel-table panel-table-wide">
         <thead>
             <tr>
                 <th></th>
@@ -62,6 +62,7 @@
             {% endfor %}
         </tbody>
     </table>
+                </div>
     {% include 'panel/includes/pagination.html' %}
     {% else %}
     <div class="panel-empty">Игры не найдены. <a href="{% url 'panel_game_create' %}">Добавить первую</a></div>

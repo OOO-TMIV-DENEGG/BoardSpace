@@ -9,7 +9,7 @@
 
 <section class="panel-card">
     {% if rows %}
-    <table class="panel-table panel-table-wide">
+    <div class="panel-table-wrap"><table class="panel-table panel-table-wide">
         <thead>
             <tr>
                 <th>Когда</th>
@@ -38,6 +38,7 @@
             {% endfor %}
         </tbody>
     </table>
+                </div>
     {% else %}
     <div class="panel-empty">Ближайших мероприятий с оплатой нет.</div>
     {% endif %}

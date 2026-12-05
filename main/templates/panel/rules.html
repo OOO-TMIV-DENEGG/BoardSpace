@@ -8,7 +8,7 @@
 
 <section class="panel-card">
     {% if rules %}
-    <table class="panel-table panel-table-wide">
+    <div class="panel-table-wrap"><table class="panel-table panel-table-wide">
         <thead><tr><th>Название</th><th>Категория</th><th>Пунктов</th><th></th></tr></thead>
         <tbody>
             {% for rule in rules %}
@@ -30,6 +30,7 @@
             {% endfor %}
         </tbody>
     </table>
+                </div>
     {% else %}
     <div class="panel-empty">Правил пока нет.</div>
     {% endif %}
