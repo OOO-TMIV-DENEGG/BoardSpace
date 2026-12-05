@@ -1120,3 +1120,53 @@
     width: 100%;
     box-sizing: border-box;
 }
+
+/* ============================================================
+   ШАПКА — защита от переполнения на 1025–1365px
+   ============================================================ */
+
+@media (min-width: 1024px) {
+    .heading {
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .heading .logo {
+        flex-shrink: 0;
+    }
+
+    .heading .logo-text {
+        min-width: 0;
+        flex-shrink: 1;
+    }
+
+    /* Убираем хардкод margin-left: 330px из стилей страниц */
+    .heading .links {
+        margin-left: 0;
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: clamp(14px, 2vw, 40px);
+        justify-content: center;
+    }
+
+    .heading .links a {
+        white-space: nowrap;
+    }
+
+    .heading .theme-switch-wrapper,
+    .heading .user-profile,
+    .heading .staff-link {
+        flex-shrink: 0;
+    }
+}
+
+/* Узкие десктопы: у «Админки» остаётся только иконка */
+@media (min-width: 1024px) and (max-width: 1400px) {
+    .heading .staff-link span {
+        display: none;
+    }
+
+    .heading .staff-link {
+        padding: 8px 10px;
+    }
+}
