@@ -56,7 +56,7 @@ a {
 .panel-brand small {
     display: block;
     color: var(--text-muted);
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
@@ -238,7 +238,7 @@ a {
 
 .panel-stat-label {
     color: var(--text-muted);
-    font-size: 11.5px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
@@ -325,7 +325,7 @@ a {
 .panel-table th {
     text-align: left;
     color: var(--text-muted);
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -351,7 +351,7 @@ a {
 .panel-table small {
     display: block;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 11.5px;
     margin-top: 2px;
 }
 
@@ -388,7 +388,7 @@ a {
     display: inline-block;
     padding: 4px 9px;
     border-radius: 20px;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 600;
     white-space: nowrap;
     border: 1px solid var(--border-strong);
@@ -577,13 +577,13 @@ select.panel-input {
 
 .panel-field label {
     color: var(--text-muted);
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 500;
 }
 
 .panel-field small {
     color: var(--text-dim);
-    font-size: 11px;
+    font-size: 11.5px;
 }
 
 .panel-field .panel-input,
@@ -687,7 +687,7 @@ select.panel-input {
 
 .panel-details dt {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 11.5px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 3px;
@@ -731,7 +731,7 @@ select.panel-input {
 .panel-request span {
     display: block;
     color: var(--text-muted);
-    font-size: 11.5px;
+    font-size: 12px;
     margin-top: 2px;
 }
 

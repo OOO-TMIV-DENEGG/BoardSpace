@@ -127,7 +127,7 @@
     }
 
     .brand-subtitle {
-        font-size: 9px;
+        font-size: 11px;
         line-height: 1.1;
         white-space: nowrap;
         overflow: hidden;
@@ -431,7 +431,7 @@
     }
 
     .date_text2 {
-        font-size: 11px;
+        font-size: 11.5px;
         text-align: left;
         margin: 0;
     }
@@ -450,7 +450,7 @@
     }
 
     .info_text2 {
-        font-size: 11px;
+        font-size: 11.5px;
         margin: 0;
     }
 
@@ -844,7 +844,7 @@
     }
 
     .modal-tag {
-        font-size: 11px;
+        font-size: 11.5px;
         padding: 4px 10px;
     }
 
@@ -873,7 +873,7 @@
     }
 
     .modal-info-label {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .modal-info-value {
@@ -917,7 +917,7 @@
     .booking-label,
     .register-label,
     .login-label {
-        font-size: 11px;
+        font-size: 11.5px;
     }
 
     .booking-input,
