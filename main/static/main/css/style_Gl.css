@@ -442,6 +442,20 @@ input:checked + .slider i {
     gap: 10px;
     min-height: 0;
     overflow: hidden;
+    position: relative;
+}
+
+/* Подсказка, что список карточек прокручивается */
+.game_poster::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    right: 21px;
+    bottom: 15px;
+    height: 26px;
+    background: linear-gradient(to bottom, transparent, var(--card-bg));
+    pointer-events: none;
+    border-radius: 0 0 10px 10px;
 }
 
 .poster {
@@ -465,6 +479,8 @@ input:checked + .slider i {
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-dim) transparent;
 }
 
 .game::-webkit-scrollbar {
@@ -477,7 +493,7 @@ input:checked + .slider i {
 }
 
 .game::-webkit-scrollbar-thumb {
-    background: var(--card-inner);
+    background: var(--text-dim);
     border-radius: 3px;
     transition: background 0.3s ease;
 }
