@@ -12,7 +12,7 @@
 
         <!-- БИБЛИОТЕКА ИГР -->
         <div class="library_game">
-            <p class="name">Библиотека игр</p>
+            <h1 class="name">Библиотека игр</h1>
 
             <div class="filters">
                 <div class="filters_button" data-filter="all">Все</div>
@@ -29,7 +29,7 @@
                 <!-- {{ forloop.counter }}. {{ game.title }} -->
                 <div class="game" data-category="{{ game.genre }}">
                     <div class="img_wrapper">
-                        <img src="{{ game.image_url }}" class="img">
+                        <img src="{{ game.image_url }}" class="img" alt="{{ game.title }}">
                         <span class="game_tag tag_{{ game.genre }}">{{ game.get_genre_display }}</span>
                     </div>
 
