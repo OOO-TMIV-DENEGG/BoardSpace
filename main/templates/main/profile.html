@@ -224,18 +224,18 @@
             <div class="profile_data">
                 <div class="profile_form">
                     <div class="register-field">
-                        <label class="register-label">Имя</label>
-                        <input type="text" class="register-input" value="{{ user.first_name }}" readonly>
+                        <label class="register-label" for="profile-name">Имя</label>
+                        <input type="text" class="register-input" id="profile-name" value="{{ user.first_name }}" readonly>
                     </div>
 
                     <div class="register-field">
-                        <label class="register-label">Email</label>
-                        <input type="email" class="register-input" value="{{ user.email }}" readonly>
+                        <label class="register-label" for="profile-email">Email</label>
+                        <input type="email" class="register-input" id="profile-email" value="{{ user.email }}" readonly>
                     </div>
 
                     <div class="register-field">
-                        <label class="register-label">Телефон</label>
-                        <input type="tel" class="register-input" value="{{ user.profile.phone }}" readonly>
+                        <label class="register-label" for="profile-phone">Телефон</label>
+                        <input type="tel" class="register-input" id="profile-phone" value="{{ user.profile.phone }}" readonly>
                     </div>
 
                     <div class="profile_form_actions">
