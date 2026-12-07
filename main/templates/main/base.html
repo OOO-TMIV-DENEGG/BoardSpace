@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}?v=5">
     {% block css %}{% endblock %}
     <link rel="stylesheet" href="{% static 'main/css/style_modal.css' %}?v=2">
-    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}?v=13">
+    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}?v=14">
 </head>
 <body data-user="{% if user.is_authenticated %}1{% endif %}">
 
@@ -87,12 +87,12 @@
             <form class="register-form" id="register-form" method="post" action="{% url 'register' %}">
                 {% csrf_token %}
                 <div class="register-field">
-                    <label class="register-label">Имя</label>
+                    <label class="register-label" for="register-name">Имя</label>
                     <input type="text" class="register-input" id="register-name" name="name" placeholder="Иван" required>
                 </div>
 
                 <div class="register-field">
-                    <label class="register-label">Телефон</label>
+                    <label class="register-label" for="register-phone">Телефон</label>
                     <div class="register-phone-row">
                         <input type="tel" class="register-input" id="register-phone" name="phone" placeholder="+375 (29) 123-45-67" required>
                         <button type="button" class="register-send-code" id="send-code-btn">Получить код</button>
@@ -101,18 +101,18 @@
                 </div>
 
                 <div class="register-field" id="code-field" style="display:none;">
-                    <label class="register-label">Код из SMS</label>
+                    <label class="register-label" for="register-code">Код из SMS</label>
                     <input type="text" class="register-input" id="register-code" name="code" placeholder="1234" maxlength="6">
                     <span class="register-code-hint" id="code-hint"></span>
                 </div>
 
                 <div class="register-field">
-                    <label class="register-label">Пароль</label>
+                    <label class="register-label" for="register-password">Пароль</label>
                     <input type="password" class="register-input" id="register-password" name="password" placeholder="Минимум 6 символов" required>
                 </div>
 
                 <div class="register-field">
-                    <label class="register-label">Повторите пароль</label>
+                    <label class="register-label" for="register-password2">Повторите пароль</label>
                     <input type="password" class="register-input" id="register-password2" name="password2" placeholder="Ещё раз" required>
                 </div>
 
@@ -141,19 +141,19 @@
                 </div>
 
                 <div class="login-field" id="login-phone-field">
-                    <label class="login-label">Телефон</label>
+                    <label class="login-label" for="login-phone">Телефон</label>
                     <input type="tel" class="login-input" id="login-phone" name="phone" placeholder="+375 (29) 123-45-67">
                     <span class="login-phone-hint" id="login-phone-hint"></span>
                 </div>
 
                 <div class="login-field" id="login-email-field" hidden>
-                    <label class="login-label">Email</label>
+                    <label class="login-label" for="login-email">Email</label>
                     <input type="email" class="login-input" id="login-email" name="email" placeholder="ivan@example.com">
                     <span class="login-email-hint" id="login-email-hint"></span>
                 </div>
 
                 <div class="login-field">
-                    <label class="login-label">Пароль</label>
+                    <label class="login-label" for="login-password">Пароль</label>
                     <input type="password" class="login-input" id="login-password" name="password" placeholder="Ваш пароль" required>
                 </div>
 

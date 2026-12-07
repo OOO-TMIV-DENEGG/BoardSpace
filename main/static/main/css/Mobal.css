@@ -1177,3 +1177,70 @@ body.light-theme {
     --text-muted: #5b6079;
     --green: #37701f;
 }
+
+/* ============================================================
+   ТАЧ-ТАРГЕТЫ — не меньше 44×44
+   ============================================================ */
+
+.burger {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.user-profile {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.game_poster_filters,
+.filters_button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close,
+.booking-modal-close,
+.register-modal-close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.booking_cancel,
+.booking_confirm,
+.profile_edit_link,
+.poster_butten,
+.register-send-code {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.booking-input,
+.booking-textarea,
+.register-input,
+.login-input,
+.form-control {
+    min-height: 44px;
+}
+
+.site-footer-social a {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Кнопки вместо div: убираем нативные стили браузера */
+button.game_poster_filters,
+button.filters_button,
+button.poster_butten {
+    border: none;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+}

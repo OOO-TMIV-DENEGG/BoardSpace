@@ -47,10 +47,10 @@
                             <p class="text_game_poster1">Афиша игротек</p>
 
                             <div class="game_poster_">
-                                <div class="game_poster_filters" data-filter="all">Все</div>
-                                <div class="game_poster_filters" data-filter="today">Сегодня</div>
-                                <div class="game_poster_filters" data-filter="tomorrow">Завтра</div>
-                                <div class="game_poster_filters" data-filter="weekend">На выходных</div>
+                                <button type="button" class="game_poster_filters" data-filter="all">Все</button>
+                                <button type="button" class="game_poster_filters" data-filter="today">Сегодня</button>
+                                <button type="button" class="game_poster_filters" data-filter="tomorrow">Завтра</button>
+                                <button type="button" class="game_poster_filters" data-filter="weekend">На выходных</button>
                             </div>
 
                         </div>
@@ -105,7 +105,7 @@
                                     {% endif %}
                                 </div>
 
-                                <div class="poster_butten" data-event-id="{{ event.id }}">Записаться</div>
+                                <button type="button" class="poster_butten" data-event-id="{{ event.id }}">Записаться</button>
                             </div>
                             {% empty %}
                             <div class="poster_empty">
