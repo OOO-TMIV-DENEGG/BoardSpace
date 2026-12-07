@@ -91,6 +91,8 @@
             muted: light ? '#6b7089' : '#9992a3',
             overlay: light ? 'rgba(245, 246, 250, 0.82)' : 'rgba(13, 18, 32, 0.82)',
         };
+
+        return themeCache;
     }
 
     function loadBest() {
