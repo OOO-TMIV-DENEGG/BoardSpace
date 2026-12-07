@@ -280,7 +280,7 @@ bindLiveValidation(loginPhoneInput, loginPhoneHint, validatePhone);
 if (sendCodeBtn) {
     sendCodeBtn.addEventListener("click", async () => {
         if (!validatePhone(phoneInput, phoneHint)) {
-            alert("Проверьте номер телефона");
+            showToast("Проверьте номер телефона");
             return;
         }
 
@@ -293,7 +293,7 @@ if (sendCodeBtn) {
             const data = await postForm("/accounts/send-code/", registerForm, { phone });
 
             if (!data.ok) {
-                alert(data.error || "Не удалось отправить код");
+                showToast(data.error || "Не удалось отправить код");
                 sendCodeBtn.disabled = false;
                 sendCodeBtn.textContent = "Получить код";
                 return;
@@ -318,7 +318,7 @@ if (sendCodeBtn) {
             }, 1000);
         } catch (err) {
             console.error(err);
-            alert("Ошибка сети. Попробуйте ещё раз.");
+            showToast("Ошибка сети. Попробуйте ещё раз.");
             sendCodeBtn.disabled = false;
             sendCodeBtn.textContent = "Получить код";
         }
@@ -340,26 +340,26 @@ registerForm.addEventListener("submit", async (e) => {
     const code      = codeInput ? codeInput.value.trim() : "";
 
     if (name.length < 2) {
-        alert("Введите имя (минимум 2 символа)");
+        showToast("Введите имя (минимум 2 символа)");
         return;
     }
 
     if (!validatePhone(phoneInput, phoneHint)) {
-        alert("Проверьте номер телефона — формат +375 (XX) XXX-XX-XX");
+        showToast("Проверьте номер телефона — формат +375 (XX) XXX-XX-XX");
         return;
     }
 
     if (password !== password2) {
-        alert("Пароли не совпадают!");
+        showToast("Пароли не совпадают!");
         return;
     }
     if (password.length < 6) {
-        alert("Пароль должен быть минимум 6 символов!");
+        showToast("Пароль должен быть минимум 6 символов!");
         return;
     }
 
     if (!code) {
-        alert("Пожалуйста, получите код подтверждения.");
+        showToast("Пожалуйста, получите код подтверждения.");
         return;
     }
 
@@ -367,15 +367,15 @@ registerForm.addEventListener("submit", async (e) => {
         const data = await postForm("/accounts/register/", registerForm);
 
         if (!data.ok) {
-            alert(data.error || "Не удалось зарегистрироваться");
+            showToast(data.error || "Не удалось зарегистрироваться");
             return;
         }
 
-        alert(`Добро пожаловать, ${data.name}! Вы вошли в аккаунт.`);
+        showToast(`Добро пожаловать, ${data.name}! Вы вошли в аккаунт.`);
         window.location.reload(); // перезагрузка: шапка покажет аккаунт
     } catch (err) {
         console.error(err);
-        alert("Ошибка сети. Попробуйте ещё раз.");
+        showToast("Ошибка сети. Попробуйте ещё раз.");
     }
 });
 
@@ -390,17 +390,17 @@ if (loginForm) {
 
         if (loginMode === "phone") {
             if (!validatePhone(loginPhoneInput, loginPhoneHint)) {
-                alert("Проверьте номер телефона — формат +375 (XX) XXX-XX-XX");
+                showToast("Проверьте номер телефона — формат +375 (XX) XXX-XX-XX");
                 return;
             }
         } else if (!await validateEmail(loginEmailInput, loginEmailHint)) {
-            alert("Проверьте email — он введён неверно.");
+            showToast("Проверьте email — он введён неверно.");
             return;
         }
 
         const password = document.getElementById("login-password").value;
         if (password.length < 6) {
-            alert("Пароль должен быть минимум 6 символов!");
+            showToast("Пароль должен быть минимум 6 символов!");
             return;
         }
 
@@ -408,15 +408,15 @@ if (loginForm) {
             const data = await postForm("/accounts/login/", loginForm);
 
             if (!data.ok) {
-                alert(data.error || "Не удалось войти");
+                showToast(data.error || "Не удалось войти");
                 return;
             }
 
-            alert(`С возвращением, ${data.name}!`);
+            showToast(`С возвращением, ${data.name}!`);
             window.location.reload();
         } catch (err) {
             console.error(err);
-            alert("Ошибка сети. Попробуйте ещё раз.");
+            showToast("Ошибка сети. Попробуйте ещё раз.");
         }
     });
 }

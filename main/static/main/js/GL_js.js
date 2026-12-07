@@ -279,14 +279,14 @@ bookingButtons.forEach(btn => {
                 const data = await res.json();
 
                 if (!data.ok) {
-                    alert(data.error || "Не удалось выполнить запись");
+                    showToast(data.error || "Не удалось выполнить запись");
                     return;
                 }
-                alert(data.message || "Вы записаны!");
+                showToast(data.message || "Вы записаны!");
                 window.location.reload();
             } catch (err) {
                 console.error(err);
-                alert("Ошибка сети. Попробуйте ещё раз.");
+                showToast("Ошибка сети. Попробуйте ещё раз.");
             }
             return;
         }
@@ -348,17 +348,17 @@ if (bookingForm) {
         const eventId = document.getElementById("booking-event-id").value;
 
         if (name.length < 2) {
-            alert("Введите имя (минимум 2 символа)");
+            showToast("Введите имя (минимум 2 символа)");
             return;
         }
 
         if (email && !await validateEmail(bookingEmailInput, bookingEmailHint)) {
-            alert("Проверьте email — он введён неверно.");
+            showToast("Проверьте email — он введён неверно.");
             return;
         }
 
         if (!validatePhone(bookingPhoneInput, bookingPhoneHint)) {
-            alert("Проверьте номер телефона — формат +375 (XX) XXX-XX-XX");
+            showToast("Проверьте номер телефона — формат +375 (XX) XXX-XX-XX");
             return;
         }
 
@@ -372,11 +372,11 @@ if (bookingForm) {
             const data = await res.json();
 
             if (!data.ok) {
-                alert(data.error || "Не удалось выполнить запись");
+                showToast(data.error || "Не удалось выполнить запись");
                 return;
             }
 
-            alert(data.message || "Вы записаны!");
+            showToast(data.message || "Вы записаны!");
             bookingForm.reset();
             setFieldState(bookingEmailInput, bookingEmailHint, null, "");
             setFieldState(bookingPhoneInput, bookingPhoneHint, null, "");
@@ -384,7 +384,7 @@ if (bookingForm) {
             window.location.reload();
         } catch (err) {
             console.error(err);
-            alert("Ошибка сети. Попробуйте ещё раз.");
+            showToast("Ошибка сети. Попробуйте ещё раз.");
         }
     });
 }

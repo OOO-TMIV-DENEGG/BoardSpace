@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}?v=5">
     {% block css %}{% endblock %}
     <link rel="stylesheet" href="{% static 'main/css/style_modal.css' %}?v=2">
-    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}?v=14">
+    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}?v=16">
 </head>
 <body data-user="{% if user.is_authenticated %}1{% endif %}">
 
@@ -45,7 +45,7 @@
 
         <div class="theme-switch-wrapper">
             <label class="theme-switch" for="theme-toggle">
-                <input type="checkbox" id="theme-toggle" />
+                <input type="checkbox" id="theme-toggle" aria-label="Переключить светлую и тёмную тему" />
                 <span class="slider round">
                     <i class="fa-solid fa-sun"></i>
                     <i class="fa-solid fa-moon"></i>
@@ -166,7 +166,8 @@
         </div>
     </div>
 
-    <script src="{% static 'main/js/register_js.js' %}?v=4"></script>
+    <script src="{% static 'main/js/toast.js' %}?v=1"></script>
+    <script src="{% static 'main/js/register_js.js' %}?v=5"></script>
     <script src="{% static 'main/js/theme.js' %}?v=4"></script>
     <script src="{% static 'main/js/burger_js.js' %}?v=4"></script>
     {% block scripts %}{% endblock %}
