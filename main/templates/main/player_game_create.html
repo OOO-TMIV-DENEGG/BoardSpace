@@ -97,7 +97,7 @@
                 </fieldset>
 
                 <fieldset class="player_game_block">
-                    <legend class="register-label">Друзья</legend>
+                    <label class="register-label" for="{{ form.friends.id_for_label }}">Друзья</label>
                     {{ form.friends }}
                     <p class="player_game_hint">{{ form.friends.help_text }}</p>
                     {% if form.friends.errors %}<span class="field_error">{{ form.friends.errors.0 }}</span>{% endif %}

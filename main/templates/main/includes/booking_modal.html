@@ -11,24 +11,24 @@
             {% csrf_token %}
             <input type="hidden" name="event_id" id="booking-event-id" value="">
             <div class="booking-field">
-                <label class="booking-label">Ваше имя</label>
+                <label class="booking-label" for="booking-name">Ваше имя</label>
                 <input type="text" class="booking-input" id="booking-name" name="full_name" placeholder="Иван" required>
             </div>
 
             <div class="booking-field">
-                <label class="booking-label">Телефон</label>
+                <label class="booking-label" for="booking-phone">Телефон</label>
                 <input type="tel" class="booking-input" id="booking-phone" name="phone" placeholder="+375 (29) 123-45-67" required>
                 <span class="booking-phone-hint" id="booking-phone-hint"></span>
             </div>
 
             <div class="booking-field">
-                <label class="booking-label">Email (необязательно)</label>
+                <label class="booking-label" for="booking-email">Email (необязательно)</label>
                 <input type="email" class="booking-input" id="booking-email" name="email" placeholder="ivan@example.com">
                 <span class="booking-email-hint" id="booking-email-hint"></span>
             </div>
 
             <div class="booking-field">
-                <label class="booking-label">Комментарий (необязательно)</label>
+                <label class="booking-label" for="booking-comment">Комментарий (необязательно)</label>
                 <textarea class="booking-textarea" id="booking-comment" name="comment" placeholder="Опыт игры, вопросы..."></textarea>
             </div>
 
