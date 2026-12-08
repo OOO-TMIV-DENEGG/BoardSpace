@@ -58,7 +58,7 @@ a {
     --switch-bg: #1f2240;
     --switch-icon: #a48fff;
     --switch-knob: #ffffff;
-    --map-filter: invert(90%) hue-rotate(180deg) brightness(0.9) contrast(1.1);
+    --map-filter: invert(1) hue-rotate(180deg) brightness(1.05) contrast(0.9);
 }
 
 body.light-theme {
