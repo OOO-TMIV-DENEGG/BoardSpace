@@ -1,0 +1,72 @@
+{% extends "panel/base_panel.html" %}
+{% load static %}
+
+{% block title %}Игры — BoardSpace{% endblock %}
+{% block page_title %}Игры{% endblock %}
+{% block page_subtitle %}Библиотека, цены и длительность партий{% endblock %}
+
+{% block content %}
+
+<div class="panel-toolbar">
+    <form method="get" class="panel-filters">
+        <input type="search" name="q" value="{{ q }}" placeholder="Поиск по названию" class="panel-input">
+        <select name="genre" class="panel-input">
+            <option value="">Все жанры</option>
+            {% for value, label in genres %}
+            <option value="{{ value }}" {% if genre == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="panel-btn">Найти</button>
+    </form>
+    <a href="{% url 'panel_game_create' %}" class="panel-btn panel-btn-primary">
+        <i class="fa-solid fa-plus"></i> Добавить игру
+    </a>
+</div>
+
+<section class="panel-card">
+    {% if page.object_list %}
+    <div class="panel-table-wrap"><table class="panel-table panel-table-wide">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Игра</th>
+                <th>Жанр</th>
+                <th>Игроки</th>
+                <th>Время</th>
+                <th>Цена</th>
+                <th>Возраст</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for game in page.object_list %}
+            <tr>
+                <td><img src="{{ game.image_url }}" alt="" class="panel-thumb"></td>
+                <td>
+                    <strong>{{ game.title }}</strong>
+                    <small>{{ game.get_difficulty_display }} сложность</small>
+                </td>
+                <td>{{ game.get_genre_display }}</td>
+                <td>{{ game.min_players }}–{{ game.max_players }}</td>
+                <td>{{ game.duration_label }}</td>
+                <td>{{ game.price_label }}</td>
+                <td>{{ game.age_limit|default:'—' }}</td>
+                <td class="panel-actions">
+                    <a href="{% url 'panel_game_edit' game.id %}" class="panel-link">Изменить</a>
+                    <form method="post" action="{% url 'panel_game_delete' game.id %}" onsubmit="return confirm('Удалить игру «{{ game.title|escapejs }}»? Все её мероприятия тоже удалятся.');">
+                        {% csrf_token %}
+                        <button type="submit" class="panel-link panel-link-danger">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+                </div>
+    {% include 'panel/includes/pagination.html' %}
+    {% else %}
+    <div class="panel-empty">Игры не найдены. <a href="{% url 'panel_game_create' %}">Добавить первую</a></div>
+    {% endif %}
+</section>
+
+{% endblock %}

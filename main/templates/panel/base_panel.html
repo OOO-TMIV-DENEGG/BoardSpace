@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Админ-панель BoardSpace{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'main/img/icon2.png' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'main/css/panel.css' %}?v=3">
+    {% block css %}{% endblock %}
+</head>
+<body class="panel-body">
+
+    {% if messages %}
+    <div class="panel-messages">
+        {% for message in messages %}
+        <div class="panel-message panel-message-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <aside class="panel-sidebar">
+        <a href="{% url 'panel_dashboard' %}" class="panel-brand">
+            <img src="{% static 'main/img/icon2.png' %}" alt="">
+            <span>
+                <strong>BoardSpace</strong>
+                <small>админ-панель</small>
+            </span>
+        </a>
+
+        <nav class="panel-nav">
+            <a href="{% url 'panel_dashboard' %}" class="{% if section == 'dashboard' %}active{% endif %}">
+                <i class="fa-solid fa-gauge-high"></i> Дашборд
+            </a>
+            <a href="{% url 'panel_requests' %}" class="{% if section == 'requests' %}active{% endif %}">
+                <i class="fa-solid fa-inbox"></i> Заявки
+            </a>
+            <a href="{% url 'panel_events' %}" class="{% if section == 'events' %}active{% endif %}">
+                <i class="fa-regular fa-calendar"></i> Мероприятия
+            </a>
+            <a href="{% url 'panel_games' %}" class="{% if section == 'games' %}active{% endif %}">
+                <i class="fa-solid fa-dice"></i> Игры
+            </a>
+            <a href="{% url 'panel_registrations' %}" class="{% if section == 'registrations' %}active{% endif %}">
+                <i class="fa-solid fa-users"></i> Записи
+            </a>
+            <a href="{% url 'panel_calls' %}" class="{% if section == 'calls' %}active{% endif %}">
+                <i class="fa-solid fa-phone"></i> Обзвон
+            </a>
+            <a href="{% url 'panel_payments' %}" class="{% if section == 'payments' %}active{% endif %}">
+                <i class="fa-solid fa-wallet"></i> Оплаты
+            </a>
+            <a href="{% url 'panel_rules' %}" class="{% if section == 'rules' %}active{% endif %}">
+                <i class="fa-solid fa-scroll"></i> Правила
+            </a>
+            <a href="{% url 'panel_settings' %}" class="{% if section == 'settings' %}active{% endif %}">
+                <i class="fa-solid fa-chair"></i> Столы и ведущие
+            </a>
+        </nav>
+
+        <div class="panel-sidebar-footer">
+            <a href="{% url 'index' %}"><i class="fa-solid fa-arrow-left"></i> На сайт</a>
+            <a href="/admin/"><i class="fa-solid fa-gear"></i> Django admin</a>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit"><i class="fa-solid fa-right-from-bracket"></i> Выйти</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="panel-main">
+        <header class="panel-topbar">
+            <div>
+                <h1>{% block page_title %}Дашборд{% endblock %}</h1>
+                <p>{% block page_subtitle %}Управление клубом BoardSpace{% endblock %}</p>
+            </div>
+            <div class="panel-user">
+                <i class="fa-solid fa-user-shield"></i>
+                {{ request.user.first_name|default:request.user.username }}
+            </div>
+        </header>
+
+        <div class="panel-content">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+</body>
+</html>

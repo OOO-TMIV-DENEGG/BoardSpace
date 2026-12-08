@@ -1,0 +1,111 @@
+{% extends "panel/base_panel.html" %}
+{% load static %}
+{% load tz %}
+
+{% block title %}Дашборд — BoardSpace{% endblock %}
+{% block page_title %}Дашборд{% endblock %}
+{% block page_subtitle %}Коротко о том, что происходит в клубе{% endblock %}
+
+{% block content %}
+
+<div class="panel-stats">
+    <div class="panel-stat">
+        <span class="panel-stat-label">Игры в базе</span>
+        <strong>{{ stats.games }}</strong>
+        <a href="{% url 'panel_games' %}">Управлять →</a>
+    </div>
+    <div class="panel-stat">
+        <span class="panel-stat-label">Ближайшие игротеки</span>
+        <strong>{{ stats.upcoming }}</strong>
+        <a href="{% url 'panel_events' %}">Расписание →</a>
+    </div>
+    <div class="panel-stat panel-stat-accent">
+        <span class="panel-stat-label">Заявки на модерации</span>
+        <strong>{{ stats.pending }}</strong>
+        <a href="{% url 'panel_requests' %}">Проверить →</a>
+    </div>
+    <div class="panel-stat">
+        <span class="panel-stat-label">Активных записей</span>
+        <strong>{{ stats.registrations }}</strong>
+        <a href="{% url 'panel_registrations' %}">Все записи →</a>
+    </div>
+    <div class="panel-stat">
+        <span class="panel-stat-label">К оплате организаторами</span>
+        <strong>{{ stats.host_due|floatformat:0 }} BYN</strong>
+        <a href="{% url 'panel_payments' %}">Оплаты →</a>
+    </div>
+    <div class="panel-stat">
+        <span class="panel-stat-label">На обзвон</span>
+        <strong>{{ stats.calls }}</strong>
+        <a href="{% url 'panel_calls' %}">Список обзвона →</a>
+    </div>
+</div>
+
+<div class="panel-columns">
+    <section class="panel-card">
+        <div class="panel-card-head">
+            <h2>Ближайшие игротеки</h2>
+            <a href="{% url 'panel_events' %}">Все →</a>
+        </div>
+
+        {% if upcoming %}
+        <div class="panel-table-wrap"><table class="panel-table">
+            <thead>
+                <tr>
+                    <th>Когда</th>
+                    <th>Игра</th>
+                    <th>Ведущий</th>
+                    <th>Места</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in upcoming %}
+                <tr>
+                    <td>
+                        <strong>{{ event.date_time|localtime|date:'j E, H:i' }}</strong>
+                        <small>{{ event.time_label }}</small>
+                    </td>
+                    <td>
+                        {{ event.game.title }}
+                        <small>{{ event.get_origin_display }}</small>
+                    </td>
+                    <td>{{ event.host_label }}</td>
+                    <td>{{ event.registered_count }} / {{ event.max_seats }}</td>
+                    <td><a href="{% url 'panel_event_edit' event.id %}" class="panel-link">Изменить</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+                </div>
+        {% else %}
+        <div class="panel-empty">Ближайших игротек нет. <a href="{% url 'panel_event_create' %}">Создать</a></div>
+        {% endif %}
+    </section>
+
+    <section class="panel-card">
+        <div class="panel-card-head">
+            <h2>Заявки игроков</h2>
+            <a href="{% url 'panel_requests' %}">Все →</a>
+        </div>
+
+        {% if pending %}
+        <div class="panel-request-list">
+            {% for event in pending %}
+            <a href="{% url 'panel_request_detail' event.id %}" class="panel-request">
+                <div>
+                    <strong>{{ event.game.title }}</strong>
+                    <span>{{ event.date_time|localtime|date:'j E, H:i' }} · {{ event.table.name|default:'стол не выбран' }}</span>
+                    <span>{{ event.created_by.get_full_name|default:event.created_by.username }} · {{ event.max_seats }} мест</span>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="panel-empty">Новых заявок нет.</div>
+        {% endif %}
+    </section>
+</div>
+
+{% endblock %}

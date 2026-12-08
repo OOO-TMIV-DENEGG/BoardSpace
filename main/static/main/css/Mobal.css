@@ -113,21 +113,29 @@
         flex: 1 1 auto;
         min-width: 0;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
     }
 
     .brand-name {
-        font-size: 13px;
+        font-size: 14px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        line-height: 1.2;
+        line-height: 1.15;
     }
 
     .brand-subtitle {
-        font-size: 8px;
+        font-size: 11px;
+        line-height: 1.1;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+    }
+
+    .staff-link {
+        display: none;
     }
 
     /* ---------- THEME SWITCH ---------- */
@@ -226,8 +234,8 @@
         grid-template-columns: 1fr;
         grid-template-areas:
             "hero"
-            "side"
-            "poster";
+            "poster"
+            "side";
         grid-template-rows: auto auto auto;
         gap: 15px;
         height: auto;
@@ -354,7 +362,8 @@
     }
 
     .game {
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 1fr;
         gap: 15px;
         overflow: visible;
         padding-right: 0;
@@ -366,13 +375,25 @@
     .game_block_poster {
         flex: 0 0 auto;
         width: 100%;
-        max-height: 400px;
+        max-height: none;
         height: auto;
-        grid-template-rows: 160px auto auto;
+        grid-template-rows: auto auto auto;
     }
 
     .poster_img {
-        height: 160px;
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    .poster_text {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .poster_text1,
+    .poster_text2,
+    .poster_text3 {
+        font-size: 13px;
     }
 
     /* ---------- БЛИЖАЙШИЕ ИГРОТЕКИ ---------- */
@@ -410,7 +431,7 @@
     }
 
     .date_text2 {
-        font-size: 11px;
+        font-size: 11.5px;
         text-align: left;
         margin: 0;
     }
@@ -429,7 +450,7 @@
     }
 
     .info_text2 {
-        font-size: 11px;
+        font-size: 11.5px;
         margin: 0;
     }
 
@@ -456,23 +477,27 @@
 
     .game_collection {
         height: auto;
-        min-height: 200px;
+        min-height: 168px;
     }
 
     .carousel_game_collection {
-        min-height: 120px;
+        min-height: 130px;
         height: auto;
-        max-height: 120px;
+        max-height: 150px;
+        padding: 0 38px;
+        scroll-padding: 0 38px;
+        scroll-snap-type: x mandatory;
     }
 
     .game_page {
-        width: 70px;
-        height: 100px;
+        width: 88px;
+        height: 122px;
         flex-shrink: 0;
+        scroll-snap-align: start;
     }
 
     .game_page_img {
-        height: 70px;
+        height: 100%;
         width: 100%;
         flex-shrink: 0;
     }
@@ -483,17 +508,17 @@
     .carousel_game_collection::scroll-button(right) {
         top: 50%;
         transform: translateY(-50%);
-        width: 26px;
-        height: 26px;
-        font-size: 9px;
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
     }
 
     .carousel_game_collection::scroll-button(left) {
-        left: 5px;
+        left: 3px;
     }
 
     .carousel_game_collection::scroll-button(right) {
-        right: 5px;
+        right: 3px;
     }
 
     .carousel_game_collection::scroll-button(left):hover,
@@ -819,7 +844,7 @@
     }
 
     .modal-tag {
-        font-size: 11px;
+        font-size: 11.5px;
         padding: 4px 10px;
     }
 
@@ -848,7 +873,7 @@
     }
 
     .modal-info-label {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .modal-info-value {
@@ -859,6 +884,9 @@
         flex-direction: column;
         gap: 10px;
         margin-top: 10px;
+        position: static;
+        background: var(--card-bg);
+        padding: 10px 0 4px;
     }
 
     .modal-btn {
@@ -889,7 +917,7 @@
     .booking-label,
     .register-label,
     .login-label {
-        font-size: 11px;
+        font-size: 11.5px;
     }
 
     .booking-input,
@@ -961,6 +989,17 @@
         padding-left: 16px;
     }
 
+}
+
+
+/* ============================================================
+   ПЛАНШЕТ / КРУПНЫЙ ТЕЛЕФОН: АФИША В ДВЕ КОЛОНКИ
+   ============================================================ */
+
+@media (min-width: 560px) and (max-width: 768px) {
+    .game {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 
@@ -1078,4 +1117,189 @@
     font: inherit;
     width: 100%;
     box-sizing: border-box;
+}
+
+/* ============================================================
+   ШАПКА — защита от переполнения на 1025–1365px
+   ============================================================ */
+
+@media (min-width: 1024px) {
+    .heading {
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .heading .logo {
+        flex-shrink: 0;
+    }
+
+    .heading .logo-text {
+        min-width: 0;
+        flex-shrink: 1;
+    }
+
+    /* Убираем хардкод margin-left: 330px из стилей страниц */
+    .heading .links {
+        margin-left: 0;
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: clamp(14px, 2vw, 40px);
+        justify-content: center;
+    }
+
+    .heading .links a {
+        white-space: nowrap;
+    }
+
+    .heading .theme-switch-wrapper,
+    .heading .user-profile,
+    .heading .staff-link {
+        flex-shrink: 0;
+    }
+}
+
+/* Узкие десктопы: у «Админки» остаётся только иконка */
+@media (min-width: 1024px) and (max-width: 1400px) {
+    .heading .staff-link span {
+        display: none;
+    }
+
+    .heading .staff-link {
+        padding: 8px 10px;
+    }
+}
+
+/* ============================================================
+   СВЕТЛАЯ ТЕМА — контраст служебного текста (WCAG AA)
+   ============================================================ */
+
+body.light-theme {
+    --text-muted: #5b6079;
+    --green: #37701f;
+}
+
+/* ============================================================
+   ТАЧ-ТАРГЕТЫ — не меньше 44×44
+   ============================================================ */
+
+.burger {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.user-profile {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.game_poster_filters,
+.filters_button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close,
+.booking-modal-close,
+.register-modal-close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.booking_cancel,
+.booking_confirm,
+.profile_edit_link,
+.poster_butten,
+.register-send-code {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.booking-input,
+.booking-textarea,
+.register-input,
+.login-input,
+.form-control {
+    min-height: 44px;
+}
+
+.site-footer-social a {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Кнопки вместо div: убираем нативные стили браузера */
+button.game_poster_filters,
+button.filters_button,
+button.poster_butten {
+    border: none;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ============================================================
+   МОДАЛКИ — блокируем прокрутку страницы под оверлеем
+   ============================================================ */
+
+body:has(.modal-overlay.active),
+body:has(.booking-modal-overlay.active),
+body:has(.register-modal-overlay.active),
+body:has(.login-modal-overlay.active),
+body:has(.rule-modal-overlay.active) {
+    overflow: hidden;
+}
+
+/* ============================================================
+   УВЕДОМЛЕНИЯ (замена alert)
+   ============================================================ */
+
+.app-toasts {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: min(360px, calc(100vw - 40px));
+    pointer-events: none;
+}
+
+.app-toast {
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent-light);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.app-toast.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (max-width: 600px) {
+    .app-toasts {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        max-width: none;
+    }
 }

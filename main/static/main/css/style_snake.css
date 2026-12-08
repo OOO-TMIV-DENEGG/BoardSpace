@@ -1,16 +1,9 @@
-﻿/* ============================================================
+/* ============================================================
    ЗМЕЙКА — мини-игра на игровом столе клуба
    Поле — «сукно» (card-inner), еда — кости, змейка — акцент
    Страница без скролла: ровно 100vh
    ============================================================ */
 
-@font-face {
-    font-family: 'Inter';
-    src: url('Inter-V.ttf') format('truetype-variations');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
 
 
 /* ============================================================
@@ -198,7 +191,7 @@
 
 .snake_keys kbd {
     font-family: 'Inter', sans-serif;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--text-main);
     background: var(--card-inner);
@@ -480,8 +473,8 @@
 .snake_leaders_list li:nth-child(3) .pos { color: #c78a52; font-weight: 700; }
 
 .snake_legend {
-    color: var(--text-dim);
-    font-size: 10px;
+    color: var(--text-muted);
+    font-size: 11px;
     font-weight: 400;
 }
 
@@ -489,7 +482,7 @@
     display: block;
     font-family: 'Inter', sans-serif;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 11.5px;
     margin-top: 2px;
 }
 

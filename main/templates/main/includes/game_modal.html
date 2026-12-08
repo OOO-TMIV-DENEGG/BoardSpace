@@ -1,0 +1,69 @@
+{% load static %}
+<!-- МОДАЛКА ИГРЫ (общая для афиши и библиотеки) -->
+<div class="modal-overlay" id="modal">
+    <div class="modal">
+        <button class="modal-close" id="modal-close" aria-label="Закрыть описание игры">×</button>
+
+        <div class="modal-grid">
+
+            <!-- Левая часть: картинка -->
+            <div class="modal-left">
+                <div class="modal-bg" id="modal-bg"></div>
+                <img class="modal-img" id="modal-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+            </div>
+
+            <!-- Правая часть: инфо -->
+            <div class="modal-right">
+                <h2 class="modal-title" id="modal-title"></h2>
+
+                <div class="modal-tags">
+                    <span class="modal-tag" id="modal-tag1"></span>
+                    <span class="modal-tag" id="modal-tag2"></span>
+                </div>
+
+                <p class="modal-text" id="modal-text"></p>
+
+                <h3 class="modal-subtitle">Особенности</h3>
+                <ul class="modal-features">
+                    <li id="modal-feature1"></li>
+                    <li id="modal-feature2"></li>
+                    <li id="modal-feature3"></li>
+                    <li id="modal-feature4"></li>
+                </ul>
+
+                <div class="modal-info-grid">
+                    <div class="modal-info-card">
+                        <span class="modal-info-label">Игроки</span>
+                        <span class="modal-info-value" id="modal-players"></span>
+                    </div>
+
+                    <div class="modal-info-card">
+                        <span class="modal-info-label">Время</span>
+                        <span class="modal-info-value" id="modal-time"></span>
+                    </div>
+
+                    <div class="modal-info-card">
+                        <span class="modal-info-label">Возраст</span>
+                        <span class="modal-info-value" id="modal-age"></span>
+                    </div>
+
+                    <div class="modal-info-card">
+                        <span class="modal-info-label">Сложность</span>
+                        <span class="modal-info-value" id="modal-difficulty"></span>
+                    </div>
+
+                    <div class="modal-info-card">
+                        <span class="modal-info-label">Стоимость</span>
+                        <span class="modal-info-value" id="modal-price"></span>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="modal-btn">Записаться</button>
+                    <span class="modal-seats" id="modal-seats"></span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

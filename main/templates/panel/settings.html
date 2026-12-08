@@ -1,0 +1,95 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Столы и ведущие — BoardSpace{% endblock %}
+{% block page_title %}Столы и ведущие{% endblock %}
+{% block page_subtitle %}Занятость и доступность для игр игроков{% endblock %}
+
+{% block content %}
+
+<div class="panel-columns">
+    <section class="panel-card">
+        <div class="panel-card-head"><h2>Столики</h2></div>
+
+        <div class="panel-table-wrap"><table class="panel-table">
+            <thead><tr><th>Название</th><th>Мест</th><th>Активен</th><th></th></tr></thead>
+            <tbody>
+                {% for table in tables %}
+                <tr>
+                    <td>{{ table.name }}</td>
+                    <td>{{ table.seats }}</td>
+                    <td>{% if table.is_active %}Да{% else %}Нет{% endif %}</td>
+                    <td class="panel-actions">
+                        <form method="post" onsubmit="return confirm('Удалить столик?');">
+                            {% csrf_token %}
+                            <input type="hidden" name="form" value="table_remove">
+                            <input type="hidden" name="table" value="{{ table.id }}">
+                            <button type="submit" class="panel-link panel-link-danger">Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+                </div>
+
+        <h3 class="panel-subtitle">Добавить столик</h3>
+        <form method="post" class="panel-form panel-form-inline">
+            {% csrf_token %}
+            <input type="hidden" name="form" value="table">
+            {% for field in table_form %}
+            <div class="panel-field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<span class="panel-error">{{ field.errors.0 }}</span>{% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="panel-btn panel-btn-primary">Добавить</button>
+        </form>
+    </section>
+
+    <section class="panel-card">
+        <div class="panel-card-head"><h2>Ведущие</h2></div>
+
+        {% if hosts %}
+        <div class="panel-table-wrap"><table class="panel-table">
+            <thead><tr><th>Ведущий</th><th>Телефон</th><th></th></tr></thead>
+            <tbody>
+                {% for host in hosts %}
+                <tr>
+                    <td>{{ host.get_full_name|default:host.username }}</td>
+                    <td>{{ host.profile.phone|default:'—' }}</td>
+                    <td class="panel-actions">
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="form" value="host_remove">
+                            <input type="hidden" name="user" value="{{ host.id }}">
+                            <button type="submit" class="panel-link panel-link-danger">Снять</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+                </div>
+        {% else %}
+        <div class="panel-empty">Ведущих пока нет.</div>
+        {% endif %}
+
+        <h3 class="panel-subtitle">Назначить ведущего</h3>
+        <form method="post" class="panel-form panel-form-inline">
+            {% csrf_token %}
+            <input type="hidden" name="form" value="host">
+            <div class="panel-field">
+                <label for="host-user">Пользователь</label>
+                <select name="user" id="host-user" class="panel-input">
+                    {% for user in users %}
+                    <option value="{{ user.id }}">{{ user.get_full_name|default:user.username }} · {{ user.profile.phone|default:'без телефона' }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="panel-btn panel-btn-primary">Назначить</button>
+        </form>
+    </section>
+</div>
+
+{% endblock %}

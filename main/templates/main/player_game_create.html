@@ -1,0 +1,127 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}BoardSpace - Создать игру{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'main/css/style_profile.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'main/css/style_player_game.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+
+    <div class="profile_container player_game_container">
+
+        <section class="profile_hero player_game_hero">
+            <div class="profile_hero_info">
+                <h1 class="profile_name">Создать свою игру</h1>
+                <p class="profile_email">
+                    Выберите игру, свободный столик и время. Заявка уйдёт на модерацию —
+                    модератор подтвердит её и при необходимости назначит ведущего.
+                </p>
+            </div>
+            <a href="{% url 'profile' %}" class="profile_cancel_link">← В профиль</a>
+        </section>
+
+        <section class="profile_section">
+            <form method="post" class="profile_form player_game_form" id="player-game-form">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="form_errors">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <div class="player_game_grid">
+                    <div class="register-field">
+                        <label class="register-label" for="{{ form.game.id_for_label }}">Игра</label>
+                        {{ form.game }}
+                        {% if form.game.errors %}<span class="field_error">{{ form.game.errors.0 }}</span>{% endif %}
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label" for="{{ form.date.id_for_label }}">Дата</label>
+                        {{ form.date }}
+                        {% if form.date.errors %}<span class="field_error">{{ form.date.errors.0 }}</span>{% endif %}
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label" for="{{ form.time.id_for_label }}">Время начала</label>
+                        {{ form.time }}
+                        {% if form.time.errors %}<span class="field_error">{{ form.time.errors.0 }}</span>{% endif %}
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label" for="{{ form.table.id_for_label }}">Столик</label>
+                        {{ form.table }}
+                        <span class="player_game_hint" id="table-hint">Свободные столики появятся после выбора даты и времени.</span>
+                        {% if form.table.errors %}<span class="field_error">{{ form.table.errors.0 }}</span>{% endif %}
+                    </div>
+
+                    <div class="register-field">
+                        <label class="register-label" for="{{ form.max_seats.id_for_label }}">Сколько мест</label>
+                        {{ form.max_seats }}
+                        {% if form.max_seats.errors %}<span class="field_error">{{ form.max_seats.errors.0 }}</span>{% endif %}
+                    </div>
+                </div>
+
+                <fieldset class="player_game_block">
+                    <legend class="register-label">Ведущий</legend>
+                    <div class="player_game_radios">
+                        {% for radio in form.host_mode %}
+                        <label class="player_game_radio">
+                            {{ radio.tag }}
+                            <span>{{ radio.choice_label }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    {% if form.host_mode.errors %}<span class="field_error">{{ form.host_mode.errors.0 }}</span>{% endif %}
+
+                    <div class="register-field" id="host-field">
+                        <label class="register-label" for="{{ form.host.id_for_label }}">Конкретный ведущий</label>
+                        {{ form.host }}
+                        <span class="player_game_hint" id="host-hint">Список свободных ведущих обновится автоматически.</span>
+                        {% if form.host.errors %}<span class="field_error">{{ form.host.errors.0 }}</span>{% endif %}
+                    </div>
+                </fieldset>
+
+                <fieldset class="player_game_block">
+                    <legend class="register-label">Доступ</legend>
+                    <label class="player_game_check">
+                        {{ form.is_public }}
+                        <span>Открыть игру для всех — на неё смогут записаться из афиши</span>
+                    </label>
+                    <p class="player_game_hint">
+                        Если выключить, игру увидят только приглашённые друзья.
+                        За приглашённых платит организатор, за самостоятельных участников — они сами.
+                    </p>
+                </fieldset>
+
+                <fieldset class="player_game_block">
+                    <label class="register-label" for="{{ form.friends.id_for_label }}">Друзья</label>
+                    {{ form.friends }}
+                    <p class="player_game_hint">{{ form.friends.help_text }}</p>
+                    {% if form.friends.errors %}<span class="field_error">{{ form.friends.errors.0 }}</span>{% endif %}
+                </fieldset>
+
+                <div class="player_game_notice">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <div>
+                        <p>Игру можно назначить минимум за 3 дня до начала.</p>
+                        <p>После подтверждения модератором она появится в афише с пометкой «Кастомная игра».</p>
+                    </div>
+                </div>
+
+                <div class="profile_form_actions">
+                    <button type="submit" class="profile_save">Отправить на модерацию</button>
+                    <a href="{% url 'profile' %}" class="profile_cancel_link">Отмена</a>
+                </div>
+            </form>
+        </section>
+
+    </div>
+
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'main/js/player_game.js' %}?v=4"></script>
+{% endblock %}

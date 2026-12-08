@@ -1,0 +1,42 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}{% if event %}Изменить мероприятие{% else %}Новое мероприятие{% endif %} — BoardSpace{% endblock %}
+{% block page_title %}{% if event %}Изменить мероприятие{% else %}Новое мероприятие{% endif %}{% endblock %}
+{% block page_subtitle %}Клубная игра: ведущий, стол, время и места{% endblock %}
+
+{% block content %}
+
+<section class="panel-card">
+    <form method="post" class="panel-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="panel-error">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="panel-form-grid">
+            {% for field in form %}
+            {% if field.name == 'is_public' %}
+            <div class="panel-field panel-field-full panel-check">
+                <label>{{ field }} <span>{{ field.label }}</span></label>
+                {% if field.errors %}<span class="panel-error">{{ field.errors.0 }}</span>{% endif %}
+            </div>
+            {% else %}
+            <div class="panel-field {% if field.name == 'location' %}panel-field-full{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                {% if field.errors %}<span class="panel-error">{{ field.errors.0 }}</span>{% endif %}
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="panel-form-actions">
+            <button type="submit" class="panel-btn panel-btn-primary">Сохранить</button>
+            <a href="{% url 'panel_events' %}" class="panel-btn">Отмена</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

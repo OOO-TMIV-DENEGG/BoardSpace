@@ -79,13 +79,6 @@ body {
     transition: background 0.3s ease, color 0.3s ease;
 }
 
-@font-face {
-    font-family: 'Inter';
-    src: url('Inter-V.ttf') format('truetype-variations');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
 
 a {
     text-decoration: none;
@@ -234,7 +227,7 @@ a {
 }
 
 .slider i {
-    font-size: 11px;
+    font-size: 11.5px;
     line-height: 1;
     color: var(--switch-icon);
     z-index: 1;
@@ -301,7 +294,7 @@ input:checked + .slider i {
 
 .user-profile span {
     font-family: 'Inter', sans-serif;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 500;
     line-height: 1;
 }
@@ -370,7 +363,7 @@ input:checked + .slider i {
     grid-area: side;
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: 46fr 12fr 13fr 29fr;
+    grid-template-rows: 40fr 11fr 12fr 37fr;
     gap: 15px;
     height: 100%;
     min-height: 0;
@@ -416,7 +409,7 @@ input:checked + .slider i {
 }
 
 .feature-title {
-    color: var(--accent);
+    color: var(--accent-light);
     font-family: 'Inter', sans-serif;
     font-size: 14px;
     font-weight: 600;
@@ -449,6 +442,20 @@ input:checked + .slider i {
     gap: 10px;
     min-height: 0;
     overflow: hidden;
+    position: relative;
+}
+
+/* Подсказка, что список карточек прокручивается */
+.game_poster::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    right: 21px;
+    bottom: 15px;
+    height: 26px;
+    background: linear-gradient(to bottom, transparent, var(--card-bg));
+    pointer-events: none;
+    border-radius: 0 0 10px 10px;
 }
 
 .poster {
@@ -472,6 +479,8 @@ input:checked + .slider i {
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-dim) transparent;
 }
 
 .game::-webkit-scrollbar {
@@ -484,7 +493,7 @@ input:checked + .slider i {
 }
 
 .game::-webkit-scrollbar-thumb {
-    background: var(--card-inner);
+    background: var(--text-dim);
     border-radius: 3px;
     transition: background 0.3s ease;
 }
@@ -593,6 +602,100 @@ input:checked + .slider i {
     display: block;
 }
 
+.poster_price_badge,
+.poster_badge {
+    position: absolute;
+    z-index: 2;
+    font-family: 'Inter', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 6px 9px;
+    border-radius: 7px;
+    white-space: nowrap;
+}
+
+.poster_price_badge {
+    top: 8px;
+    right: 8px;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.poster_badge {
+    top: 8px;
+    left: 8px;
+    background: rgba(13, 18, 32, 0.78);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(4px);
+}
+
+.poster_badge_club {
+    color: #a48fff;
+}
+
+.poster_badge_player {
+    color: #78c95a;
+}
+
+.game_block_poster {
+    cursor: pointer;
+}
+
+.game_block_poster:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 2px;
+}
+
+.poster_empty {
+    flex: 1 0 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 180px;
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+}
+
+.poster_empty i {
+    font-size: 28px;
+    color: var(--accent-light);
+}
+
+.poster_empty p {
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.poster_empty span {
+    font-size: 13px;
+}
+
+.poster_empty_link {
+    margin-top: 6px;
+    color: #fff;
+    background: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 16px;
+    border-radius: 8px;
+    transition: background 0.25s ease;
+}
+
+.poster_empty_link:hover {
+    background: var(--accent-hover);
+}
+
 .poster_info {
     grid-area: poster_info;
     display: grid;
@@ -603,8 +706,8 @@ input:checked + .slider i {
         "poster_img_info3 poster_text_info3";
     grid-template-columns: 20fr 80fr;
     grid-template-rows: auto auto auto auto;
-    gap: 3px;
-    padding: 10px;
+    gap: 5px;
+    padding: 12px 10px;
     min-height: 0;
 }
 
@@ -620,8 +723,8 @@ input:checked + .slider i {
 .poster_img_info1,
 .poster_img_info2,
 .poster_img_info3 {
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     object-fit: contain;
     display: block;
     align-self: center;
@@ -635,9 +738,10 @@ input:checked + .slider i {
 .poster_text1 {
     grid-area: poster_text_info1;
     color: var(--text-muted);
-    font-family: 'Inter';
-    font-size: 11px;
-    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.35;
     align-self: center;
     transition: color 0.3s ease;
 }
@@ -645,9 +749,10 @@ input:checked + .slider i {
 .poster_text2 {
     grid-area: poster_text_info2;
     color: var(--text-muted);
-    font-family: 'Inter';
-    font-size: 11px;
-    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.35;
     align-self: center;
     transition: color 0.3s ease;
 }
@@ -655,9 +760,10 @@ input:checked + .slider i {
 .poster_text3 {
     grid-area: poster_text_info3;
     color: var(--green);
-    font-family: 'Inter';
-    font-size: 11px;
-    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.35;
     align-self: center;
     transition: color 0.3s ease;
 }
@@ -715,7 +821,7 @@ input:checked + .slider i {
 
 .text_hero_2 {
     font-family: 'Inter';
-    color: var(--accent);
+    color: var(--accent-light);
     font-size: 28px;
     margin-bottom: 10px;
     font-weight: 400;
@@ -823,12 +929,18 @@ input:checked + .slider i {
 
 .upcoming_games_text1 {
     grid-area: upcoming_games_text1;
-    font-family: 'Inter';
+    font-family: 'Inter', sans-serif;
     font-size: 16px;
     font-weight: 400;
     color: var(--text-main);
     text-align: center;
+    text-decoration: none;
+    cursor: pointer;
     transition: color 0.3s ease;
+}
+
+.upcoming_games_text1:hover {
+    color: var(--accent-light);
 }
 
 .upcoming_games_link {
@@ -836,7 +948,7 @@ input:checked + .slider i {
     font-family: 'Inter';
     font-size: 16px;
     font-weight: 400;
-    color: var(--accent);
+    color: var(--accent-light);
     text-align: right;
     cursor: pointer;
     transition: transform 0.4s ease, color 0.3s ease;
@@ -858,6 +970,7 @@ input:checked + .slider i {
     padding: 5px;
     min-height: 0;
     overflow: hidden;
+    cursor: pointer;
     transition: transform 0.3s ease, background 0.3s ease;
 }
 
@@ -867,7 +980,14 @@ input:checked + .slider i {
 
 .row1:hover,
 .row2:hover {
-    transform: scale(1.05);
+    background: var(--card-inner-hover);
+    transform: translateX(2px);
+}
+
+.row1:focus-visible,
+.row2:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 2px;
 }
 
 .upcoming_games_img {
@@ -897,7 +1017,7 @@ input:checked + .slider i {
 .date_text2 {
     font-family: 'Inter';
     color: var(--text-muted);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 400;
     text-align: center;
     transition: color 0.3s ease;
@@ -918,10 +1038,11 @@ input:checked + .slider i {
 }
 
 .info_text2 {
-    font-family: 'Inter';
+    font-family: 'Inter', sans-serif;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 12.5px;
     font-weight: 400;
+    line-height: 1.35;
     transition: color 0.3s ease;
 }
 
@@ -1048,42 +1169,74 @@ input:checked + .slider i {
 
 .text_game_collection {
     grid-area: text_game_collection;
-    font-family: 'Inter';
+    font-family: 'Inter', sans-serif;
     color: var(--text-main);
-    font-size: 12px;
-    font-weight: 400;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
     transition: color 0.3s ease;
+}
+
+.text_game_collection:hover {
+    color: var(--accent-light);
 }
 
 .link_game_collection {
     grid-area: link_game_collection;
-    font-family: 'Inter';
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    color: var(--accent-light);
+    font-size: 12.5px;
+    font-weight: 500;
     text-align: right;
+    text-decoration: none;
     cursor: pointer;
     transition: transform 0.4s ease, color 0.3s ease;
 }
 
 .link_game_collection:hover {
     transform: scale(1.05);
+    color: var(--accent-hover);
 }
 
 .carousel_game_collection {
     width: 100%;
     grid-area: carousel;
     display: flex;
-    gap: 5px;
+    gap: 8px;
     overflow-x: auto;
     overflow-y: hidden;
     min-height: 0;
     scroll-behavior: smooth;
     position: relative;
+    padding: 0 40px;
+    scroll-padding: 0 40px;
+    box-sizing: border-box;
+    scroll-snap-type: x proximity;
 }
 
 .carousel_game_collection::-webkit-scrollbar {
     display: none;
+}
+
+.carousel_game_collection::before,
+.carousel_game_collection::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 40px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.carousel_game_collection::before {
+    left: 0;
+    background: linear-gradient(to right, var(--card-bg), transparent);
+}
+
+.carousel_game_collection::after {
+    right: 0;
+    background: linear-gradient(to left, var(--card-bg), transparent);
 }
 
 /* СТРЕЛКА ВПРАВО — по центру, справа */
@@ -1091,19 +1244,20 @@ input:checked + .slider i {
     content: '→';
     border: none;
     background-color: var(--accent);
-    font-family: 'Inter';
-    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
     color: #ffffff;
-    height: 30px;
-    width: 30px;
+    height: 34px;
+    width: 34px;
     border-radius: 50%;
-    padding-bottom: .1em;
+    padding: 0 0 .1em;
     cursor: pointer;
     position: absolute;
     top: 50%;
-    right: 5px;
+    right: 3px;
     transform: translateY(-50%);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     transition: transform 0.3s ease, background 0.3s ease;
     z-index: 10;
 }
@@ -1118,19 +1272,20 @@ input:checked + .slider i {
     content: '←';
     border: none;
     background-color: var(--accent);
-    font-family: 'Inter';
-    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
     color: #ffffff;
-    height: 30px;
-    width: 30px;
+    height: 34px;
+    width: 34px;
     border-radius: 50%;
-    padding-bottom: .1em;
+    padding: 0 0 .1em;
     cursor: pointer;
     position: absolute;
     top: 50%;
-    left: 5px;
+    left: 3px;
     transform: translateY(-50%);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     transition: transform 0.3s ease, background 0.3s ease;
     z-index: 10;
 }
@@ -1143,37 +1298,36 @@ input:checked + .slider i {
 .game_page {
     background: var(--card-inner);
     flex-shrink: 0;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
+    border: none;
+    padding: 0;
+    border-radius: 10px;
+    display: block;
     overflow: hidden;
     box-sizing: border-box;
-    width: 80px;
-    height: 110px;
-    transition: background 0.3s ease;
+    width: 94px;
+    height: 130px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    scroll-snap-align: start;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.game_page:hover {
+    background: var(--card-inner-hover);
+    transform: translateY(-2px);
+}
+
+.game_page:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 2px;
 }
 
 .game_page_img {
     width: 100%;
-    height: 80px;
+    height: 100%;
     object-fit: cover;
     display: block;
-    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-}
-
-.game_page_text {
-    font-family: 'Inter';
-    color: var(--text-main);
-    font-size: 10px;
-    font-weight: 400;
-    margin: 4px 5px;
-    text-align: center;
-    flex-grow: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.3s ease;
+    border-radius: 10px;
 }
 
 
@@ -1456,7 +1610,7 @@ input:checked + .slider i {
 .booking-email-hint,
 .booking-phone-hint {
     font-family: 'Inter', sans-serif;
-    font-size: 11px;
+    font-size: 11.5px;
     margin-top: 4px;
     display: block;
     min-height: 14px;

@@ -1,10 +1,11 @@
-﻿{% extends "main/base.html" %}
+{% extends "main/base.html" %}
 {% load static %}
+{% load tz %}
 
 {% block title %}BoardSpace - Личный кабинет{% endblock %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'main/css/style_profile.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'main/css/style_profile.css' %}?v=4">
 {% endblock %}
 
 {% block content %}
@@ -76,7 +77,7 @@
 
                         <p class="booking_meta">
                             <i class="fa-solid fa-calendar"></i>
-                            {{ reg.event.date_time|date:'j E, H:i' }}
+                            {{ reg.event.date_time|localtime|date:'j E, H:i' }}
                         </p>
                         <p class="booking_meta">
                             <i class="fa-solid fa-location-dot"></i>
@@ -84,10 +85,26 @@
                         </p>
                         <p class="booking_meta">
                             <i class="fa-solid fa-user-group"></i>
-                            Ведущий: {{ reg.event.host.first_name|default:reg.event.host.username }}
+                            Ведущий: {{ reg.event.host_label }}
+                        </p>
+
+                        <p class="booking_meta">
+                            <i class="fa-solid fa-wallet"></i>
+                            Оплачивает: {{ reg.get_paid_by_display|lower }}
                         </p>
 
                         <div class="booking_actions">
+                            {% if reg.is_confirmed %}
+                            <span class="booking_confirmed">
+                                <i class="fa-solid fa-circle-check"></i>
+                                Запись подтверждена
+                            </span>
+                            {% else %}
+                            <form method="post" action="{% url 'confirm_booking' reg.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="booking_confirm">Подтвердить запись</button>
+                            </form>
+                            {% endif %}
                             <form method="post" action="{% url 'cancel_booking' reg.id %}">
                                 {% csrf_token %}
                                 <button type="submit" class="booking_cancel">Отменить запись</button>
@@ -102,6 +119,56 @@
                 <i class="fa-solid fa-ticket"></i>
                 <p>Активных записей пока нет.</p>
                 <a href="{% url 'index' %}" class="profile_empty_link">→ посмотреть афишу</a>
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- МОИ ИГРЫ -->
+        <section class="profile_section">
+            <div class="profile_section_head">
+                <h2 class="profile_section_title">Мои игры</h2>
+                <a href="{% url 'player_game_create' %}" class="profile_edit_link">
+                    <i class="fa-solid fa-plus"></i>
+                    Создать игру
+                </a>
+            </div>
+
+            {% if created_events %}
+            <div class="bookings_list">
+                {% for event in created_events %}
+                <div class="booking_card">
+                    <img src="{{ event.game.image_url }}" class="booking_img" alt="{{ event.game.title }}">
+                    <div class="booking_info">
+                        <div class="booking_top">
+                            <p class="booking_title">{{ event.game.title }}</p>
+                            <span class="booking_status {{ event.status }}">{{ event.get_status_display }}</span>
+                        </div>
+
+                        <p class="booking_meta">
+                            <i class="fa-regular fa-calendar"></i>
+                            {{ event.date_time|localtime|date:'j E Y' }} · {{ event.time_label }}
+                        </p>
+                        <p class="booking_meta">
+                            <i class="fa-solid fa-chair"></i>
+                            {{ event.table.name|default:'Стол не назначен' }} · {{ event.host_label }}
+                        </p>
+                        <p class="booking_meta">
+                            <i class="fa-solid fa-users"></i>
+                            Записано {{ event.registered_count }} из {{ event.max_seats }} · {{ event.price_label }}
+                        </p>
+                        <p class="booking_meta">
+                            <i class="fa-solid fa-lock"></i>
+                            {% if event.is_public %}Открыта для всех{% else %}Только по приглашению{% endif %}
+                        </p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="profile_empty">
+                <i class="fa-solid fa-dice"></i>
+                <p>Вы ещё не создавали свои игры.</p>
+                <a href="{% url 'player_game_create' %}" class="profile_empty_link">→ создать игру</a>
             </div>
             {% endif %}
         </section>
@@ -123,11 +190,11 @@
 
                         <p class="booking_meta">
                             <i class="fa-solid fa-calendar"></i>
-                            {{ reg.event.date_time|date:'j E Y, H:i' }}
+                            {{ reg.event.date_time|localtime|date:'j E Y, H:i' }}
                         </p>
                         <p class="booking_meta">
                             <i class="fa-solid fa-user-group"></i>
-                            Ведущий: {{ reg.event.host.first_name|default:reg.event.host.username }}
+                            Ведущий: {{ reg.event.host_label }}
                         </p>
                         {% if reg.comment %}
                         <p class="booking_comment">{{ reg.comment }}</p>
@@ -146,23 +213,29 @@
 
         <!-- ЛИЧНЫЕ ДАННЫЕ -->
         <section class="profile_section">
-            <h2 class="profile_section_title">Личные данные</h2>
+            <div class="profile_section_head">
+                <h2 class="profile_section_title">Личные данные</h2>
+                <a href="{% url 'profile_edit' %}" class="profile_edit_link">
+                    <i class="fa-solid fa-pen"></i>
+                    Редактировать
+                </a>
+            </div>
 
             <div class="profile_data">
                 <div class="profile_form">
                     <div class="register-field">
-                        <label class="register-label">Имя</label>
-                        <input type="text" class="register-input" value="{{ user.first_name }}" readonly>
+                        <label class="register-label" for="profile-name">Имя</label>
+                        <input type="text" class="register-input" id="profile-name" value="{{ user.first_name }}" readonly>
                     </div>
 
                     <div class="register-field">
-                        <label class="register-label">Email</label>
-                        <input type="email" class="register-input" value="{{ user.email }}" readonly>
+                        <label class="register-label" for="profile-email">Email</label>
+                        <input type="email" class="register-input" id="profile-email" value="{{ user.email }}" readonly>
                     </div>
 
                     <div class="register-field">
-                        <label class="register-label">Телефон</label>
-                        <input type="tel" class="register-input" value="{{ user.profile.phone }}" readonly>
+                        <label class="register-label" for="profile-phone">Телефон</label>
+                        <input type="tel" class="register-input" id="profile-phone" value="{{ user.profile.phone }}" readonly>
                     </div>
 
                     <div class="profile_form_actions">

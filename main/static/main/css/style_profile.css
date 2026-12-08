@@ -6,13 +6,6 @@
 
 /* Шрифт объявлен здесь, потому что на этой странице не подключаются
    style_Gl.css / style_Library.css и т.п., где он объявлен для остальных страниц */
-@font-face {
-    font-family: 'Inter';
-    src: url('Inter-V.ttf') format('truetype-variations');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
 
 :root {
     --red: #e05c5c;
@@ -247,7 +240,7 @@ body.light-theme {
 
 .booking_status {
     flex-shrink: 0;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 600;
     padding: 4px 10px;
     border-radius: 20px;
@@ -258,6 +251,12 @@ body.light-theme {
     color: var(--green);
     border: 1px solid var(--green);
     background: rgba(120, 201, 90, 0.1);
+}
+
+.booking_status.planned {
+    color: var(--accent-light);
+    border: 1px solid var(--accent-light);
+    background: rgba(164, 143, 255, 0.12);
 }
 
 .booking_status.done {
@@ -313,6 +312,53 @@ body.light-theme {
 .booking_cancel:hover {
     color: var(--red);
     border-color: var(--red);
+    background: rgba(224, 92, 92, 0.1);
+}
+
+.booking_actions {
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.booking_confirm {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.booking_confirm:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.booking_confirmed {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--green);
+    padding: 8px 0;
+    white-space: nowrap;
+}
+
+.booking_status.pending {
+    color: #e0a93a;
+    border: 1px solid #e0a93a;
+    background: rgba(224, 169, 58, 0.12);
+}
+
+.booking_status.cancelled {
+    color: var(--red);
+    border: 1px solid var(--red);
     background: rgba(224, 92, 92, 0.1);
 }
 
@@ -521,7 +567,7 @@ body.light-theme {
     }
 
     .profile_stats .stat_label {
-        font-size: 11px;
+        font-size: 11.5px;
     }
 
     .profile_section_title {
@@ -575,4 +621,97 @@ body.light-theme {
     .profile_name {
         font-size: 19px;
     }
+}
+
+
+/* ============================================================
+   РЕДАКТИРОВАНИЕ ПРОФИЛЯ
+   ============================================================ */
+
+.profile_section_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.profile_section_head .profile_section_title {
+    margin-bottom: 0;
+}
+
+.profile_edit_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--accent-light);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+.profile_edit_link:hover {
+    color: var(--accent-hover);
+}
+
+.profile_hero_edit {
+    align-items: center;
+}
+
+.profile_edit_form {
+    gap: 14px;
+}
+
+.profile_edit_form .register-input {
+    width: 100%;
+}
+
+.profile_save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 22px;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.profile_save:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+.profile_cancel_link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.profile_cancel_link:hover {
+    color: var(--text-main);
+    border-color: var(--accent);
+}
+
+.field_error,
+.form_errors {
+    color: var(--error);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
 }

@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}BoardSpace{% endblock %}</title>
     <link rel="icon" type="image/png" href="{% static 'main/img/icon2.png' %}">
-    <link rel="icon" type="image/png" href="{% static 'main/img/icon2.png' %}">
     <meta name="theme-color" content="#0d1220">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css?v=2">
-    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}?v=2">
-    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'main/css/style_register.css' %}?v=5">
     {% block css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'main/css/style_modal.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'main/css/Mobal.css' %}?v=16">
 </head>
 <body data-user="{% if user.is_authenticated %}1{% endif %}">
 
@@ -26,7 +26,7 @@
     <!-- ШАПКА -->
     <div class="heading">
         <div class="logo">
-            <img src="{% static 'main/img/icon2.png' %}" class="logo-img">
+            <img src="{% static 'main/img/icon2.png' %}" class="logo-img" alt="">
         </div>
 
         <div class="logo-text">
@@ -45,7 +45,7 @@
 
         <div class="theme-switch-wrapper">
             <label class="theme-switch" for="theme-toggle">
-                <input type="checkbox" id="theme-toggle" />
+                <input type="checkbox" id="theme-toggle" aria-label="Переключить светлую и тёмную тему" />
                 <span class="slider round">
                     <i class="fa-solid fa-sun"></i>
                     <i class="fa-solid fa-moon"></i>
@@ -58,6 +58,12 @@
             <img src="{% static 'main/img/user_w.png' %}" class="user-icon" alt="Профиль">
             <span>{{ user.first_name|default:user.username }}</span>
         </a>
+        {% if user.is_staff %}
+        <a href="{% url 'panel_dashboard' %}" class="staff-link" title="Админ-панель">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Админка</span>
+        </a>
+        {% endif %}
         {% else %}
         <a href="#" class="user-profile" id="user-open-login">
             <img src="{% static 'main/img/user_w.png' %}" class="user-icon" alt="Профиль">
@@ -76,23 +82,17 @@
             <button class="register-modal-close" id="register-modal-close">×</button>
 
             <h2 class="register-modal-title">Регистрация</h2>
-            <p class="register-modal-subtitle">Создайте аккаунт BoardSpace</p>
+            <p class="register-modal-subtitle">Создайте аккаунт BoardSpace по номеру телефона</p>
 
             <form class="register-form" id="register-form" method="post" action="{% url 'register' %}">
                 {% csrf_token %}
                 <div class="register-field">
-                    <label class="register-label">Имя</label>
+                    <label class="register-label" for="register-name">Имя</label>
                     <input type="text" class="register-input" id="register-name" name="name" placeholder="Иван" required>
                 </div>
 
                 <div class="register-field">
-                    <label class="register-label">Email</label>
-                    <input type="email" class="register-input" id="register-email" name="email" placeholder="ivan@example.com" required>
-                    <span class="register-email-hint" id="email-hint"></span>
-                </div>
-
-                <div class="register-field">
-                    <label class="register-label">Телефон</label>
+                    <label class="register-label" for="register-phone">Телефон</label>
                     <div class="register-phone-row">
                         <input type="tel" class="register-input" id="register-phone" name="phone" placeholder="+375 (29) 123-45-67" required>
                         <button type="button" class="register-send-code" id="send-code-btn">Получить код</button>
@@ -101,18 +101,18 @@
                 </div>
 
                 <div class="register-field" id="code-field" style="display:none;">
-                    <label class="register-label">Код из SMS</label>
+                    <label class="register-label" for="register-code">Код из SMS</label>
                     <input type="text" class="register-input" id="register-code" name="code" placeholder="1234" maxlength="6">
                     <span class="register-code-hint" id="code-hint"></span>
                 </div>
 
                 <div class="register-field">
-                    <label class="register-label">Пароль</label>
+                    <label class="register-label" for="register-password">Пароль</label>
                     <input type="password" class="register-input" id="register-password" name="password" placeholder="Минимум 6 символов" required>
                 </div>
 
                 <div class="register-field">
-                    <label class="register-label">Повторите пароль</label>
+                    <label class="register-label" for="register-password2">Повторите пароль</label>
                     <input type="password" class="register-input" id="register-password2" name="password2" placeholder="Ещё раз" required>
                 </div>
 
@@ -131,24 +131,29 @@
             <button class="login-modal-close" id="login-modal-close">×</button>
 
             <h2 class="login-modal-title">Вход</h2>
-            <p class="login-modal-subtitle">Войдите в свой аккаунт</p>
+            <p class="login-modal-subtitle">Войдите по телефону или email</p>
 
             <form class="login-form" id="login-form" method="post" action="{% url 'login' %}">
                 {% csrf_token %}
-                <div class="login-field">
-                    <label class="login-label">Email</label>
-                    <input type="email" class="login-input" id="login-email" name="email" placeholder="ivan@example.com" required>
+                <div class="login-tabs">
+                    <button type="button" class="login-tab active" data-login-mode="phone">По телефону</button>
+                    <button type="button" class="login-tab" data-login-mode="email">По email</button>
+                </div>
+
+                <div class="login-field" id="login-phone-field">
+                    <label class="login-label" for="login-phone">Телефон</label>
+                    <input type="tel" class="login-input" id="login-phone" name="phone" placeholder="+375 (29) 123-45-67">
+                    <span class="login-phone-hint" id="login-phone-hint"></span>
+                </div>
+
+                <div class="login-field" id="login-email-field" hidden>
+                    <label class="login-label" for="login-email">Email</label>
+                    <input type="email" class="login-input" id="login-email" name="email" placeholder="ivan@example.com">
                     <span class="login-email-hint" id="login-email-hint"></span>
                 </div>
 
                 <div class="login-field">
-                    <label class="login-label">Телефон</label>
-                    <input type="tel" class="login-input" id="login-phone" name="phone" placeholder="+375 (29) 123-45-67" required>
-                    <span class="login-phone-hint" id="login-phone-hint"></span>
-                </div>
-
-                <div class="login-field">
-                    <label class="login-label">Пароль</label>
+                    <label class="login-label" for="login-password">Пароль</label>
                     <input type="password" class="login-input" id="login-password" name="password" placeholder="Ваш пароль" required>
                 </div>
 
@@ -161,9 +166,10 @@
         </div>
     </div>
 
-    <script src="{% static 'main/js/register_js.js' %}"></script>
-    <script src="{% static 'main/js/theme.js' %}"></script>
-    <script src="{% static 'main/js/burger_js.js' %}"></script>
+    <script src="{% static 'main/js/toast.js' %}?v=1"></script>
+    <script src="{% static 'main/js/register_js.js' %}?v=5"></script>
+    <script src="{% static 'main/js/theme.js' %}?v=4"></script>
+    <script src="{% static 'main/js/burger_js.js' %}?v=4"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

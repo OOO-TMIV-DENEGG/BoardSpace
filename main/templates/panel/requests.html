@@ -1,0 +1,46 @@
+{% extends "panel/base_panel.html" %}
+{% load tz %}
+
+{% block title %}Заявки — BoardSpace{% endblock %}
+{% block page_title %}Заявки игроков{% endblock %}
+{% block page_subtitle %}Созданные игроками игры ждут модерации{% endblock %}
+
+{% block content %}
+
+{% if page.object_list %}
+<div class="panel-request-grid">
+    {% for event in page.object_list %}
+    <a href="{% url 'panel_request_detail' event.id %}" class="panel-request-card">
+        <div class="panel-request-card-top">
+            <span class="panel-badge panel-badge-pending">На модерации</span>
+            <span class="panel-muted">{{ event.date_time|localtime|date:'j E, H:i' }}</span>
+        </div>
+        <h3>{{ event.game.title }}</h3>
+        <p>
+            <i class="fa-solid fa-user"></i>
+            {{ event.created_by.get_full_name|default:event.created_by.username }}
+        </p>
+        <p>
+            <i class="fa-solid fa-chair"></i>
+            {{ event.table.name|default:'Стол не выбран' }} · {{ event.max_seats }} мест
+        </p>
+        <p>
+            <i class="fa-solid fa-user-tie"></i>
+            {% if event.host %}Ведущий: {{ event.host_label }}{% elif event.needs_host %}Нужен ведущий{% else %}Без ведущего{% endif %}
+        </p>
+        <p>
+            <i class="fa-solid fa-lock"></i>
+            {% if event.is_public %}Открытая игра{% else %}Только по приглашению{% endif %}
+        </p>
+        <span class="panel-request-card-link">Рассмотреть →</span>
+    </a>
+    {% endfor %}
+</div>
+{% include 'panel/includes/pagination.html' %}
+{% else %}
+<section class="panel-card">
+    <div class="panel-empty">Заявок на модерации нет.</div>
+</section>
+{% endif %}
+
+{% endblock %}

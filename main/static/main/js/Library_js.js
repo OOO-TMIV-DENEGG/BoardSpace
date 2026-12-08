@@ -83,7 +83,14 @@ buttons.forEach(btn => {
         document.getElementById("modal-time").textContent      = btn.dataset.time;
         document.getElementById("modal-age").textContent       = btn.dataset.age;
         document.getElementById("modal-difficulty").textContent = btn.dataset.difficulty;
+        document.getElementById("modal-price").textContent      = btn.dataset.price;
         document.getElementById("modal-seats").textContent     = btn.dataset.seats;
+
+        const modalBooking = modal.querySelector(".modal-btn");
+        if (modalBooking) {
+            if (btn.dataset.eventId) modalBooking.dataset.eventId = btn.dataset.eventId;
+            else delete modalBooking.dataset.eventId;
+        }
 
         modal.classList.add("active");
     });
@@ -125,6 +132,11 @@ const bookingButtons = document.querySelectorAll(".poster_butten, .modal-btn");
 
 bookingButtons.forEach(btn => {
     btn.addEventListener("click", () => {
+        if (btn.classList.contains("modal-btn") && !btn.dataset.eventId) {
+            window.location.href = "/";
+            return;
+        }
+
         let gameTitle = "Игротека";
 
         const posterCard = btn.closest(".game_block_poster");
@@ -137,6 +149,9 @@ bookingButtons.forEach(btn => {
         if (modalTitle && modalTitle.textContent) {
             gameTitle = modalTitle.textContent;
         }
+
+        const eventIdInput = document.getElementById("booking-event-id");
+        if (eventIdInput && btn.dataset.eventId) eventIdInput.value = btn.dataset.eventId;
 
         bookingGameTitle.textContent = gameTitle;
         bookingModal.classList.add("active");
@@ -178,26 +193,51 @@ if (bookingForm) {
         const comment = document.getElementById("booking-comment").value;
 
         if (name.length < 2) {
-            alert("Введите имя (минимум 2 символа)");
+            showToast("Введите имя (минимум 2 символа)");
             return;
         }
 
-        if (!await validateEmail(bookingEmailInput, bookingEmailHint)) {
-            alert("Проверьте email — он введён неверно.");
+        if (email && !await validateEmail(bookingEmailInput, bookingEmailHint)) {
+            showToast("Проверьте email — он введён неверно.");
             return;
         }
 
         if (!validatePhone(bookingPhoneInput, bookingPhoneHint)) {
-            alert("Проверьте номер телефона — формат +375 (XX) XXX-XX-XX");
+            showToast("Проверьте номер телефона — формат +375 (XX) XXX-XX-XX");
             return;
         }
 
         console.log("Заявка:", { name, phone, email, comment });
-        alert(`Спасибо, ${name}! Мы свяжемся с вами для подтверждения записи.`);
 
-        bookingForm.reset();
-        setFieldState(bookingEmailInput, bookingEmailHint, null, "");
-        setFieldState(bookingPhoneInput, bookingPhoneHint, null, "");
-        bookingModal.classList.remove("active");
+        const eventId = document.getElementById("booking-event-id").value;
+        if (!eventId) {
+            showToast("Выберите игротеку в афише — на эту игру пока нет запланированных сессий.");
+            return;
+        }
+
+        try {
+            const fd = new FormData(bookingForm);
+            const res = await fetch("/booking/", {
+                method: "POST",
+                headers: { "X-Requested-With": "XMLHttpRequest" },
+                body: fd,
+            });
+            const data = await res.json();
+
+            if (!data.ok) {
+                showToast(data.error || "Не удалось выполнить запись");
+                return;
+            }
+
+            showToast(data.message || "Вы записаны!");
+            bookingForm.reset();
+            setFieldState(bookingEmailInput, bookingEmailHint, null, "");
+            setFieldState(bookingPhoneInput, bookingPhoneHint, null, "");
+            bookingModal.classList.remove("active");
+            window.location.reload();
+        } catch (err) {
+            console.error(err);
+            showToast("Ошибка сети. Попробуйте ещё раз.");
+        }
     });
 }

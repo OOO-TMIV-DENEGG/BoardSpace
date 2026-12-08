@@ -1,0 +1,53 @@
+{% extends "panel/base_panel.html" %}
+{% load tz %}
+
+{% block title %}Оплаты — BoardSpace{% endblock %}
+{% block page_title %}Оплаты{% endblock %}
+{% block page_subtitle %}За приглашённых платит организатор, за самостоятельных — участник{% endblock %}
+
+{% block content %}
+
+<section class="panel-card">
+    {% if rows %}
+    <div class="panel-table-wrap"><table class="panel-table panel-table-wide">
+        <thead>
+            <tr>
+                <th>Когда</th>
+                <th>Игра</th>
+                <th>Цена</th>
+                <th>Платит организатор</th>
+                <th>Платят сами</th>
+                <th>К оплате организатором</th>
+                <th>Всего</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.event.date_time|localtime|date:'j E, H:i' }}</td>
+                <td>
+                    {{ row.event.game.title }}
+                    <small>{{ row.event.get_origin_display }}</small>
+                </td>
+                <td>{{ row.event.price_label }}</td>
+                <td>{{ row.host_paid }} чел.</td>
+                <td>{{ row.self_paid }} чел.</td>
+                <td><strong>{{ row.host_total|floatformat:0 }} BYN</strong></td>
+                <td>{{ row.total|floatformat:0 }} BYN</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+                </div>
+    {% else %}
+    <div class="panel-empty">Ближайших мероприятий с оплатой нет.</div>
+    {% endif %}
+</section>
+
+<div class="panel-notice">
+    <i class="fa-solid fa-circle-info"></i>
+    Оплата принимается наличными в клубе. Здесь видно, сколько должен внести организатор
+    за приглашённых друзей и сколько платят самостоятельные участники.
+</div>
+
+{% endblock %}

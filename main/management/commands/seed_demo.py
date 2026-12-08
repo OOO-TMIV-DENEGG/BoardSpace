@@ -6,7 +6,7 @@ from django.core.files import File
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
-from main.models import Game, Event, Registration, Rule
+from main.models import Game, Event, Registration, Rule, Table
 
 STATIC_IMG = Path(__file__).resolve().parents[2] / 'static' / 'main' / 'img'
 LOCATION = 'Клуб BoardSpace, ул. Советская, 15'
@@ -46,6 +46,17 @@ GAMES = [
          description='Командная игра на ассоциации. Капитан даёт подсказки из одного слова, а команда '
                      'угадывает слова на поле, стараясь не попасть на чужие.'),
 ]
+
+PRICES = {
+    'Покорение Марса': ('20.00', 180),
+    'Каркасон': ('10.00', 45),
+    '7 Wonders': ('10.00', 45),
+    'Колонизаторы': ('15.00', 120),
+    'Мафия': ('10.00', 60),
+    'D&D: Проклятие Страда': ('25.00', 240),
+    'Дикоросы': ('10.00', 45),
+    'Кодовые имена': ('10.00', 30),
+}
 
 RULES = [
     dict(title='Общие положения', category='general', icon='main/img/users_a.png',
@@ -141,9 +152,13 @@ class Command(BaseCommand):
         # 2. Игры (+ копия картинок в media/games/)
         games = {}
         for g in GAMES:
+            defaults = {k: v for k, v in g.items() if k != 'img'}
+            price, duration_max = PRICES.get(g['title'], ('0.00', None))
+            defaults['price'] = price
+            defaults['duration_max'] = duration_max
             game, _ = Game.objects.update_or_create(
                 title=g['title'],
-                defaults={k: v for k, v in g.items() if k != 'img'},
+                defaults=defaults,
             )
             if not game.image:
                 src = STATIC_IMG / g['img']
@@ -171,13 +186,17 @@ class Command(BaseCommand):
             for title, host, day_offset, hour, seats, etype, table in schedule:
                 dt = (now + timezone.timedelta(days=day_offset)).replace(
                     hour=hour, minute=0, second=0, microsecond=0)
+                game = games[title]
                 Event.objects.create(
-                    game=games[title],
+                    game=game,
                     host=hosts[host],
                     date_time=dt,
+                    duration_min=game.duration_for_slot,
                     max_seats=seats,
-                    table_info=table,
+                    table=Table.objects.filter(name=table).first(),
                     event_type=etype,
+                    origin='club',
+                    is_public=True,
                     location=LOCATION,
                     status='planned',
                 )

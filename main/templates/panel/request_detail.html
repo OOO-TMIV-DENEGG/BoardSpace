@@ -1,0 +1,84 @@
+{% extends "panel/base_panel.html" %}
+{% load tz %}
+
+{% block title %}Заявка: {{ event.game.title }} — BoardSpace{% endblock %}
+{% block page_title %}Заявка: {{ event.game.title }}{% endblock %}
+{% block page_subtitle %}Проверьте детали, назначьте ведущего и опубликуйте игру{% endblock %}
+
+{% block content %}
+
+<div class="panel-columns">
+    <section class="panel-card">
+        <div class="panel-card-head">
+            <h2>Детали заявки</h2>
+            <span class="panel-badge panel-badge-{{ event.status }}">{{ event.get_status_display }}</span>
+        </div>
+
+        <dl class="panel-details">
+            <div><dt>Игра</dt><dd>{{ event.game.title }}</dd></div>
+            <div><dt>Когда</dt><dd>{{ event.date_time|localtime|date:'j E Y' }} · {{ event.time_label }}</dd></div>
+            <div><dt>Стол</dt><dd>{{ event.table.name|default:'не выбран' }}</dd></div>
+            <div><dt>Мест</dt><dd>{{ event.max_seats }}</dd></div>
+            <div><dt>Организатор</dt><dd>{{ event.created_by.get_full_name|default:event.created_by.username }}</dd></div>
+            <div><dt>Телефон</dt><dd>{{ event.created_by.profile.phone|default:'—' }}</dd></div>
+            <div><dt>Доступ</dt><dd>{% if event.is_public %}Открыта для всех{% else %}Только по приглашению{% endif %}</dd></div>
+            <div><dt>Цена</dt><dd>{{ event.price_label }}</dd></div>
+        </dl>
+
+        <h3 class="panel-subtitle">Кто записан</h3>
+        {% if registrations %}
+        <div class="panel-table-wrap"><table class="panel-table">
+            <thead><tr><th>Имя</th><th>Телефон</th><th>Кто платит</th><th>Подтверждён</th></tr></thead>
+            <tbody>
+                {% for reg in registrations %}
+                <tr>
+                    <td>
+                        {{ reg.full_name }}
+                        {% if reg.user %}<small>аккаунт</small>{% else %}<small>гость</small>{% endif %}
+                    </td>
+                    <td>{{ reg.phone }}</td>
+                    <td>{{ reg.get_paid_by_display }}</td>
+                    <td>{% if reg.is_confirmed %}Да{% else %}Нет{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+                </div>
+        {% else %}
+        <div class="panel-empty">Записей пока нет.</div>
+        {% endif %}
+    </section>
+
+    <section class="panel-card">
+        <div class="panel-card-head"><h2>Решение</h2></div>
+
+        <form method="post" class="panel-form">
+            {% csrf_token %}
+
+            <div class="panel-field">
+                <label for="{{ form.host.id_for_label }}">{{ form.host.label }}</label>
+                {{ form.host }}
+                <small>Список содержит только свободных ведущих на это время.</small>
+                {% if form.host.errors %}<span class="panel-error">{{ form.host.errors.0 }}</span>{% endif %}
+            </div>
+
+            <div class="panel-form-actions">
+                <button type="submit" name="action" value="approve" class="panel-btn panel-btn-primary">
+                    <i class="fa-solid fa-check"></i> Подтвердить и опубликовать
+                </button>
+                <button type="submit" name="action" value="reject" class="panel-btn panel-btn-danger"
+                        onclick="return confirm('Отклонить заявку? Места освободятся.');">
+                    Отклонить
+                </button>
+            </div>
+        </form>
+
+        <div class="panel-notice">
+            <i class="fa-solid fa-circle-info"></i>
+            После публикации игра появится в афише с пометкой «Кастомная игра».
+            Если ведущий не выбран, игра будет без ведущего.
+        </div>
+    </section>
+</div>
+
+{% endblock %}

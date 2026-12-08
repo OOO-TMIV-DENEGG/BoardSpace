@@ -26,13 +26,6 @@ body {
     transition: background 0.3s ease, color 0.3s ease;
 }
 
-@font-face {
-    font-family: 'Inter';
-    src: url('Inter-V.ttf') format('truetype-variations');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
 
 
 /* ============================================================
@@ -226,7 +219,7 @@ body.light-theme {
 }
 
 .slider i {
-    font-size: 11px;
+    font-size: 11.5px;
     line-height: 1;
     color: var(--switch-icon);
     z-index: 1;
@@ -293,7 +286,7 @@ input:checked + .slider i {
 
 .user-profile span {
     font-family: 'Inter', sans-serif;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 500;
     line-height: 1;
 }
