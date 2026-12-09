@@ -1,2 +1,2 @@
-Django>=6.0,<7
+Django>=5.2,<6
 Pillow>=10
